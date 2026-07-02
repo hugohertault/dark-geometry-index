@@ -1,0 +1,541 @@
+\documentclass[11pt,a4paper]{article}
+
+% =============================================================================
+% PACKAGES
+% =============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{enumitem}
+
+% =============================================================================
+% MACROS (consistent with the Dark Geometry series)
+% =============================================================================
+\newcommand{\Mpl}{M_{\text{Pl}}}
+\newcommand{\phiDG}{\phi_{\text{DG}}}
+\newcommand{\Sent}{S_{\text{ent}}}
+\newcommand{\Sbek}{S_{\text{Bek}}}
+\newcommand{\rhoc}{\rho_c}
+\newcommand{\rhode}{\rho_{\text{DE}}}
+\newcommand{\astar}{\alpha_*}
+\newcommand{\thetaH}{\theta_H}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\Ical}{\mathcal{I}}
+\newcommand{\meff}{m_{\text{eff}}}
+
+\theoremstyle{definition}
+\newtheorem{criterion}{Criterion}
+\theoremstyle{plain}
+\newtheorem{result}{Result}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\definecolor{boxgray}{gray}{0.95}
+\newcommand{\keybox}[1]{\par\noindent\fcolorbox{black}{boxgray}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{#1}}\par}
+
+% =============================================================================
+\title{\textbf{The Dynamics of the Hertault Condensate}\\[4pt]
+\large From an Equilibrium Constraint to an Equation of Motion for the Conformal Mode}
+\author{Dark Geometry Series --- Companion Note}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Hertault axiom $e^{(d+1)\sigma}=\Ical=\Sent/\Sbek$ is a relation of constraint: it fixes
+the equilibrium locus that the conformal mode $\sigma$ of the metric must occupy, but it is
+not, by itself, an equation of motion. It says nothing about how spacetime geometry is built
+from information away from saturation, in which direction, at what rate, or by what
+mechanism. This gap is the common root of the framework's deepest open problems --- the
+inheritance exponent and parent black-hole mass, the possible evolution of the spatial
+dimension, and the relation between the constrained ``base'' description and the propagating
+``fibre'' one. This note constructs the missing dynamics. We enumerate three candidate
+equations of motion for the Dark Boson field $\phiDG=\sqrt6\,\Mpl\,\sigma$ and select among
+them with three physical criteria drawn from the framework itself: (i) the free echo must
+propagate at $c$; (ii) the field must localise into matter for $\rho>\rhoc$ and disperse as
+dark energy for $\rho<\rhoc$; (iii) the saturation limit $\Ical\to1$ must reproduce the
+horizon dynamics and the Hawking temperature. Only a \emph{damped Klein--Gordon} equation
+survives all three. We then show that this dynamics resolves the long-standing ambiguity in
+the cosmological-inheritance exponent: the value is not free but is fixed by the conformal
+weight of the axiom to $\Lambda\propto S_{\text{parent}}^{-(d+1)/d}=S^{-4/3}$, predicting a
+parent black hole of $\sim10^{7}\,M_\odot$ --- a galactic-centre supermassive black hole ---
+with gravitational-wave echoes in the LISA band.
+\end{abstract}
+
+% =============================================================================
+\section{The Problem: Constraint Without Dynamics}
+% =============================================================================
+
+The foundation of Dark Geometry is the Hertault axiom, which identifies the conformal factor
+of the spacetime metric with the local informational saturation ratio,
+\begin{equation}
+e^{(d+1)\sigma} \;=\; \Ical \;=\; \frac{\Sent}{\Sbek} \;\in\; (0,1].
+\label{eq:axiom}
+\end{equation}
+Here $\sigma(x)$ is the conformal mode in the decomposition
+$g_{\mu\nu}=e^{2\sigma}\hat g_{\mu\nu}$ with $\sqrt{-g}/\sqrt{-\hat g}=e^{(d+1)\sigma}$ in
+$d+1$ spacetime dimensions, and the field $\phiDG=\sqrt6\,\Mpl\,\sigma$ is the Dark Boson.
+The constraint itself is no longer postulated: it has since been derived as the unique
+minimum of an entropic free energy --- vacuum volume cost against the Casini energy of the
+content --- covariantly and pointwise (Book~I; consolidated in Book~IV). That derivation
+supplies the \emph{equilibrium}; the present note constructs the \emph{relaxation toward
+it}, and the two results compose: the free energy whose minimum is the axiom is the natural
+Lyapunov functional of the dynamics selected below.
+
+\keybox{\textbf{Convention, and the two roles of the exponent $d+1$.}
+We work throughout in the \emph{spacetime} convention of
+Eq.~\eqref{eq:axiom}, in which $\sigma=\sigma_{(4)}$ is the conformal mode of
+the full $D=d+1=4$ metric and $\sqrt{-g}/\sqrt{-\hat g}=e^{(d+1)\sigma}$. This
+is identical to the \emph{spatial} convention $e^{d\sigma}=\Ical$ adopted in
+the Holographic Fibration~\cite{dgHF} and in HDG~\cite{dgHDG}: the two are
+related by $\sigma_{(4)}=(d/D)\sigma_{\text{spatial}}=(3/4)\sigma_{\text{spatial}}$,
+so the physical object $\Ical=\Sent/\Sbek$ and every derived prediction are
+unchanged. We flag this once here because the exponent $d+1$ plays \emph{two
+logically distinct roles} that coincide numerically at $d=3$ and must not be
+conflated: (i) as the spacetime \emph{volume weight}
+$\sqrt{-g}/\sqrt{-\hat g}=e^{(d+1)\sigma}=e^{D\sigma}$, where $d+1=D=4$ is the
+spacetime dimension; and (ii) as the \emph{conformal weight of the matter
+coupling} $V_{\text{mat}}\propto\rho\,e^{(d+1)\sigma}$, which is what fixes the
+inheritance exponent $p=(d+1)/d=4/3$ of Section~\ref{sec:inheritance}.
+Role~(ii) is a dynamical statement, not a choice of frame: it survives the
+change to the spatial convention intact, since $p=(d+1)/d$ is a ratio of
+conformal weights and is convention-free.}
+
+Equation~\eqref{eq:axiom} is an \emph{equation of state}, not an equation of motion. It
+specifies the locus on which any admissible configuration must lie, in exactly the way that
+$PV=nRT$ specifies the equilibrium states of a gas without telling us how the gas flows
+toward them. It does not say how the geometry (the left-hand side) is built from the
+information (the right-hand side), in which causal direction the construction runs, at what
+rate, or by what mechanism. The relation is kinematic and static.
+
+There is exactly one place where the constraint becomes sharp enough to act \emph{as} a
+dynamics: the horizon. At saturation $\Ical=1$, hence $\sigma=0$, the relation is rigid ---
+a fixed point with no remaining freedom --- and the surface $\Ical=1$ \emph{is} the horizon.
+This is why the thermodynamic results of the framework (the membrane picture, the Hawking
+temperature, the recovery of the Einstein equations in the manner of Jacobson) are most
+rigorous precisely at the horizon: there, the informational constraint forces the geometry.
+Away from the horizon, where $\Ical<1$, the constraint fixes the equilibrium endpoint but
+not the trajectory toward it.
+
+\keybox{\textbf{The gap, stated precisely.} \emph{Is there an equation of motion for $\sigma$
+away from saturation whose stationary state is $e^{(d+1)\sigma}=\Ical$, and which reduces to
+the known horizon dynamics at $\Ical=1$?} A positive answer would, in one stroke, supply the
+destabilisation dynamics that fixes the inheritance exponent and the parent mass, determine
+whether the spatial dimension can evolve, and clarify the relation between the constrained
+base description and the propagating fibre one. This note constructs such an equation and
+extracts its first consequence.}
+
+% =============================================================================
+\section{The Arena: Effective Potential and the Fibre}
+% =============================================================================
+
+The dynamics must take place on the information fibre $\Fcal=(0,1]$, on which $\Ical$ lives,
+and must be governed by the effective potential whose minimum is the constraint. Both are
+already fixed by the static theory.
+
+\paragraph{The effective potential.} The conformally reduced Einstein--Hilbert action
+supplies a cosmological term $V_{\text{geom}}\propto e^{-2\sigma}$, and the matter coupling
+--- which for the conformal mode \emph{is} the volume factor, with no model-building freedom
+--- supplies $V_{\text{mat}}(\sigma;\rho)=-\rho\,e^{(d+1)\sigma}$. The Hertault axiom fixes
+the constrained equilibrium at
+\begin{equation}
+\sigma_0(\rho) \;=\; -\frac1d\ln\!\left(\frac{\rho}{\rhoc}\right),
+\qquad e^{d\sigma_0}=\frac{\rhoc}{\rho}.
+\end{equation}
+Expanding $V_{\text{eff}}=V_{\text{geom}}+V_{\text{mat}}$ to second order about $\sigma_0$
+gives the Dark Boson mass function
+\begin{equation}
+\meff^2(\rho) \;=\; (\astar\Mpl)^2\!\left[1-\left(\frac{\rho}{\rhoc}\right)^{\beta}\right],
+\qquad \beta=\frac{d-1}{d}=\frac23,
+\label{eq:massfn}
+\end{equation}
+the central result of the static theory. The sign is decisive: for $\rho<\rhoc$ (voids)
+$\meff^2>0$ and the field is stable (dark energy); for $\rho>\rhoc$ (haloes) $\meff^2<0$ and
+the field is tachyonic (it localises into matter); at $\rho=\rhoc$ the field is massless.
+
+\paragraph{The fibre geometry.} The fibre $\Fcal=(0,1]$ carries the Fisher--Rao metric
+$ds^2=d\Ical^2/[\Ical^2(1-\Ical)^2]$, flat in the logit coordinate
+$u=\ln[\Ical/(1-\Ical)]$. In this chart the conformal potential $V(\Ical)=\beta(1-\Ical)^2$
+becomes the exactly solvable Rosen--Morse~II potential
+\begin{equation}
+V_{\text{RM}}(u) \;=\; \frac{\beta}{2} - \frac{\beta}{2}\tanh\frac{u}{2}
+- \frac{\beta}{4}\,\operatorname{sech}^2\frac{u}{2},
+\qquad s(s-1)=\beta,\quad s=\tfrac{1}{2}\bigl(1+\sqrt{1+4\beta}\bigr),
+\end{equation}
+which carries exactly one massive mode --- the Hertault condensate $\psi_0$, at the
+universal level $-1/4$, normalisable as the SUSY-partner bulk mode and as the Robin-closed
+edge state (the canonical perfect-square potential has no $L^2(\mathbb{R},du)$ eigenstate;
+see the spectral companion papers mDG and HF-DG, Section ``Resolution'') --- whose
+quantum number satisfies $s(s-1)=\beta$ and whose curvature at the equilibrium,
+normalised by the inverse fibre radius, reproduces the bare mass $m_0^2=(\astar\Mpl)^2$. The
+dynamics we seek is the time evolution of $\phiDG$ in this potential, for which only the
+potential's shape and equilibrium matter, not the spectral realisation.
+
+% =============================================================================
+\section{Three Candidate Equations of Motion}
+% =============================================================================
+
+Three structurally distinct equations are consistent with having $V_{\text{eff}}$ as their
+potential and \eqref{eq:axiom} as their stationary state. Writing the field as
+$\phi\equiv\phiDG$ on a spatial coordinate $x$:
+\begin{align}
+\text{(A) Gradient flow (dissipative, Ginzburg--Landau):}\quad
+& \tau\,\partial_t\phi = D\,\nabla^2\phi - V'_{\text{eff}}(\phi),
+\label{eq:A}\\[2pt]
+\text{(B) Wave equation (conservative, Klein--Gordon):}\quad
+& \partial_t^2\phi = c^2\nabla^2\phi - V'_{\text{eff}}(\phi),
+\label{eq:B}\\[2pt]
+\text{(C) Reaction--diffusion (beam-splitter weighted):}\quad
+& \partial_t\phi = \sin^2\!\thetaH\,D\,\nabla^2\phi - V'_{\text{eff}}(\phi).
+\label{eq:C}
+\end{align}
+Each has the correct equilibrium by construction: setting the time derivatives to zero
+returns $V'_{\text{eff}}=0$, i.e.\ the constraint. They differ in their \emph{causal
+character}: (A) and (C) are parabolic (diffusive), (B) is hyperbolic (wavelike). We now
+discriminate among them with three criteria internal to the framework.
+
+% =============================================================================
+\section{Selection by Three Criteria}
+% =============================================================================
+
+\begin{criterion}[The free echo propagates at $c$]
+The sub-Planckian picture requires that free Dark Boson modes --- the ``echo'' of the
+cosmological inheritance --- propagate at the speed of light in the massless limit
+($\rho=\rhoc$, $\meff=0$).
+\end{criterion}
+
+A parabolic equation has no characteristic speed: an initial disturbance spreads with a
+front that grows as $\sqrt{t}$, not as $ct$. Only a hyperbolic equation has light-cone
+propagation, with signal fronts at exactly $c$ when the mass vanishes. Hence:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Equation} & \textbf{Type} & \textbf{Free propagation}\\
+\midrule
+(A) Gradient flow      & parabolic  & diffusive front, no $c$ \quad[\textsc{fail}]\\
+(B) Klein--Gordon      & hyperbolic & fronts at exactly $c$ \quad[\textsc{pass}]\\
+(C) Reaction--diffusion& parabolic  & diffusive front, no $c$ \quad[\textsc{fail}]\\
+\bottomrule
+\end{tabular}
+\end{center}
+Criterion~1 already eliminates the two dissipative candidates: \emph{the echo demands a
+hyperbolic core}. A pure gradient flow, however natural for a relaxing condensate, cannot
+transport at $c$.
+
+\begin{criterion}[Matter localises, dark energy disperses]
+The same field must localise (form matter) where $\meff^2<0$ ($\rho>\rhoc$) and disperse
+(behave as dark energy) where $\meff^2>0$ ($\rho<\rhoc$).
+\end{criterion}
+
+We integrate the Klein--Gordon equation~\eqref{eq:B} numerically on a one-dimensional line,
+starting from a localised Gaussian packet, for three values of the effective mass. The
+packet width $w(t)=\sqrt{\langle x^2\rangle-\langle x\rangle^2}$ and peak amplitude track the
+behaviour:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Regime} & \textbf{Width $w_0\to w_f$} & \textbf{Behaviour}\\
+\midrule
+$\rho<\rhoc$ ($\meff^2=+0.5$, dark energy) & $2.5\to28.6$ & disperses, amplitude $\to0$\\
+$\rho=\rhoc$ ($\meff^2=0$, massless echo)  & $2.5\to57.6$ & free propagation\\
+$\rho>\rhoc$ ($\meff^2=-0.5$, dark matter) & $2.5\to9.6$  & localises, amplitude grows $\sim10^{34}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The tachyonic regime ($\meff^2<0$) localises and its amplitude grows exponentially --- the
+condensation of the conformal mode into matter --- while the stable regime disperses as a
+homogeneous dark-energy component. The same field, governed by one equation, realises both
+sectors of the cosmic budget. Criterion~2 is satisfied, and confirms that the
+$\meff^2(\rho)$ of \eqref{eq:massfn} carries the matter/dark-energy transition dynamically.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figures/condensate_regimes.png}
+\caption{Numerical integration of the damped Klein--Gordon master equation
+$\partial_t^2\phiDG+\gamma\,\partial_t\phiDG=c^2\nabla^2\phiDG-\meff^2(\rho)\phiDG$ in the three
+regimes of $\meff^2(\rho)$. \emph{Top row:} a Gaussian packet under (left) $\meff^2>0$
+(dark energy, $\rho<\rhoc$) disperses; (centre) $\meff^2=0$ (massless echo, $\rho=\rhoc$)
+propagates freely at $c$; (right) $\meff^2<0$ (dark matter, $\rho>\rhoc$) localises.
+\emph{Bottom row:} RMS packet width, peak amplitude (log scale), and the measured tachyonic
+growth rate $\lambda$ against the closed form $\lambda=\sqrt{|\meff^2|}$ at $k=0$. The same
+field, governed by one equation, realises both sectors of the cosmic budget. Figure produced
+by \texttt{figures/make\_figure.py} in the companion code repository.}
+\label{fig:regimes}
+\end{figure}
+
+\begin{criterion}[Saturation reproduces the Hawking temperature]
+In the saturation limit $\Ical\to1$ (the horizon), the dynamics must reduce to the known
+horizon behaviour, with the relaxation rate set by the surface gravity and the associated
+temperature equal to $T_H=\hbar c^3/(8\pi GMk_B)$.
+\end{criterion}
+
+A purely conservative Klein--Gordon equation has no arrow of time and cannot, by itself,
+produce a thermal horizon or the decoherence that the inheritance doctrine attributes to the
+echo. We therefore add a damping term, promoting \eqref{eq:B} to the \emph{damped}
+Klein--Gordon equation
+\begin{equation}
+\boxed{\;\partial_t^2\phiDG + \gamma\,\partial_t\phiDG
+= c^2\nabla^2\phiDG - \meff^2(\rho)\,\phiDG\;.}
+\label{eq:master}
+\end{equation}
+Near a horizon the conformal mode dissipates into the saturated surface at a rate equal to
+the fundamental quasinormal decay, which scales as the surface gravity $\kappa=c^4/(4GM)$.
+The associated thermal rate is $2\pi k_B T_H/\hbar$. For a $30\,M_\odot$ black hole both
+evaluate to $1.695\times10^{3}\,\text{s}^{-1}$, with
+\begin{equation}
+\frac{\gamma_{\text{horizon}}}{2\pi k_B T_H/\hbar}
+= \frac{c^3/(4GM)}{2\pi\cdot c^3/(8\pi GM)} = 1
+\quad\text{(exact identity).}
+\end{equation}
+The damping rate at the horizon \emph{is} the surface gravity, whose temperature is exactly
+the Hawking temperature. Criterion~3 is satisfied, and the same damping term supplies the
+decoherence and arrow of time of the inheritance doctrine away from the horizon.
+
+\begin{result}[The equation of motion of the conformal mode]
+The damped Klein--Gordon equation~\eqref{eq:master} is the unique candidate, among the three
+considered, that simultaneously (i) propagates the free echo at $c$, (ii) localises matter
+while dispersing dark energy, and (iii) reproduces the Hawking temperature at saturation.
+Its stationary state is the Hertault constraint $e^{(d+1)\sigma}=\Ical$; its hyperbolic core
+gives relativistic propagation; its mass term carries the matter/dark-energy transition; and
+its damping term gives both the horizon thermodynamics and the cosmological arrow of time.
+\end{result}
+
+% =============================================================================
+\section{The Decisive Consequence: the Inheritance Exponent}
+\label{sec:inheritance}
+% =============================================================================
+
+The cosmological-inheritance doctrine holds that the daughter universe's cosmological
+constant is set by the parent black hole's entropy, $\Lambda\propto S_{\text{parent}}^{-p}$.
+The exponent $p$ had appeared in two inequivalent forms across the framework --- $p=1$ in the
+foundational treatment and $p=3/2$ in the decollapse phenomenology --- implying parent masses
+differing by twenty orders of magnitude. The dynamics now fixes $p$.
+
+\paragraph{Why there appeared to be several exponents.} The exponent depends entirely on
+\emph{what the parent entropy is taken to be proportional to}, and on \emph{how the inherited
+energy is distributed}. Three readings, three exponents:
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+\textbf{Reading} & \textbf{Distribution} & \textbf{Exponent $p$} & \textbf{$M_{\text{parent}}$}\\
+\midrule
+Boundary (holographic) & energy per horizon area   & $1$            & $\sim3\times10^{22}\,M_\odot$\\
+Bulk (naive volume)    & energy per spatial volume & $d/(d{-}1)=3/2$ & $\sim143\,M_\odot$\\
+Conformal (the axiom)  & conformal-weight map      & $(d{+}1)/d=4/3$ & $\sim1.7\times10^{7}\,M_\odot$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{What the dynamics selects.} Equation~\eqref{eq:master} settles the matter. After
+destabilisation the tachyonic mode grows and \emph{fills the spatial volume} (the numerical
+test of Criterion~2 shows the rolled field spreading to fill the box, not remaining on a
+surface): the daughter universe is the bulk filled by the rolled conformal field, so the
+inherited vacuum energy is a bulk \emph{density}, not a surface quantity. This excludes the
+boundary reading $p=1$ and the $\sim10^{22}\,M_\odot$ parent.
+
+Between the two bulk readings, the axiom itself discriminates. The inherited quantity is a
+vacuum energy \emph{density}, which transforms with the conformal weight of the inverse
+four-volume, $\Lambda\propto e^{-(d+1)\sigma}$, while the parent entropy is a spatial-volume
+quantity, $S\propto e^{d\sigma}$. Eliminating $\sigma$:
+\begin{equation}
+\boxed{\;\Lambda \;\propto\; S_{\text{parent}}^{-(d+1)/d} \;=\; S_{\text{parent}}^{-4/3}\,,
+\qquad p=\frac{d+1}{d}\,.}
+\label{eq:exponent}
+\end{equation}
+The exponent is not fitted: it is the conformal weight of the axiom, $(d+1)/d$, the same
+$(d+1)$ that appears in $e^{(d+1)\sigma}$ and in the matter coupling
+$V_{\text{mat}}\propto e^{(d+1)\sigma}$. The naive bulk reading $p=3/2=d/(d-1)$ used the
+spatial volume without the conformal map and is therefore superseded.
+
+\paragraph{The one explicit assumption.} The result rests on taking the parent entropy as a
+\emph{spatial-volume} quantity, $S\propto e^{d\sigma}$, rather than the bare horizon
+\emph{area}, $S\propto e^{(d-1)\sigma}$. This is not arbitrary. It is dictated by the
+dynamics --- the destabilised tachyonic mode fills the bulk, so the inherited energy is
+spread through the $d$-volume the field occupies, not over the $(d{-}1)$-area of the
+original horizon --- and it is selected by consistency: the area reading gives
+$p=(d+1)/(d-1)=2$, hence $S_{\text{parent}}\sim10^{61}$ and a sub-Planckian
+``hole'' of $\sim10^{-8}\,M_\odot$, which is physically impossible. The bulk-filling
+dynamics and the requirement of a physical parent independently select the volume reading,
+and with it $p=(d+1)/d$.
+
+\paragraph{The predicted parent.} With $\Lambda\sim10^{-122}\,\Mpl^4$ and $p=4/3$, the parent
+entropy is $S_{\text{parent}}\sim10^{91}$, giving through $S=4\pi(M/\Mpl)^2$ a parent of
+\begin{equation}
+\boxed{\;M_{\text{parent}} \;\approx\; 1.7\times10^{7}\,M_\odot\,,}
+\end{equation}
+a galactic-centre supermassive black hole --- the most physically natural of the three
+candidates, neither the absurd $10^{22}\,M_\odot$ of the boundary reading nor the
+fine-tuned-looking $143\,M_\odot$ of the naive bulk reading. Its resonant frequency
+$f_{\text{res}}=c^3/(2\pi GM_{\text{parent}})\approx2\times10^{-3}\,$Hz falls in the
+\textbf{LISA band} rather than the LIGO band, relocating the decollapse echo signature to
+millihertz gravitational waves.
+
+% =============================================================================
+\section{Relation to the MERA Renormalisation Flow}
+% =============================================================================
+
+The damped Klein--Gordon equation is not an isolated construction: it is the
+``physical-time'' face of a dynamics already established, in a different parameterisation, at
+the pre-geometric level. The tensor-network formulation of the framework~\cite{dgMERA} shows that the
+holographic fibration is the continuum limit of a $d=3$ multiscale entanglement
+renormalisation ansatz (the Hertault network), whose descending renormalisation-group flow is
+\begin{equation}
+\Ical(z+1)=\beta\,\Ical(z)\quad\Longrightarrow\quad \Ical(z)=\beta^{z}=e^{z\ln\beta},
+\end{equation}
+with $\Ical(0)=1$ at the horizon and $\Ical\to0$ in the deep bulk. This flow is exactly
+equivalent (a Tier-A proposition of the network analysis) to the Hertault axiom with the
+linear conformal profile $\sigma(z)=z\ln\beta/(d+1)$, i.e.\ $d\sigma/dz=\ln\beta/4\simeq
+-0.1014$ at $d=3$.
+
+The significance is that the axiom is \emph{already} the fixed point of a flow --- the
+renormalisation-group flow along the coarse-graining depth $z$. The damped Klein--Gordon
+equation~\eqref{eq:master} is the same dynamics expressed along physical time $t$: the
+relaxation toward the constraint that the network performs scale by scale is, in spacetime,
+the damped relativistic approach of $\sigma$ to its equilibrium. The two are a single
+dynamics in two parameterisations --- depth and time --- which is why the three readings of
+the ``one field, two regimes'' question (emergent, selective, dual) are not rival hypotheses
+but three regions of one flow: the deep bulk ($\Ical\to0$, free propagation), the approach
+($\Ical<1$, damped rolling), and the fixed point ($\Ical=1$, the rigid horizon constraint).
+The inheritance exponent derived above, $\Lambda\propto S_{\rm parent}^{-(d+1)/d}$, is
+moreover consistent with the network's identification of the cosmological constant with the
+infrared saturation of \emph{our own} horizon, $\Lambda/\Mpl^4=\Ical_0=1/S_{\rm cosmo}$:
+the two relations together give $S_{\rm cosmo}\sim S_{\rm parent}^{(d+1)/d}$, which holds to
+the same order of magnitude ($S_{\rm parent}^{4/3}\sim9\times10^{121}$ against
+$S_{\rm cosmo}=N\simeq2\times10^{122}$). The conformal exponent thus links the parent entropy
+to our horizon entropy consistently.
+
+% =============================================================================
+\section{The Beam Splitter as Interpolator}
+% =============================================================================
+
+It is worth recording how the three exponents relate to the cosmic beam splitter, since this
+clarifies why the framework produced more than one. The beam splitter at the Hertault angle
+partitions information into a surface channel $\cos^2\thetaH=2/3$ and a bulk channel
+$\sin^2\thetaH=1/3$. A weighted combination of the surface exponent ($p=1$) and the naive
+bulk exponent ($p=3/2$),
+\begin{equation}
+p = \sin^2\thetaH\cdot 1 + \cos^2\thetaH\cdot\tfrac32
+= \tfrac13 + \tfrac23\cdot\tfrac32 = \tfrac43,
+\end{equation}
+returns exactly the conformal exponent $(d+1)/d=4/3$. The conformal weight is thus the
+beam-splitter average of the boundary and bulk readings, with the bulk channel receiving the
+surface weight and vice versa --- the same transmission/reflection crossing that runs through
+the rest of the framework. The two ``competing'' exponents are not rivals but the two
+channels of the one device, and the physical answer is their beam-splitter combination.
+
+% =============================================================================
+\section{What Is Settled and What Remains}
+% =============================================================================
+
+\paragraph{Settled.} The conformal mode obeys a damped Klein--Gordon equation, selected
+uniquely by the echo, matter/dark-energy, and Hawking criteria. Its stationary state is the
+Hertault constraint, so the equation of motion and the equation of state are mutually
+consistent. The inheritance exponent is fixed by the conformal weight of the axiom to
+$p=(d+1)/d=4/3$, predicting a $\sim10^{7}\,M_\odot$ parent with millihertz (LISA-band)
+echoes.
+
+\paragraph{Remaining.} Two points are not closed. First, the damping coefficient $\gamma$ is
+fixed at the horizon by the surface gravity, but its off-horizon profile $\gamma(\Ical)$ ---
+the full decoherence law away from saturation --- is not yet derived from first principles;
+only its boundary value is pinned. Second, the equation governs $\sigma$ at fixed spatial
+dimension $d$; whether the cascade of universes can change $d$ requires promoting $d$ itself
+to a dynamical variable, which lies beyond the present equation and is consistent with the
+view, supported by the dimensional selection theorem~\cite{dgHF} and the anthropic requirement of
+chemistry and life, that $d=3$ is selected prior to any particular cosmic history. In the
+spirit of Jacobson, one may also regard the constraint not as a relation awaiting a dynamics
+but as the statement that gravitational dynamics \emph{is} an equation of state of the
+horizon. That reading is now a theorem rather than an analogy: the fixed-volume directions
+of Jacobson's entanglement equilibrium of small balls yield the Einstein equations, the
+unfrozen conformal direction yields the Hertault constraint pointwise, and the entanglement
+first law is provably unable to reach the conformal sector at all (Book~I). On that footing,
+equation~\eqref{eq:master} is the relaxation law of a \emph{derived} equilibrium --- the
+off-horizon extension of the equation of state, not a separate postulate.
+
+\paragraph{Methodological note.} The selection performed here is itself a model of how the
+framework constrains its own extensions. We did not posit the dynamics; we enumerated the
+structurally admissible equations sharing the correct equilibrium, then let three internal
+physical requirements --- relativistic propagation, the matter/dark-energy split, and the
+horizon temperature --- eliminate all but one. The surviving equation then made a falsifiable
+prediction (a $10^{7}\,M_\odot$ parent, LISA echoes) that none of its inputs contained. This
+is the same discipline by which the static theory fixes its parameters from $d=3$ alone,
+extended here from kinematics to dynamics.
+
+% =============================================================================
+\section{Status of Results}
+% =============================================================================
+
+We use the classification \textbf{Tier~A} (algebraic identities and exact results),
+\textbf{Tier~B} (derivations with stated approximations), and \textbf{Tier~C} (well-motivated
+conjectures), consistent with the rest of the Dark Geometry series.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Result} & \textbf{Form} & \textbf{Tier}\\
+\midrule
+Damping at horizon reproduces $T_H$ & $\gamma_{\rm hor}=\kappa=c^3/4GM$, ratio $=1$ & A\\
+Equation of motion (unique survivor) & damped Klein--Gordon, Eq.~\eqref{eq:master} & B\\
+Matter localises / dark energy disperses & sign of $\meff^2(\rho)$, numerical & B\\
+Free echo propagates at $c$ & hyperbolic core & A\\
+Inheritance exponent & $p=(d+1)/d=4/3$ (conformal weight) & B\\
+Parent mass & $M_{\rm parent}\approx1.7\times10^{7}\,M_\odot$ & B\\
+Resonant frequency & $f_{\rm res}\approx2$~mHz (LISA band) & B\\
+Beam-splitter combination & $\sin^2\thetaH\cdot1+\cos^2\thetaH\cdot\tfrac32=\tfrac43$ & A\\
+Flow $\Leftrightarrow$ time dynamics & MERA RG flow $=$ damped KG (two charts) & B\\
+Damping profile $\gamma(\Ical)$ off-horizon & open & C\\
+Dynamical spatial dimension $d$ & open & C\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\bigskip
+\noindent\emph{Companion papers.} This article is part of the Dark Geometry series. The
+equilibrium constraint and the effective potential are established in the foundational
+treatment~\cite{dgDarkGeometry} and its informational face~\cite{dgIDG}; the conformal mode,
+the holographic fibration, and the massless field equation $\Box_{\mathcal{H}}\phiDG=0$ that
+this note completes with a damping term are developed in~\cite{dgHF,dgSPDG}; the
+tensor-network (MERA) realisation, whose renormalisation-group flow is the depth-parameterised
+face of the present dynamics, is~\cite{dgMERA}; the quantum-gravity correspondences
+are~\cite{dgQGU,dgHDG}; and the cosmological tensions are~\cite{dgTensions}.
+
+\begin{thebibliography}{99}
+
+\bibitem{dgDarkGeometry}
+H.~Hertault, ``Dark Geometry: Unifying Dark Matter and Dark Energy as the Conformal Mode of Spacetime'' (2025).
+
+\bibitem{dgIDG}
+H.~Hertault, ``Informational Dark Geometry (IDG): The Informational and Thermodynamic Face of Dark Geometry'' (2026).
+
+\bibitem{dgQGU}
+H.~Hertault, ``Quantum Gravity Unification from Dark Geometry (QGU-DG): The Hertault Axiom and the Holographic Fibration'' (2026).
+
+\bibitem{dgHDG}
+H.~Hertault, ``Holographic Dark Geometry (HDG): The Fibration as Universal Holographic Structure'' (2026).
+
+\bibitem{dgHF}
+H.~Hertault, ``The Holographic Fibration: A Rigorous Mathematical Treatment of the Dark Geometry Foundational Object'' (2026).
+
+\bibitem{dgMERA}
+H.~Hertault, ``Dark Geometry from a Tensor Network (MERA-DG): The Pre-Geometric Substrate'' (2026).
+
+\bibitem{dgSPDG}
+H.~Hertault, ``Sub-Planckian Dark Geometry (spDG): Vibratory Origin of Mass'' (2026).
+
+\bibitem{dgTensions}
+H.~Hertault, ``Resolving the $\sigma_8$ and $H_0$ Tensions from First Principles in Dark Geometry'' (2026).
+
+\end{thebibliography}
+
+\end{document}

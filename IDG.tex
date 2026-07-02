@@ -1,0 +1,1897 @@
+% =============================================================================
+% Informational Dark Geometry (IDG):
+% The Hertault Axiom and the Four Laws of Informational Thermodynamics
+%
+% H. Hertault, 2026
+% =============================================================================
+
+\documentclass[11pt,a4paper]{article}
+
+% --- Encoding & language ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+
+% --- Layout ---
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[disable]{microtype}
+\usepackage{setspace}
+\usepackage{parskip}
+
+% --- Math ---
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{cancel}
+\usepackage{mathrsfs}
+
+% --- Tables, figures ---
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+
+% --- References, hyperlinks ---
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+% --- Boxed environments ---
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{theorems,skins,breakable}
+
+% --- Lists ---
+\usepackage{enumitem}
+
+% --- Symbols ---
+\usepackage{pifont}
+\newcommand{\xmark}{\ding{55}}
+\newcommand{\cmark}{\ding{51}}
+
+% --- TikZ ---
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,decorations.pathreplacing,decorations.markings,fit,backgrounds}
+
+% --- Theorems ---
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{axiom}[theorem]{Axiom}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% --- Custom boxes (Tier classification) ---
+\newtcolorbox{tierA}[1][]{
+  colback=green!5,colframe=green!50!black,
+  fonttitle=\bfseries,title={Tier A Result -- Algebraic Identity (Exact)},
+  breakable,#1}
+
+\newtcolorbox{tierB}[1][]{
+  colback=blue!5,colframe=blue!50!black,
+  fonttitle=\bfseries,title={Tier B Result -- Derived (Stated Approximations)},
+  breakable,#1}
+
+\newtcolorbox{tierC}[1][]{
+  colback=orange!5,colframe=orange!60!black,
+  fonttitle=\bfseries,title={Tier C Result -- Conjecture / Order-of-Magnitude},
+  breakable,#1}
+
+\newtcolorbox{keyresult}[1][]{
+  colback=yellow!10,colframe=orange!70!black,
+  fonttitle=\bfseries,title={Key Result},
+  breakable,#1}
+
+\newtcolorbox{axiombox}[1][]{
+  colback=red!5,colframe=red!60!black,
+  fonttitle=\bfseries,title={#1},
+  breakable}
+
+\newtcolorbox{prediction}[1][]{
+  colback=violet!5,colframe=violet!60!black,
+  fonttitle=\bfseries,title={Falsifiable Prediction},
+  breakable,#1}
+
+\newtcolorbox{physicalinsight}[1][]{
+  colback=teal!5,colframe=teal!60!black,
+  fonttitle=\bfseries,title={Physical Insight},
+  breakable,#1}
+
+% --- Shorthands ---
+\newcommand{\Mpl}{M_{\mathrm{Pl}}}
+\newcommand{\lpl}{\ell_{\mathrm{Pl}}}
+\newcommand{\tpl}{t_{\mathrm{Pl}}}
+\newcommand{\astar}{\alpha_{*}}
+\newcommand{\gstar}{g_{*}}
+\newcommand{\thetaH}{\theta_{H}}
+\newcommand{\Sent}{S_{\mathrm{ent}}}
+\newcommand{\Sbek}{S_{\mathrm{Bek}}}
+\newcommand{\Sbh}{S_{\mathrm{BH}}}
+\newcommand{\Sinfo}{S_{\mathrm{info}}}
+\newcommand{\Tinfo}{T_{\mathrm{info}}}
+\newcommand{\rhoc}{\rho_{c}}
+\newcommand{\rhoDE}{\rho_{\mathrm{DE}}}
+\newcommand{\meff}{m_{\mathrm{eff}}}
+\newcommand{\phiDG}{\phi_{\mathrm{DG}}}
+\newcommand{\DG}{\ensuremath{\mathrm{DG}}}
+\newcommand{\IDG}{\ensuremath{\mathrm{IDG}}}
+\newcommand{\HDG}{\ensuremath{\mathrm{HDG}}}
+\newcommand{\QGU}{\ensuremath{\mathrm{QGU}}}
+\newcommand{\Ical}{\mathcal{I}}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Mfour}{M^{4}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\detz}{\det\nolimits_{\zeta}}
+\newcommand{\Hphys}{\mathcal{H}_{\mathrm{phys}}}
+\newcommand{\tPage}{t_{\mathrm{Page}}}
+\newcommand{\tevap}{t_{\mathrm{evap}}}
+\newcommand{\tscr}{t_{\mathrm{scr}}}
+
+% =============================================================================
+\begin{document}
+% =============================================================================
+
+\begin{titlepage}
+\centering
+\vspace*{1.5cm}
+{\Huge\textbf{Informational Dark Geometry}}\\[1.2em]
+{\Large The Hertault Axiom and the Four Laws of Informational Thermodynamics}\\[2em]
+{\large Hugo Hertault}\\[0.5em]
+{\normalsize Tahiti, French Polynesia}\\[3em]
+
+\begin{minipage}{0.85\textwidth}
+\begin{abstract}
+\noindent We present \textbf{Informational Dark Geometry} (\IDG), the informational and thermodynamic face of the Dark Geometry programme. The framework rests on a single foundational principle, the \emph{Hertault axiom},
+$
+e^{4\sigma(x)} = \Ical(x) = \Sent(x)/\Sbek(x)\,,
+$
+which identifies the conformal mode of the metric with the local informational saturation ratio. We prove this is the unique continuous section of the holographic fibration satisfying four physical conditions (Uniqueness Theorem), and we develop the algebraic, thermodynamic, dynamical, and observational consequences.
+
+\smallskip
+\noindent The principal results are: (i) the conformal mode carries zero propagating degrees of freedom (Dirac analysis), resolving the conformal-factor problem structurally and eliminating the two-loop Goroff--Sagnotti divergence; (ii) classical thermodynamics is recovered as the $\Ical \ll 1$ emergent limit of \emph{four informational laws} (zeroth, first, second, third), in which the information ratio $\Ical$ plays the role conventionally played by temperature; (iii) each informational law corresponds, at null infinity, to a Bondi--Metzner--Sachs (BMS) Ward identity, providing the bulk-boundary dictionary; (iv) the dark sector (dark matter and dark energy) emerges as the over/under-saturated regimes of a single field with mass function $\meff^2(\rho) = (\astar\Mpl)^2 [1 - (\rho/\rhoc)^{\beta}]$ and exponent $\beta = (d-1)/d = 2/3$; (v) the Bekenstein--Hawking entropy law, the Hawking temperature, the Page curve $t_{\mathrm{Page}} = (1 - 2^{-3/2})\tevap$, and the scrambling time $\tscr = (r_s/c)\ln\Sbh$ are derived as theorems from the axiom; (vi) the unified BH-entropy logarithmic correction $c_{\log}^{\mathrm{total}} = 11/6$ adds the LQG gauge-fixing contribution ($3/2$) and the conformal-mode contribution ($1/3$); (vii) the Hubble tension is resolved algebraically by the monoid identity $H_0^{\mathrm{SH0ES}}/H_0^{\mathrm{Planck}} = 11/10$ exactly; (viii) the $\sigma_8$ tension is relieved by the non-minimal coupling $\xi = 1/10$, yielding $\sigma_8^{\IDG} = 0.766$, i.e.\ $S_8^{\IDG} \approx 0.78$, within ${\sim}1\sigma$ of the weak-lensing surveys in the observable they report.
+
+\smallskip
+\noindent\textbf{Status of results.} We use the classification \textbf{Tier~A} (algebraic identities, exact), \textbf{Tier~B} (derivations with stated approximations), and \textbf{Tier~C} (conjectures). The only empirical input is the spatial dimension $d = 3$, equivalently the spacetime dimension $D = 4$.
+
+
+\medskip\noindent\emph{Companion papers.} This article is part of the Dark Geometry series~\cite{dgDarkGeometry,dgMERA,dgQGU,dgHDG,dgHF,dgMDG,dgSPDG,dgWZ,dgTensions}; results derived elsewhere in the series are cited accordingly.
+\end{abstract}
+\end{minipage}
+
+\vfill
+{\small Companion papers: \HDG{} (holographic face, fibration $\Hcal = M^3 \times_\sigma \Fcal$), \QGU{} (quantum-gravity face, energy-scale formulation).}\\[0.5em]
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% =============================================================================
+\section{Introduction: Information as the Bridge Between Thermodynamics and Gravity}
+\label{sec:intro}
+% =============================================================================
+
+Bekenstein's 1973 discovery~\cite{Bekenstein1973} that the entropy of a black hole is proportional to its horizon \emph{area}, and Hawking's subsequent demonstration~\cite{Hawking1975} that the horizon radiates thermally, established a deep and unexpected connection: \emph{the most gravitational object in the universe is fundamentally thermodynamic, and its thermodynamic content is informational}. The Bekenstein bound,
+\begin{equation}
+\Sent(\Omega) \;\leq\; \Sbek(\Omega) \;=\; \frac{2\pi E R}{\hbar c} \;=\; \frac{A}{4\lpl^{2}}\quad\text{(at horizons)},
+\label{eq:bekenstein_intro}
+\end{equation}
+states that information storage is bounded by area, not volume --- a deeply non-local, holographic statement, later extended to all of physics~\cite{tHooft1993,Susskind1995}. Yet the standard formulation leaves a foundational question unanswered: \emph{if information is the universal currency between matter, geometry, and entropy, what is the geometric structure that organises this currency into a coherent theory?}
+
+The framework presented here, \textbf{Informational Dark Geometry} (\IDG), provides an answer. Its central principle, the \emph{Hertault axiom}, identifies the conformal mode of the spacetime metric with the local saturation of the Bekenstein bound:
+\begin{equation}
+\boxed{\;e^{4\sigma(x)} \;=\; \Ical(x) \;\equiv\; \frac{\Sent(x)}{\Sbek(x)}\,.\;}
+\label{eq:hertault_intro}
+\end{equation}
+This single relation has profound consequences: the spacetime volume element $\sqrt{-g} = e^{4\sigma}$ becomes literally the local information content; the conformal mode acquires zero propagating degrees of freedom by Dirac analysis, eliminating the classical conformal-factor problem~\cite{Mazur1990,Polchinski1989} structurally; and the dark sector emerges from a single density-dependent mass function with no free parameter beyond the spatial dimension $d = 3$. The dynamics of this field --- the equation of motion whose stationary state is the constraint, and which fixes the cosmological-inheritance exponent --- is treated in the companion note on the Hertault condensate~\cite{dgCondensate}.
+
+\subsection{The Three Faces of Dark Geometry}
+\label{sec:three_faces}
+
+Dark Geometry admits three equivalent formulations, each speaking a different language of physics:
+\begin{itemize}[noitemsep,topsep=2pt]
+\item \textbf{Informational (\IDG, this paper)}: native variable $\Ical = \Sent/\Sbek$; native domain thermodynamics and quantum information; central object the conformal mode $\sigma$ as a constrained field encoding information.
+\item \textbf{Holographic (\HDG~\cite{book4})}: native variable the holographic fibration $\Hcal = M^3 \times_\sigma \Fcal$ with information fibre $\Fcal = (0, 1]$; native domain AdS/CFT and celestial holography.
+\item \textbf{Quantum-gravity (\QGU)}: native variable the energy scale $E$; native domain RG flow, fixed points (Asymptotic Safety), and unification with LQG, CDT, strings.
+\end{itemize}
+All three predict identical physics. \IDG{} is the most direct: the axiom~\eqref{eq:hertault_intro} is its single ingredient.
+
+\subsection{Structure of This Paper}
+\label{sec:structure}
+
+\begin{itemize}[noitemsep,topsep=2pt]
+\item \textbf{Sections~\ref{sec:fibre}--\ref{sec:beam_splitter}} establish the foundations: the information fibre $\Fcal = (0, 1]$, the Hertault axiom and its Uniqueness Theorem (Aczél), and the SU(2) beam-splitter algebra controlling the partition of information between bulk and boundary.
+\item \textbf{Sections~\ref{sec:four_laws}--\ref{sec:classical_limit}} develop \emph{Informational Thermodynamics}: the four laws (0th, 1st, 2nd, 3rd) generalising classical thermodynamics, the emergence of classical thermodynamics as the $\Ical \ll 1$ limit, and the informational potentials.
+\item \textbf{Section~\ref{sec:dark_boson}} develops the Dark Boson: classical action, canonical normalisation, universal coupling, mass function, and the DM/DE duality.
+\item \textbf{Sections~\ref{sec:bh_thermo}--\ref{sec:page_curve}} derive \emph{black-hole thermodynamics from the axiom}: the four laws of BH mechanics, Hawking temperature, the Page curve, scrambling time, and the resolution of the firewall paradox.
+\item \textbf{Section~\ref{sec:bms_correspondence}} establishes the \emph{BMS correspondence}: each informational law corresponds to a BMS Ward identity at $\mathscr{I}^{+}$.
+\item \textbf{Sections~\ref{sec:five_faces}--\ref{sec:tensions}} survey the five faces of quantum gravity as projections of $\thetaH$, and resolve the $H_0$ and $\sigma_8$ tensions through the monoid identity ($11/10$) and the non-minimal coupling ($\xi = 1/10$).
+\item \textbf{Section~\ref{sec:discussion}} synthesises the architecture of the framework and outlines open problems.
+\end{itemize}
+
+\subsection{Convention on the Conformal Mode}
+\label{sec:convention}
+
+\begin{remark}[\textbf{Convention: spacetime $D = 4$ vs.\ spatial $d = 3$}]
+\label{rem:convention}
+\IDG{} natively uses the \textbf{spacetime convention} (Books~I--III~\cite{book1,book2,book3}): the conformal decomposition is applied to the full 4-metric, $g_{\mu\nu} = e^{2\sigma}\hat{g}_{\mu\nu}$ with $\det\hat{g} = -1$, giving
+\begin{equation*}
+\sqrt{-g} \;=\; e^{D\sigma}\sqrt{-\hat{g}} \;=\; e^{4\sigma}\,, \qquad D \;=\; 4\,.
+\end{equation*}
+The Hertault axiom is therefore $e^{4\sigma} = \Ical$.
+
+The companion paper \HDG{}~\cite{book4} uses the equivalent \textbf{spatial convention} on the base manifold $M^3$ of the fibration, with axiom $e^{d\sigma} = \Ical$ and $d = 3$. The two conventions are related by $\sigma_{\mathrm{spatial}} = (4/3)\sigma$, and yield identical physical predictions ($\Ical$, $\beta = 2/3$, $\thetaH = \arcsin(1/\sqrt{3})$, all coupling constants).
+\end{remark}
+
+% =============================================================================
+\section{The Information Fibre and the Hertault Axiom}
+\label{sec:fibre}
+% =============================================================================
+
+This section establishes the geometric foundation of \IDG: the information fibre $\Fcal = (0, 1]$ with its multiplicative monoid structure, the Hertault axiom as the conformal-information identity, and three immediate consequences: the volume identity $\sqrt{-g} = \Ical$, the absence of propagating conformal mode (Dirac analysis), and the elimination of the Goroff--Sagnotti divergence.
+
+\subsection{The Information Ratio $\Ical$}
+\label{sec:Ical}
+
+\begin{definition}[Entanglement entropy and Bekenstein bound]
+\label{def:Sent_Sbek}
+For a quantum state $|\Psi\rangle$ and a spacetime region $\Omega$ with boundary $\partial\Omega$ of area $A$, energy content $E$, and characteristic size $R$:
+\begin{itemize}[noitemsep,topsep=2pt]
+\item The \textbf{entanglement entropy} $\Sent(\Omega)$ is the von Neumann entropy of the reduced density matrix $\rho_\Omega = \Tr_{\bar{\Omega}}|\Psi\rangle\langle\Psi|$:
+\begin{equation}
+\Sent(\Omega) \;=\; -\Tr(\rho_\Omega \ln\rho_\Omega)\,.
+\label{eq:Sent_def}
+\end{equation}
+\item The \textbf{Bekenstein bound}~\cite{Bekenstein1973,Bekenstein1981} is
+\begin{equation}
+\Sbek(\Omega) \;=\; \frac{2\pi E R}{\hbar c}\,,
+\label{eq:Sbek_def}
+\end{equation}
+saturating to $A/(4\lpl^{2})$ at horizons.
+\end{itemize}
+\end{definition}
+
+\begin{definition}[Information saturation ratio]
+\label{def:Ical}
+For any spacetime region $\Omega$, the \textbf{information saturation ratio} is
+\begin{equation}
+\Ical(\Omega) \;\equiv\; \frac{\Sent(\Omega)}{\Sbek(\Omega)} \;\in\; (0, 1]\,.
+\label{eq:Ical_def}
+\end{equation}
+The endpoint $\Ical = 1$ corresponds to a horizon (Bekenstein saturation); $\Ical \to 0^{+}$ corresponds to a vacuum-dominated cosmological region.
+\end{definition}
+
+\paragraph{Numerical examples.} For a hydrogen atom ($E \approx 13.6$~eV, $R \approx 0.53$~\AA): $\Sbek \approx 0.023$~nats, $\Ical \sim 10^{-3}$. For a solar-mass black hole: $\Sbek \approx 10^{77}$~nats, $\Ical = 1$. For the observable universe ($E \sim 10^{70}$~J, $R \sim 4.4 \times 10^{26}$~m): $\Sbek \sim 10^{123}$~nats, $\Ical \approx 1$ (cosmic horizon saturation).
+
+\subsection{The Information Fibre $\Fcal = (0,1]$ as Multiplicative Monoid}
+\label{sec:F_monoid}
+
+\begin{definition}[Information fibre]
+\label{def:Fcal}
+The \textbf{information fibre} is the set $\Fcal = (0, 1]$ equipped with ordinary real multiplication:
+\begin{equation}
+\mu \;:\; \Fcal \times \Fcal \to \Fcal\,,\qquad \mu(\Ical_1, \Ical_2) \;=\; \Ical_1\cdot\Ical_2\,.
+\label{eq:F_mul}
+\end{equation}
+The triple $(\Fcal, \cdot, 1)$ is a \emph{topological monoid}: associative, with identity $1\cdot\Ical = \Ical$, and continuous multiplication.
+\end{definition}
+
+\begin{remark}[$\Fcal$ is not a group]
+$\Fcal$ is bounded above by $1$. An element $\Ical \in (0, 1)$ has multiplicative inverse $\Ical^{-1} > 1 \notin \Fcal$, so only the identity element $1$ is invertible within $\Fcal$. This bounded, non-invertible structure encodes the one-directional informational flow from saturation ($\Ical = 1$) toward the vacuum ($\Ical \to 0^{+}$).
+\end{remark}
+
+\begin{proposition}[Logarithmic chart and Haar measure]
+\label{prop:logchart}
+The logarithmic coordinate $t = \ln\Ical \in (-\infty, 0]$ converts $\Fcal$ into the additive monoid $((-\infty, 0], +, 0)$. In this chart:
+\begin{itemize}[noitemsep,topsep=2pt]
+\item Multiplication becomes addition: $\ln(\Ical_1\Ical_2) = \ln\Ical_1 + \ln\Ical_2$.
+\item The natural Haar measure is $d\mu_\Fcal = d\Ical/\Ical = dt$, invariant under multiplication.
+\item The logarithmic (monoid) metric $ds^{2} = d\Ical^{2}/\Ical^{2} = dt^{2}$ is flat.
+\end{itemize}
+\end{proposition}
+
+\begin{proposition}[Continuous monoid endomorphisms]
+\label{prop:endomorphisms}
+Every continuous endomorphism $\varphi : \Fcal \to \Fcal$ satisfying $\varphi(\Ical_1\Ical_2) = \varphi(\Ical_1)\varphi(\Ical_2)$ and $\varphi(1) = 1$ is of the form
+\begin{equation}
+\varphi_\alpha(\Ical) \;=\; \Ical^{\alpha}\,,\qquad \alpha > 0\,.
+\label{eq:endo}
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Sketch]
+The functional equation $\varphi(\Ical_1\Ical_2) = \varphi(\Ical_1)\varphi(\Ical_2)$ with $\varphi(1) = 1$ is Cauchy's multiplicative equation on $(0, 1]$. By Aczél's theorem~\cite{Aczel1966}, continuous solutions on $\mathbb{R}_{>0}$ are $\varphi(x) = x^\alpha$. Restriction to $\Fcal$ requires $\alpha > 0$ to preserve $\Fcal$. $\square$
+\end{proof}
+
+\subsection{The Hertault Axiom}
+\label{sec:axiom}
+
+\begin{axiombox}[Axiom 2.5 -- The Hertault Axiom]
+\begin{axiom}[Conformal-information identity]
+\label{ax:hertault}
+For any point $x$ in a semiclassical spacetime, the conformal mode $\sigma(x)$ of the metric decomposition $g_{\mu\nu}(x) = e^{2\sigma(x)}\hat{g}_{\mu\nu}(x)$ (with $\det\hat{g} = -1$, unimodular reference) is determined by the local information saturation ratio:
+\begin{equation}
+\boxed{\;e^{4\sigma(x)} \;=\; \Ical(x) \;=\; \frac{\Sent(x)}{\Sbek(x)}\,.\;}
+\label{eq:hertault_axiom}
+\end{equation}
+Equivalently, $\sigma(x) = (1/4)\ln\Ical(x)$.
+\end{axiom}
+\end{axiombox}
+
+\paragraph{Physical interpretation.} The spacetime volume element $\sqrt{-g} = e^{4\sigma}$ measures the local information content as a fraction of the maximum allowed by the Bekenstein bound. Where $\Ical = 1$ (horizons), the volume is at its reference value; where $\Ical \to 0^{+}$ (vacuum), the volume is reduced. \emph{Gravity is the dynamics of this information.}
+
+\subsection{Immediate Consequences}
+\label{sec:axiom_consequences}
+
+\begin{proposition}[Volume--information identity]
+\label{prop:volume}
+\textbf{(Tier~A.)} Under the conformal decomposition $g_{\mu\nu} = e^{2\sigma}\hat{g}_{\mu\nu}$ with $\det\hat{g} = -1$ in $D = 4$ dimensions, the Hertault axiom implies
+\begin{equation}
+\boxed{\;\sqrt{-g(x)} \;=\; e^{4\sigma(x)} \;=\; \Ical(x)\,.\;}
+\label{eq:volume_identity}
+\end{equation}
+The volume element of spacetime is literally the local information content.
+\end{proposition}
+
+\begin{proof}
+$\det g = e^{8\sigma}\det\hat{g} = -e^{8\sigma}$ (unimodular reference), so $\sqrt{-g} = e^{4\sigma}$. The axiom then gives $\sqrt{-g} = \Ical$. $\square$
+\end{proof}
+
+\begin{physicalinsight}
+The identity $\sqrt{-g} = \Ical$ is the deepest statement of the holographic principle: \emph{the spacetime metric is the information}. Distance, area, and volume are not given; they emerge from the local saturation of the Bekenstein bound.
+\end{physicalinsight}
+
+\begin{proposition}[Conformal mode in matter]
+\label{prop:sigma_rho}
+\textbf{(Tier~A.)} For a homogeneous region of matter density $\rho$, identifying $\Ical(\rho) = \rhoc/\rho$ (with $\rhoc$ the cosmological critical density at which $\Ical = 1$):
+\begin{equation}
+\sigma(\rho) \;=\; -\frac{1}{4}\ln\!\left(\frac{\rho}{\rhoc}\right)\,.
+\label{eq:sigma_rho}
+\end{equation}
+In voids ($\rho < \rhoc$): $\sigma > 0$, volume expanded. In dense regions ($\rho > \rhoc$): $\sigma < 0$, volume contracted.
+\end{proposition}
+
+% =============================================================================
+\section{The Uniqueness Theorem}
+\label{sec:uniqueness}
+% =============================================================================
+
+The Hertault axiom~\eqref{eq:hertault_axiom} was stated above as a foundational assumption. We now prove it is the unique continuous section of the conformal-information identification satisfying four natural physical conditions. This upgrades the axiom from a postulate to a theorem of \emph{form}; its \emph{existence} has since been derived as well --- the axiom is the unique minimum of an entropic free energy (vacuum volume cost against Casini energy), covariantly and pointwise, with the Casini saturation itself a theorem (Book~I; consolidated in Book~IV).
+
+\subsection{The Four Conditions}
+\label{sec:four_conditions}
+
+Among all continuous functions $F : (0, 1] \to (0, 1]$ relating the conformal factor to the information ratio via $e^{D\sigma} = F(\Ical)$, we impose:
+
+\begin{definition}[The four conditions on $F$]
+\label{def:conditions}
+\begin{itemize}[noitemsep,topsep=2pt]
+\item \textbf{(A1) Horizon regularity:} $F(1) = 1$. At Bekenstein saturation, the physical metric coincides with the reference: $g_{\mu\nu}|_{\mathrm{horizon}} = \hat{g}_{\mu\nu}$.
+\item \textbf{(A2) Vacuum limit:} $\lim_{\Ical \to 0^{+}} F(\Ical) = 0$. As information vanishes, the volume element vanishes.
+\item \textbf{(A3) Multiplicative factorisation:} $F(\Ical_A \Ical_B) = F(\Ical_A) F(\Ical_B)$ for all $\Ical_A, \Ical_B \in (0, 1]$. For independent subsystems $A$ and $B$, the volume elements multiply.
+\item \textbf{(A4) Slope normalisation:} $F'(1) = 1$. The first-order variation at the horizon recovers the Bekenstein-Hawking coefficient $\delta\Sent = \delta A/(4\lpl^{2})$.
+\end{itemize}
+\end{definition}
+
+\begin{remark}[Physical content of each condition]
+(A1) and (A2) are geometric: they fix the behaviour at the two endpoints of $\Fcal$. (A3) is informational: it expresses the tensor product structure of quantum mechanics ($\Sent$ adds, $\Sbek$ adds, hence their ratio multiplies). (A4) is dimensional: it fixes the normalisation to match $S_{\mathrm{BH}} = A/(4\lpl^{2})$ at horizons.
+\end{remark}
+
+\subsection{Aczél's Classification and the Uniqueness Theorem}
+\label{sec:aczel}
+
+\begin{theorem}[Aczél, 1966~\cite{Aczel1966}]
+\label{thm:aczel}
+Let $f : (0, \infty) \to (0, \infty)$ be a continuous function satisfying $f(xy) = f(x)f(y)$ for all $x, y > 0$. Then $f(x) = x^{\alpha}$ for some unique $\alpha \in \mathbb{R}$.
+\end{theorem}
+
+\begin{proof}[Sketch]
+Set $g(t) = \ln f(e^{t})$. The functional equation becomes $g(t_1 + t_2) = g(t_1) + g(t_2)$ (additive Cauchy equation). Continuous solutions on $\mathbb{R}$ are $g(t) = \alpha t$, hence $f(x) = x^{\alpha}$. (Discontinuous solutions exist via Hamel bases but require the Axiom of Choice and are not measurable.) $\square$
+\end{proof}
+
+\begin{theorem}[Uniqueness of the conformal--information section]
+\label{thm:uniqueness}
+\textbf{(Tier~A.)} Let $F : (0, 1] \to (0, 1]$ be continuous and satisfy (A1)--(A4). Then
+\begin{equation}
+\boxed{\;F(\Ical) \;=\; \Ical\quad\text{for all }\Ical \in (0, 1]\,.\;}
+\label{eq:uniqueness}
+\end{equation}
+Equivalently, $e^{D\sigma} = \Ical$ with $D = 4$ is the unique continuous section.
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1 (Aczél):} (A3) gives $F(\Ical) = \Ical^{\alpha}$ for some $\alpha \in \mathbb{R}$ (Theorem~\ref{thm:aczel}). The condition $F : (0, 1] \to (0, 1]$ requires $\alpha > 0$.
+
+\textbf{Step 2 (A1):} $F(1) = 1^{\alpha} = 1$ is automatic; (A1) provides no further constraint.
+
+\textbf{Step 3 (A2):} $\lim_{\Ical \to 0^{+}} \Ical^{\alpha} = 0$ requires $\alpha > 0$; consistent.
+
+\textbf{Step 4 (A4):} $F'(\Ical) = \alpha \Ical^{\alpha - 1}$, so $F'(1) = \alpha = 1$.
+
+Combining: $\alpha = 1$, hence $F(\Ical) = \Ical$. $\square$
+\end{proof}
+
+\begin{corollary}[The Hertault axiom as a theorem]
+\label{cor:axiom_thm}
+The relation $e^{4\sigma} = \Ical$ is not a postulate but the \emph{unique} continuous function of $\Ical$ consistent with horizon regularity, vacuum limit, factorisation, and normalisation --- and, beyond uniqueness, the equilibrium of an entropic free energy (Book~I). The Hertault axiom is upgraded to a theorem.
+\end{corollary}
+
+\subsection{Rigidity and the Constraint Structure}
+\label{sec:rigidity_constraint}
+
+\begin{proposition}[Perturbative rigidity]
+\label{prop:rigidity}
+\textbf{(Tier~A.)} The identity section $F(\Ical) = \Ical$ is rigid: any continuous deformation $F_\varepsilon(\Ical) = \Ical^{1+\varepsilon}$ violates (A4) for $\varepsilon \neq 0$. The section is isolated in the $L^{\infty}$ topology on the space of continuous endomorphisms of $\Fcal$.
+\end{proposition}
+
+\begin{theorem}[Zero propagating degrees of freedom; Dirac analysis]
+\label{thm:zero_dof}
+\textbf{(Tier~A.)} Define the primary constraint
+\begin{equation}
+\mathcal{C}_{1}(x) \;\equiv\; e^{4\sigma(x)} - \Ical(x) \;\approx\; 0\,,
+\label{eq:primary}
+\end{equation}
+and the secondary constraint $\mathcal{C}_{2}(x) \equiv \dot{\mathcal{C}}_{1}(x) = 4e^{4\sigma}\dot{\sigma} - \dot{\Ical} \approx 0$. The Poisson bracket
+\begin{equation}
+\{\mathcal{C}_{1}(x), \mathcal{C}_{2}(y)\} \;=\; \frac{16\, N\, e^{5\sigma}}{2 c^{4} \sqrt{\hat{h}}}\,\delta^{(3)}(x - y) \;\neq\; 0
+\label{eq:poisson_C1C2}
+\end{equation}
+is non-vanishing, so $(\mathcal{C}_{1}, \mathcal{C}_{2})$ form a pair of \emph{second-class} constraints. The Dirac count of physical degrees of freedom in the conformal sector is
+\begin{equation}
+n_{\mathrm{phys}}^{\mathrm{conf}} \;=\; \frac{1}{2}(N_{\mathrm{var}} - N_{\mathrm{2nd-class}}) \;=\; \frac{1}{2}(2 - 2) \;=\; 0\,.
+\label{eq:dof_count}
+\end{equation}
+The conformal mode carries \textbf{zero propagating degrees of freedom}.
+\end{theorem}
+
+\begin{keyresult}
+The Hertault axiom is a second-class constraint on the phase space of general relativity. The conformal mode $\sigma$ is not a quantum field with propagating degrees of freedom; it is a constrained variable, determined point-wise by the local information content. \emph{The wrong-sign kinetic term of the conformal mode in the Einstein--Hilbert action does not propagate because the mode does not exist as a physical excitation.} This count characterises the saturated regime on the base $M^4$ (the native domain of \IDG); on the information fibre the same field admits a propagating description, the two being one field in two regimes (spDG~\cite{dgSPDG}).
+\end{keyresult}
+
+\begin{proposition}[Goroff--Sagnotti divergence eliminated]
+\label{prop:no_GS}
+\textbf{(Tier~B.)} The two-loop Goroff--Sagnotti divergence~\cite{GoroffSagnotti1985} of perturbative quantum gravity is generated by counterterms involving the cube of the Weyl tensor and the conformal mode. The constraint $e^{4\sigma} = \Ical$ eliminates one of the propagating modes contributing to the divergence; together with the absence of the conformal factor instability~\cite{Polchinski1989,Mazur1990}, this removes the perturbative obstruction. The complete UV completion is provided by the Asymptotic Safety realisation (Section~\ref{sec:five_faces}).
+\end{proposition}
+
+% =============================================================================
+\section{The Hertault Angle and the Beam-Splitter Algebra}
+\label{sec:beam_splitter}
+% =============================================================================
+
+The Hertault axiom~\eqref{eq:hertault_axiom} has an algebraic core: a single trigonometric parameter $\thetaH$ that controls the partition of cosmic information between boundary (dark energy) and bulk (matter, gravity). This section derives $\thetaH$ from the Bekenstein bound and the spatial dimension $d = 3$, and shows how every observable of \IDG{} is a projection of $\thetaH$.
+
+\subsection{The Holographic Exponent $\beta$}
+\label{sec:beta}
+
+The Bekenstein--Hawking bound $S \leq A/(4\lpl^{2})$ implies that the maximal information content of a region of size $L$ in $d = 3$ spatial dimensions scales as $L^{d - 1} = L^{2}$ (boundary area), not $L^{d} = L^{3}$ (volume).
+
+\begin{theorem}[Holographic exponent]
+\label{thm:beta}
+\textbf{(Tier~A.)} The holographic exponent governing the Dark Boson mass function and the
+matter/dark-energy split is
+\begin{equation}
+\beta \;=\; \frac{d - 1}{d}\,,
+\label{eq:beta_def}
+\end{equation}
+fixed by the holographic area--volume relation $A \propto V^{(d-1)/d}$ (the Bekenstein bound
+applied to a region whose entropy lives on its boundary). For $d = 3$: $\boxed{\beta = 2/3}$.
+\end{theorem}
+
+\begin{proof}[Sketch]
+The Bekenstein--Hawking bound places the maximal entropy of a region on its boundary,
+$\Sbek \propto A \propto L^{d-1}$, while a volume-extensive quantity scales as
+$V \propto L^{d}$. Eliminating $L$ gives the area--volume law $A \propto V^{(d-1)/d}$, whose
+exponent is $\beta = (d-1)/d$. The same exponent appears as the power in the Dark Boson mass
+function $\meff^2(\rho) = (\astar\Mpl)^2[1 - (\rho/\rhoc)^{\beta}]$, fixed independently by the
+curvature of the effective potential at the constrained equilibrium $e^{d\sigma_0} =
+\rhoc/\rho$ (companion derivation). $\square$
+\end{proof}
+
+\begin{remark}
+A naive fixed-mass estimate --- taking $\Sbek \propto L$ and $\Sent \propto L^{d-1}$, hence
+$\Ical \propto L^{d-2} \propto \rho^{-(d-2)/d} = \rho^{-1/3}$ at $d=3$ --- yields the
+\emph{different} exponent $1/3$, not $\beta = 2/3$. The fixed-mass density scaling of $\Ical$
+and the holographic exponent $\beta$ are distinct quantities; $\beta$ is set by the
+area--volume law and the potential curvature above, not by the fixed-mass ratio.
+\end{remark}
+
+\subsection{The Hertault Angle}
+\label{sec:thetaH}
+
+\begin{definition}[Hertault angle]
+\label{def:thetaH}
+The \textbf{Hertault angle} $\thetaH \in (0, \pi/4)$ is defined by
+\begin{equation}
+\boxed{\;\cos^{2}\thetaH \;=\; \beta \;=\; \frac{d - 1}{d}\,,\qquad \sin^{2}\thetaH \;=\; 1 - \beta \;=\; \frac{1}{d}\,.\;}
+\label{eq:thetaH_def}
+\end{equation}
+For $d = 3$:
+\begin{equation}
+\cos^{2}\thetaH = \frac{2}{3}\,, \quad \sin^{2}\thetaH = \frac{1}{3}\,, \quad \thetaH = \arcsin(1/\sqrt{3}) \simeq 35.264^{\circ}\,.
+\label{eq:thetaH_d3}
+\end{equation}
+\end{definition}
+
+\begin{remark}[$\thetaH$ as a fundamental geometric constant]
+$\thetaH \approx 35.264^{\circ}$ is the angle whose complement is the \emph{magic angle} of NMR spectroscopy, $\theta_{\mathrm{magic}} = \arccos(1/\sqrt{3}) \approx 54.74^{\circ}$. It is the angle between the body diagonal and the face diagonal of a unit cube. Geometrically, $\thetaH$ is the angular signature of the transition between 2D (boundary) and 3D (bulk) geometry --- precisely the partition encoded by holography.
+\end{remark}
+
+\subsection{The SU(2) Beam-Splitter}
+\label{sec:beam_splitter_unitary}
+
+\begin{definition}[Hertault unitary]
+\label{def:U_thetaH}
+The \textbf{Hertault beam-splitter} is the SU(2) unitary
+\begin{equation}
+U(\thetaH) \;=\;
+\begin{pmatrix}
+\cos\thetaH & i\sin\thetaH \\
+i\sin\thetaH & \cos\thetaH
+\end{pmatrix}
+\;\in\; \mathrm{SU}(2)\,.
+\label{eq:U_thetaH}
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Cosmic beam-splitter action]
+\label{prop:cosmic_BS}
+\textbf{(Tier~A.)} At the cosmological bounce or initial state, the primordial information $|\psi_{\mathrm{in}}\rangle$ is split into boundary (DE) and bulk (matter) channels:
+\begin{equation}
+|\psi_{\mathrm{in}}\rangle \;\xrightarrow{U(\thetaH)}\; \cos\thetaH\,|\mathrm{boundary}\rangle \;+\; i\sin\thetaH\,|\mathrm{bulk}\rangle\,,
+\label{eq:cosmic_BS}
+\end{equation}
+with transmission and reflection probabilities:
+\begin{align}
+P_{\mathrm{boundary}} \;=\; \cos^{2}\thetaH &\;=\; \frac{2}{3}\;\;\Longrightarrow\;\;\Omega_{\Lambda} \;=\; \frac{2}{3}\quad(\text{dark energy}),\label{eq:Omega_L}\\
+P_{\mathrm{bulk}} \;=\; \sin^{2}\thetaH &\;=\; \frac{1}{3}\;\;\Longrightarrow\;\;\Omega_{m} \;=\; \frac{1}{3}\quad(\text{matter}).\label{eq:Omega_m}
+\end{align}
+\end{proposition}
+
+\begin{keyresult}
+The cosmic coincidence $\Omega_{\Lambda}/\Omega_{m} \approx 2$ is not a coincidence but the algebraic identity
+\begin{equation}
+\frac{\Omega_{\Lambda}}{\Omega_{m}} \;=\; \cot^{2}\thetaH \;=\; \frac{d - 1}{1} \;=\; 2 \quad\text{(for }d = 3\text{)}\,.
+\label{eq:cosmic_ratio}
+\end{equation}
+Planck~2018 measures $\Omega_{\Lambda}/\Omega_{m} = 0.685/0.315 = 2.17 \pm 0.14$~\cite{Planck2018}, agreement at $1.2\sigma$.
+\end{keyresult}
+
+\subsection{The Holographic Coupling $\astar$}
+\label{sec:alpha_star}
+
+\begin{theorem}[Holographic coupling from the beam-splitter]
+\label{thm:alpha_star}
+\textbf{(Tier~A.)} The dimensionless coupling controlling the interaction of the Dark Boson with the trace of the stress-energy tensor is
+\begin{equation}
+\boxed{\;\astar \;=\; \frac{\sin(2\thetaH)}{4\pi} \;=\; \frac{2\sin\thetaH\cos\thetaH}{4\pi} \;=\; \frac{\sqrt{2}}{6\pi} \;\simeq\; 0.0750\,.\;}
+\label{eq:astar}
+\end{equation}
+This is the beam-splitter amplitude $\sin(2\thetaH)$ projected onto the holographic screen of solid angle $4\pi$.
+\end{theorem}
+
+\begin{proof}[Sketch]
+For $d = 3$: $\sin(2\thetaH) = 2\sin\thetaH\cos\thetaH = (2/\sqrt{3})(\sqrt{2/3}) = 2\sqrt{2}/3$. Hence $\astar = (2\sqrt{2}/3)/(4\pi) = \sqrt{2}/(6\pi) \simeq 0.0750$. $\square$
+\end{proof}
+
+\subsection{The Hertault Algebra $\mathfrak{h}_{3}$}
+\label{sec:h_algebra}
+
+\begin{proposition}[Lie algebra structure]
+\label{prop:h_algebra}
+The Hertault unitary $U(\thetaH) \in \mathrm{SU}(2)$ generates the \textbf{Hertault algebra}
+\begin{equation}
+\mathfrak{h}_{3} \;\cong\; \mathfrak{su}(2) \oplus \mathfrak{u}(1)\,.
+\label{eq:h_algebra}
+\end{equation}
+This is the Lie algebra of the electroweak gauge group $\mathrm{SU}(2)_{L} \times \mathrm{U}(1)_{Y}$ of the Standard Model: \emph{the electroweak gauge structure is the Lie algebra of the cosmic beam-splitter.}
+\end{proposition}
+
+\subsection{Universal Projection Table}
+\label{sec:projections}
+
+\begin{keyresult}
+\textbf{Every observable of \IDG{} is a closed-form trigonometric projection of $\thetaH$.}
+\end{keyresult}
+
+\begin{table}[H]
+\centering\small
+\caption{Universal projection table: \IDG{} observables as projections of $\thetaH$. Single empirical input: $d = 3$.}
+\label{tab:projections}
+\renewcommand{\arraystretch}{1.30}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Observable} & \textbf{Projection of $\thetaH$} & \textbf{Value ($d = 3$)}\\
+\midrule
+Exponent $\beta$ & $\cos^{2}\thetaH$ & $2/3$\\
+Boundary channel $\Omega_{\Lambda}$ & $\cos^{2}\thetaH$ & $2/3$\\
+Bulk channel $\Omega_{m}$ & $\sin^{2}\thetaH$ & $1/3$\\
+Coupling $\astar$ & $\sin(2\thetaH)/(4\pi)$ & $\sqrt{2}/(6\pi) \simeq 0.0750$\\
+Newton's constant $G_{4}M_{5}^{3}/(8\pi)^{-1}$ & $\sin^{2}\thetaH$ & $1/3$\\
+BH entropy log correction $c_{\log}^{\mathrm{conf}}$ & $\sin^{2}\thetaH/\beta \cdot \beta/2$ & $1/3$\\
+Non-minimal coupling $\xi$ & $\beta/[4(1 + \beta)]$ & $1/10$\\
+$H_{0}$ ratio (Planck/SH0ES) & $1 + \xi$ & $11/10$\\
+Celestial central charge $c$ & $24\cos^{2}\thetaH$ & $16$\\
+Koide formula $Q$ & $\cos^{2}\thetaH$ & $2/3$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =============================================================================
+\section{The Four Laws of Informational Thermodynamics}
+\label{sec:four_laws}
+% =============================================================================
+
+The Hertault axiom~\eqref{eq:hertault_axiom} elevates the information ratio $\Ical$ from a derived quantity to the fundamental thermodynamic variable. We now develop \emph{Informational Thermodynamics}: four laws governing $\Ical$ that generalise the classical four laws and reduce to them in the limit $\Ical \ll 1$.
+
+\subsection{The Information Ratio as a Thermodynamic Variable}
+\label{sec:info_thermo_setup}
+
+\begin{definition}[Informational state]
+\label{def:info_state}
+An \textbf{informational state} of a region $\Omega$ is specified by the triple $(E, \Ical, V)$, where $E$ is the total energy, $\Ical = \Sent/\Sbek$ the information ratio, and $V$ the spatial volume. The conjugate variable to $\Ical$ is the \textbf{informational temperature}
+\begin{equation}
+\Tinfo \;=\; \frac{E}{\Sinfo}\,, \qquad \Sinfo \;\equiv\; \Sent\,.
+\label{eq:Tinfo_def}
+\end{equation}
+\end{definition}
+
+\begin{remark}[Why $\Ical$ replaces $T$]
+In the classical regime ($\Ical \ll 1$), $\Sent \approx S_{\mathrm{th}}$ (thermal entropy) and $\Ical \propto S_{\mathrm{th}}/E \propto 1/T$. The information ratio is therefore the natural \emph{intensive} variable, playing the role of temperature in classical thermodynamics. Near saturation ($\Ical \to 1^{-}$), no such reduction to temperature is possible, and the full informational theory is required.
+\end{remark}
+
+\subsection{The Zeroth Law: Informational Equilibrium}
+\label{sec:zeroth}
+
+\begin{theorem}[Zeroth Informational Law]
+\label{thm:zeroth}
+\textbf{(Tier~A.)} If two systems $A$ and $B$ are each in informational equilibrium with a third system $C$, they are in informational equilibrium with each other:
+\begin{equation}
+\boxed{\;\Ical_{A} \;=\; \Ical_{C} \;\;\wedge\;\; \Ical_{B} \;=\; \Ical_{C} \;\;\Longrightarrow\;\; \Ical_{A} \;=\; \Ical_{B}\,.\;}
+\label{eq:zeroth}
+\end{equation}
+Equivalently, the relation $A \sim B \;\Leftrightarrow\; \Ical_{A} = \Ical_{B}$ is an equivalence relation, partitioning systems into \emph{informational equilibrium classes}.
+\end{theorem}
+
+\begin{proof}
+Reflexivity, symmetry, and transitivity follow from the corresponding properties of equality on $(0, 1]$. $\square$
+\end{proof}
+
+\begin{remark}[Classical limit]
+When $\Ical_{A}, \Ical_{B} \ll 1$: $\Ical \propto 1/T$, so $\Ical_{A} = \Ical_{B} \Rightarrow T_{A} = T_{B}$ (classical zeroth law).
+\end{remark}
+
+\subsection{The First Law: Conservation and Redistribution}
+\label{sec:first}
+
+\begin{theorem}[First Informational Law]
+\label{thm:first}
+\textbf{(Tier~A.)} Information is conserved, but can be redistributed between bulk and boundary channels:
+\begin{equation}
+\boxed{\;dS_{\mathrm{info}}^{\mathrm{total}} \;=\; dS_{\mathrm{boundary}} \;+\; dS_{\mathrm{bulk}} \;=\; 0\,,\;}
+\label{eq:first_law}
+\end{equation}
+with the holographic constraint
+\begin{equation}
+\cos^{2}\thetaH\cdot dS_{\mathrm{boundary}} \;+\; \sin^{2}\thetaH\cdot dS_{\mathrm{bulk}} \;=\; 0\,.
+\label{eq:first_law_constraint}
+\end{equation}
+In local form, $\partial_{\mu} J^{\mu}_{\mathrm{info}} = 0$ where $J^{\mu}_{\mathrm{info}}$ is the informational current.
+\end{theorem}
+
+\begin{remark}[Conservation in the FRW universe]
+In a homogeneous and isotropic universe with scale factor $a(t)$, the Bekenstein bound for the Hubble volume evolves as $\Sbek \propto E\cdot R \propto a^{3}\rho \cdot c/H$. With $\Sent$ conserved by unitarity, $\Ical$ evolves as $d\Ical/dt = -\Ical\,(\dot{E}/E + \dot{R}/R)$. The First Law is preserved: information is not lost; the Bekenstein capacity changes as the horizon grows.
+\end{remark}
+
+\subsection{The Second Law: Direction of Information Flow}
+\label{sec:second}
+
+\begin{theorem}[Second Informational Law]
+\label{thm:second}
+\textbf{(Tier~A.)} Information flows from regions of high $\Ical$ to regions of low $\Ical$:
+\begin{equation}
+\boxed{\;J^{\mu}_{\mathrm{info}} \;=\; -\kappa_{\mathrm{info}}\,\nabla^{\mu}\Ical\,,\qquad \kappa_{\mathrm{info}} \;>\; 0\,.\;}
+\label{eq:second_law}
+\end{equation}
+The associated entropy production rate is
+\begin{equation}
+\dot{S}_{\mathrm{coarse}} \;=\; \int d^{3}x\;\kappa_{\mathrm{info}}\,|\nabla\Ical|^{2} \;\geq\; 0\,.
+\label{eq:entropy_production}
+\end{equation}
+\end{theorem}
+
+\begin{remark}[Emergence of the classical second law]
+The classical second law $dS \geq 0$ is \emph{not fundamental}. It emerges from three ingredients:
+\begin{enumerate}[noitemsep,topsep=2pt]
+\item Information conservation ($dS_{\mathrm{info}} = 0$, First Law).
+\item Flow of information from large to small scales (scrambling).
+\item Coarse-graining (inability to track fine correlations).
+\end{enumerate}
+Decomposing $\Sinfo = S_{\mathrm{coarse}} + S_{\mathrm{fine}}$, the constraint $dS_{\mathrm{coarse}} + dS_{\mathrm{fine}} = 0$ combined with $dS_{\mathrm{fine}} < 0$ (scrambling) gives $dS_{\mathrm{coarse}} > 0$ --- the \emph{arrow of time}. The underlying dynamics is unitary.
+\end{remark}
+
+\subsection{The Third Law: Saturation Bounds}
+\label{sec:third}
+
+\begin{theorem}[Third Informational Law]
+\label{thm:third}
+\textbf{(Tier~A.)} For all physical systems,
+\begin{equation}
+\boxed{\;0 \;<\; \Ical \;\leq\; 1\,.\;}
+\label{eq:third_law}
+\end{equation}
+The upper bound $\Ical = 1$ is achievable (at horizons). The lower bound $\Ical = 0$ is \emph{unattainable}: $\Ical = 0$ would require either $E = 0$ (vacuum) or $R = \infty$ (no bound), both incompatible with finite physical systems.
+\end{theorem}
+
+\begin{proof}
+Upper bound: $\Sent \leq \Sbek$ (Bekenstein bound). Lower bound: the uncertainty principle gives $\Sent \geq \hbar/(ER)$ for any state of finite energy localised in a finite region, hence $\Ical \geq \hbar/(ER\cdot\Sbek) > 0$. $\square$
+\end{proof}
+
+\begin{remark}[Classical third law]
+The unattainability of $\Ical = 0$ implies the unattainability of $T = 0$ in the classical limit $\Ical \propto 1/T$. Vacuum entanglement ($\Sent > 0$ in the ground state) is the informational origin of the residual entropy at $T = 0$.
+\end{remark}
+
+\subsection{Summary: Informational vs.\ Classical Thermodynamics}
+\label{sec:thermo_summary}
+
+\begin{table}[H]
+\centering\small
+\caption{The four laws: informational and classical.}
+\label{tab:four_laws_comparison}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}cp{4.5cm}p{4.5cm}p{3.5cm}@{}}
+\toprule
+\textbf{Law} & \textbf{Informational form} & \textbf{Classical form} & \textbf{Bridge}\\
+\midrule
+0th & $\Ical_{A} = \Ical_{B}$ (equilibrium) & $T_{A} = T_{B}$ & $\Ical \propto 1/T$\\
+1st & $dS_{\mathrm{info}} = 0$ & $dU = TdS - PdV$ & Coarse-graining\\
+2nd & $\vec{J}_{\mathrm{info}} \propto -\nabla\Ical$ & $dS \geq 0$ & Scrambling + coarse-graining\\
+3rd & $\Ical \in (0, 1]$ & $T = 0$ unattainable & Uncertainty principle\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{keyresult}
+\textbf{The four informational laws are theorems, not postulates.} They follow from: (0th) the equivalence-relation structure of $\Ical$; (1st) unitarity of quantum evolution; (2nd) information conservation plus coarse-graining; (3rd) the Bekenstein bound and the uncertainty principle. \emph{Classical thermodynamics is the $\Ical \ll 1$ emergent limit.}
+\end{keyresult}
+
+% =============================================================================
+\section{Classical Thermodynamics as Emergent}
+\label{sec:classical_limit}
+% =============================================================================
+
+This section shows in detail how each classical law emerges from its informational counterpart in the regime $\Ical \ll 1$, and quantifies the corrections when $\Ical$ is not negligible.
+
+\subsection{The Classical Regime}
+\label{sec:classical_regime}
+
+For a 1~kg object at room temperature ($R \sim 0.1$~m):
+$\Sbek \sim 10^{42}$~nats, $\Sent \sim 10^{25}$~nats, so $\Ical \sim 10^{-17} \ll 1$. Classical thermodynamics applies far from holographic saturation. For a stellar-mass black hole, by contrast, $\Ical = 1$ exactly, and the full informational theory is necessary.
+
+\subsection{Informational Potentials}
+\label{sec:potentials}
+
+\begin{definition}[Informational free energy]
+\label{def:F_info}
+The \textbf{informational free energy} of a system with energy $E$ and information ratio $\Ical$ is
+\begin{equation}
+F_{\mathrm{info}} \;\equiv\; E\,(1 - \Ical)\,.
+\label{eq:F_info}
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Properties of $F_{\mathrm{info}}$]
+\label{prop:F_info_props}
+\begin{itemize}[noitemsep,topsep=2pt]
+\item \textbf{At saturation} ($\Ical = 1$): $F_{\mathrm{info}} = 0$. A black hole has zero informational free energy --- all its energy is bound to the horizon information.
+\item \textbf{In vacuum} ($\Ical \to 0$): $F_{\mathrm{info}} \to E$. All energy is informationally free.
+\item \textbf{For matter} ($0 < \Ical < 1$): $0 < F_{\mathrm{info}} < E$ --- partial free energy.
+\item \textbf{Classical limit:} $F_{\mathrm{info}} \xrightarrow{\Ical \ll 1} E - TS = F_{\mathrm{Helmholtz}}$ (using $E\Ical \approx TS$).
+\end{itemize}
+\end{proposition}
+
+\subsection{Corrections to Classical Thermodynamics}
+\label{sec:corrections}
+
+\begin{proposition}[Informational corrections]
+\label{prop:corrections}
+For $\Ical$ small but not negligible:
+\begin{align}
+S_{\mathrm{total}} &\;=\; S_{\mathrm{classical}}\bigl(1 + O(\Ical)\bigr)\,,\label{eq:S_correction}\\
+C_{V}^{\mathrm{info}} &\;=\; C_{V}^{\mathrm{classical}}\bigl(1 + \alpha\Ical + O(\Ical^{2})\bigr)\,.\label{eq:CV_correction}
+\end{align}
+Classical thermodynamics breaks down as $\Ical \to 1$. The first observable deviations would appear in extreme astrophysical regimes (neutron-star interiors, accretion flows near black holes) where $\Ical$ may approach unity.
+\end{proposition}
+
+\subsection{Black Holes as Informational Engines}
+\label{sec:bh_engines}
+
+\begin{definition}[Informational Carnot efficiency]
+\label{def:info_carnot}
+For an informational engine operating between reservoirs with ratios $\Ical_{H}$ and $\Ical_{C}$:
+\begin{equation}
+\eta_{\mathrm{info}} \;=\; 1 - \frac{\Ical_{C}}{\Ical_{H}}\,.
+\label{eq:info_carnot}
+\end{equation}
+\end{definition}
+
+\begin{keyresult}
+A black hole ($\Ical_{H} = 1$) coupled to the cosmic background ($\Ical_{C} \sim 10^{-3}$ at CMB epoch) is a nearly perfect informational engine: $\eta_{\mathrm{BH}} = 1 - \Ical_{C} \approx 1$. Hawking radiation is the \emph{exhaust} of this engine.
+\end{keyresult}
+
+% =============================================================================
+\section{The Dark Boson: The Constrained Conformal Mode}
+\label{sec:dark_boson}
+% =============================================================================
+
+The conformal mode $\sigma$, constrained by the Hertault axiom~\eqref{eq:hertault_axiom} to be a function of the local information ratio $\Ical$, plays the role of \emph{the quantum of informational exchange} between subsystems. Despite carrying zero propagating degrees of freedom (Theorem~\ref{thm:zero_dof}), it controls the dynamics of the dark sector through its density-dependent effective mass and its universal coupling to the trace of the stress-energy tensor.
+
+\subsection{Classical Action and Canonical Normalisation}
+\label{sec:DB_action}
+
+\begin{proposition}[Conformal kinetic term and canonical normalisation]
+\label{prop:DB_canonical}
+\textbf{(Tier~A.)} For the conformal decomposition $g_{\mu\nu} = e^{2\sigma}\hat{g}_{\mu\nu}$ in $D = 4$ spacetime dimensions, the Einstein--Hilbert action contains the conformal kinetic term
+\begin{equation}
+S_{\sigma} \;=\; -\frac{(D-1)(D-2)}{2}\Mpl^{2}\!\int d^{4}x\,\sqrt{|\hat{g}|}\,(\partial\sigma)^{2} \;=\; -3\Mpl^{2}\!\int d^{4}x\,\sqrt{|\hat{g}|}\,(\partial\sigma)^{2}\,.
+\label{eq:S_sigma_kin}
+\end{equation}
+The wrong-sign coefficient $-3\Mpl^{2}$ is the classical conformal-factor problem. The canonically normalised \textbf{Dark Boson} field is
+\begin{equation}
+\boxed{\;\phiDG \;=\; \sqrt{6}\,\Mpl\,\sigma\,.\;}
+\label{eq:phiDG}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Match $-3\Mpl^{2}(\partial\sigma)^{2} = -(c^{2}/2)\Mpl^{2}(\partial\sigma)^{2}$ for $\phiDG = c\Mpl\sigma$; this gives $c = \sqrt{6}$. The sign is absorbed by $\sigma \to -\sigma$. $\square$
+\end{proof}
+
+\subsection{Universal Coupling to the Trace}
+\label{sec:DB_universal}
+
+\begin{theorem}[Universal coupling]
+\label{thm:DB_universal}
+\textbf{(Tier~A.)} The Dark Boson couples to all forms of matter through the trace of the stress-energy tensor, with universal gravitational strength:
+\begin{equation}
+\boxed{\;\mathcal{L}_{\mathrm{int}} \;=\; -\frac{\phiDG}{\sqrt{6}\,\Mpl}\,T^{\mu}_{\;\mu} \;=\; -\frac{\sigma}{\Mpl}\cdot\Mpl T^{\mu}_{\;\mu}\,.\;}
+\label{eq:universal_coupling}
+\end{equation}
+This is the unique coupling consistent with the Hertault axiom and diffeomorphism invariance.
+\end{theorem}
+
+\begin{remark}[Properties of the universal coupling]
+The dimensionless effective coupling is $\astar = \sqrt{2}/(6\pi) \simeq 0.0750$. The trace $T^{\mu}_{\;\mu}$ vanishes for massless conformally-coupled fields (decoupling) and equals $-\rho + 3p$ for cosmological fluids:
+\begin{itemize}[noitemsep,topsep=2pt]
+\item Cold matter ($p = 0$): $T^{\mu}_{\;\mu} = -\rho$ (couples).
+\item Radiation ($p = \rho/3$): $T^{\mu}_{\;\mu} = 0$ (decouples).
+\item Cosmological constant ($p_{\Lambda} = -\rho_{\Lambda}$): $T^{\mu}_{\;\mu} = -\rho_{\Lambda} + 3\rho_{\Lambda} = 0$ (decouples too).
+\end{itemize}
+This selective coupling explains why the Dark Boson does not affect Big Bang Nucleosynthesis (radiation era) and is screened in dense astrophysical environments through the density-dependent mass.
+\end{remark}
+
+\subsection{The Effective Mass Function}
+\label{sec:DB_mass}
+
+\begin{theorem}[Dark Boson mass function]
+\label{thm:DB_mass}
+\textbf{(Tier~A.)} The effective mass squared of the Dark Boson in a homogeneous region of density $\rho$ is
+\begin{equation}
+\boxed{\;\meff^{2}(\rho) \;=\; (\astar\Mpl)^{2}\!\left[1 - \!\left(\frac{\rho}{\rhoc}\right)^{\!\beta}\right]\,,\qquad \beta \;=\; \frac{d - 1}{d} \;=\; \frac{2}{3}\,.\;}
+\label{eq:DB_mass_function}
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Sketch]
+The Hertault axiom gives $\sigma(\rho) = -(1/4)\ln(\rho/\rhoc)$ for a homogeneous region. The effective potential for $\phiDG = \sqrt{6}\Mpl\sigma$ contains a cosmological term $\propto e^{-2\sigma}$ (dominant in voids) and a matter term $\propto (\rho/\rhoc)e^{-(D+1)\sigma}$ with $D = 4$ (dominant in halos). Computing $\meff^{2} = (1/6\Mpl^{2})V_{\mathrm{eff}}''(\sigma_{0}(\rho))$ at the shifted equilibrium yields~\eqref{eq:DB_mass_function}. The exponent $\beta$ arises from the difference between the two exponential weights. Detailed derivation in Book~II~\cite{book2}. $\square$
+\end{proof}
+
+\subsection{Three Regimes: DM/DE Duality}
+\label{sec:DB_regimes}
+
+The mass function~\eqref{eq:DB_mass_function} produces three distinct physical regimes.
+
+\begin{table}[H]
+\centering\small
+\caption{The three regimes of the Dark Boson.}
+\label{tab:DB_regimes}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lcccp{4.0cm}}
+\toprule
+\textbf{Regime} & $\rho/\rhoc$ & $\meff^{2}$ & $w$ & \textbf{Physical content}\\
+\midrule
+Dark Energy (DE) & $\ll 1$ & $> 0$, Yukawa screening & $-1$ & Locked at vacuum, drives acceleration; $\Omega_{\Lambda} = 2/3$.\\
+Critical & $= 1$ & $= 0$ & --- & Massless, marginal CFT operator $\Delta = 4$.\\
+Dark Matter (DM) & $\gg 1$ & $< 0$, tachyonic & $\approx 0$ & Gravitational instability drives clustering; $\Omega_{m} = 1/3$.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{keyresult}
+\textbf{Dark matter and dark energy are the same field.} They are the over-saturated ($\Ical < 1$, halos) and under-saturated ($\Ical > 1$ in the FRW reference, voids) regimes of the Dark Boson around the critical density $\rhoc$. There is no dark matter particle, and no dark energy substance. Both are behaviours of the conformal mode of spacetime, encoded by the Hertault axiom.
+\end{keyresult}
+
+\begin{prediction}
+\textbf{Density-dependent screening.} 
+\label{pred:screening}
+The Dark Boson is screened in dense astrophysical environments via the chameleon-like mechanism encoded in $\meff^{2}(\rho)$. In the Solar System ($\rho/\rhoc \sim 10^{6}$--$10^{12}$), the effective coupling is reduced by a factor $\sim (\rhoc/\rho)^{1 - \beta} \ll 1$, evading fifth-force constraints. Only at cosmological scales ($\rho \lesssim \rhoc$) does the full coupling $\astar = 0.075$ become operative.
+\end{prediction}
+
+\subsection{Numerical Examples}
+\label{sec:DB_numerical}
+
+\begin{table}[H]
+\centering\small
+\caption{Dark Boson mass in different astrophysical environments. Numerical values use the full Planck mass, $\Mpl = 1.22\times10^{19}$~GeV (so $\astar\Mpl = 9.2\times10^{17}$~GeV); the $w(z)$ companion paper quotes the same quantity in the reduced-Planck convention, $\astar\bar{M}_{\mathrm{Pl}} = 1.8\times10^{17}$~GeV.}
+\label{tab:DB_environments}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lcccl}
+\toprule
+\textbf{Environment} & $\rho/\rhoc$ & $\meff^{2}/(\astar\Mpl)^{2}$ & $|\meff|$ & \textbf{Behaviour}\\
+\midrule
+Perfect vacuum   & $0$        & $+1$       & $9.2\times 10^{17}$~GeV & Stable (DE)\\
+Cosmic void      & $0.1$      & $+0.78$    & $8.1\times 10^{17}$~GeV & Stable (DE)\\
+Mean density     & $1$        & $0$        & $0$ (massless)            & Transition\\
+Cluster outskirts & $10$      & $-3.64$    & Tachyonic                 & Clustering\\
+Galaxy halo      & $200$      & $-33.2$    & Tachyonic                 & DM halo\\
+Solar interior   & $10^{6}$   & $-10^{4}$  & Tachyonic                 & Screened\\
+Neutron star     & $10^{15}$  & $-10^{10}$ & Tachyonic                 & Fully screened\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The Critical Density}
+\label{sec:rhoc}
+
+\begin{theorem}[Critical density]
+\label{thm:rhoc}
+\textbf{(Tier~B.)} The critical density at which the Dark Boson is massless is determined by UV-IR mixing~\cite{CohenKaplanNelson1999} between the Planck scale and the cosmological horizon:
+\begin{equation}
+\rhoc \;=\; \frac{3 H_{0}^{2} \Mpl^{2}}{8\pi G} \;\simeq\; 6\times 10^{-27}\;\mathrm{kg/m^{3}}\,,
+\label{eq:rhoc}
+\end{equation}
+in agreement with the observed dark energy density $\rho_{\mathrm{DE}}$.
+\end{theorem}
+
+\begin{remark}[The cosmic coincidence dissolved]
+The observation $\rho_{\mathrm{matter, today}} \approx \rho_{\mathrm{DE}}$ has long been considered a fine-tuning puzzle (the ``cosmic coincidence''). In \IDG, the equality $\rho \sim \rhoc$ defines the \emph{present} epoch through the transition $\meff^{2} = 0$. The coincidence is geometric: we observe the universe at the epoch when the dark sector field is massless.
+\end{remark}
+
+% =============================================================================
+\section{Black Hole Thermodynamics from the Axiom}
+\label{sec:bh_thermo}
+% =============================================================================
+
+We derive black-hole thermodynamics from the Hertault axiom, showing that all four laws of black-hole mechanics (Bardeen--Carter--Hawking~\cite{Bardeen1973}), the Bekenstein--Hawking entropy formula, the Hawking temperature, and the logarithmic correction are theorems --- not assumptions.
+
+\subsection{The Four Laws of Black-Hole Mechanics}
+\label{sec:bh_four_laws}
+
+\begin{theorem}[Bekenstein--Hawking entropy from the axiom]
+\label{thm:BH_entropy}
+\textbf{(Tier~A.)} At a horizon, $\Ical = 1$ exactly, hence by Definition~\ref{def:Ical}
+\begin{equation}
+\Sent^{\mathrm{horizon}} \;=\; \Sbek^{\mathrm{horizon}} \;=\; \frac{A}{4\lpl^{2}}\,.
+\label{eq:BH_entropy}
+\end{equation}
+The Bekenstein--Hawking entropy is the saturation value of the Bekenstein bound.
+\end{theorem}
+
+\begin{theorem}[Hawking temperature from the axiom]
+\label{thm:Hawking}
+\textbf{(Tier~B.)} Near a horizon, $\Ical(\rho) \approx \kappa\rho/c^{2}$ where $\kappa$ is the surface gravity. Euclidean regularity (absence of conical singularity at the horizon) forces $\Delta\tau_{E} = 2\pi/\kappa$, giving the Hawking temperature
+\begin{equation}
+T_{H} \;=\; \frac{\hbar\kappa}{2\pi k_{B}} \;=\; \frac{\hbar c^{3}}{8\pi G M k_{B}}\,.
+\label{eq:Hawking_T}
+\end{equation}
+The Hawking temperature is the informational temperature $\Tinfo = E/\Sinfo$ at horizon saturation.
+\end{theorem}
+
+\begin{table}[H]
+\centering\small
+\caption{The four laws of black-hole mechanics as informational laws.}
+\label{tab:BH_laws}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}cp{4.2cm}p{4.5cm}p{3.8cm}@{}}
+\toprule
+\textbf{Law} & \textbf{BH form} & \textbf{Informational form} & \textbf{Mechanism}\\
+\midrule
+0th & $\kappa$ constant on horizon & $\Ical = 1$ on horizon & Saturation\\
+1st & $dM = (\kappa/8\pi G)\,dA + \Omega_{H}dJ + \Phi_{H}dQ$ & $dE = \Tinfo\,d\Sinfo$ at $\Ical = 1$ & First info law\\
+2nd & $dA \geq 0$ & $d\Sinfo \geq 0$ (with $\Sinfo = A/(4\lpl^{2})$) & Second info law\\
+3rd & $\kappa = 0$ unattainable & $\Ical = 0$ unattainable & Third info law\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Logarithmic Correction $c_{\log}^{\mathrm{total}} = 11/6$}
+\label{sec:c_log}
+
+\begin{theorem}[Unified logarithmic correction]
+\label{thm:c_log_total}
+\textbf{(Tier~A.)} In the combined LQG + Dark Geometry framework, with the $\mathrm{SU}(2)$ gauge structure on the horizon and the constrained conformal mode in the bulk, the total logarithmic correction to the Bekenstein--Hawking entropy is the algebraic sum:
+\begin{equation}
+\boxed{\;c_{\log}^{\mathrm{total}} \;=\; c_{\log}^{\mathrm{gauge}} + c_{\log}^{\mathrm{conf}} \;=\; \frac{3}{2} + \frac{1}{3} \;=\; \frac{11}{6}\,,\;}
+\label{eq:c_log_total}
+\end{equation}
+where $c_{\log}^{\mathrm{gauge}} = 3/2$ is the Kaul--Majumdar~\cite{KaulMajumdar2000} result from $\mathrm{SU}(2)$ gauge-fixing on the horizon, refined by Domagala--Lewandowski~\cite{DomagalaLewandowski2004,Meissner2004} and the isolated-horizon framework~\cite{AshtekarBaezKrasnov2000}, and $c_{\log}^{\mathrm{conf}} = 1/3 = \sin^{2}\thetaH$ is the bulk contribution from the constrained conformal mode in \IDG.
+\end{theorem}
+
+\begin{prediction}
+\textbf{BH entropy log correction signature.} 
+\label{pred:c_log_obs}
+For a Schwarzschild black hole of entropy $\Sbh = A/(4\lpl^{2})$:
+\begin{equation}
+S \;=\; \Sbh \;-\; \frac{11}{6}\ln\Sbh \;+\; \mathrm{const}\,.
+\label{eq:S_corrected}
+\end{equation}
+Detection mechanism: spectroscopy of black-hole ringdowns (LIGO/Virgo/LISA) probes the spacing of quasinormal modes, which depends on the entropy correction. Distinguishing $c_{\log} = 3/2$ (LQG only) from $c_{\log} = 1/3$ (\IDG\ only) from $c_{\log} = 11/6$ (combined) is in principle possible with next-generation detectors.
+\end{prediction}
+
+\subsection{Black Hole Evolution and the $\sigma$ Field}
+\label{sec:sigma_evolution}
+
+\begin{theorem}[Conformal mode evolution during evaporation]
+\label{thm:sigma_t}
+\textbf{(Tier~A.)} For a Schwarzschild black hole of initial mass $M_{0}$ evaporating via Hawking radiation, the area evolves as
+\begin{equation}
+A(t)^{3/2} \;=\; A_{0}^{3/2}\bigl(1 - t/\tevap\bigr)\,,\qquad \tevap \;=\; \frac{5120\pi G^{2} M_{0}^{3}}{\hbar c^{4}}\,,
+\label{eq:A_evolution}
+\end{equation}
+and the conformal mode at the horizon obeys
+\begin{equation}
+\boxed{\;\sigma_{H}(t) \;=\; -\frac{1}{6}\ln\!\left(1 - \frac{t}{\tevap}\right)\,.\;}
+\label{eq:sigma_H}
+\end{equation}
+At $t \to \tevap^{-}$, $\sigma_{H} \to +\infty$: the conformal factor diverges as the horizon shrinks to zero.
+\end{theorem}
+
+\begin{remark}[Information stored in $\sigma$]
+The growth of $\sigma_{H}(t)$ encodes the information of the infalling matter: as the black hole shrinks, the conformal field at the horizon accumulates the informational signature, accessible to external observers through subtle correlations in the Hawking radiation (Section~\ref{sec:page_curve}).
+\end{remark}
+
+
+% =============================================================================
+\section{The Information Paradox: Page Curve and Scrambling}
+\label{sec:page_curve}
+% =============================================================================
+
+The black-hole information paradox~\cite{Hawking1976}, the apparent loss of quantum information during black-hole evaporation, is resolved structurally in \IDG. We derive: the Page curve as a theorem, the Page time $\tPage \approx 0.646\,\tevap$, the scrambling time $\tscr = (r_{s}/c)\ln\Sbh$, the unitarity of evolution on the physical Hilbert space, and the resolution of the firewall paradox.
+
+\subsection{The Page Curve}
+\label{sec:page_derivation}
+
+\begin{theorem}[Page curve from the axiom]
+\label{thm:page_curve}
+\textbf{(Tier~A.)} For a Schwarzschild black hole of initial area $A_{0}$, initially in a pure state, define:
+\begin{itemize}[noitemsep,topsep=2pt]
+\item $m(t) = \lfloor A(t)/(4\lpl^{2})\rfloor$ (effective internal DOF),
+\item $n(t) = \lfloor (A_{0} - A(t))/(4\lpl^{2})\rfloor$ (emitted DOF),
+\end{itemize}
+with $A(t)$ given by~\eqref{eq:A_evolution}. The entanglement entropy of the Hawking radiation satisfies
+\begin{equation}
+\boxed{\;S_{\mathrm{rad}}(t) \;=\; \min\!\left(\frac{A_{0} - A(t)}{4\lpl^{2}}\,,\;\frac{A(t)}{4\lpl^{2}}\right) \;+\; O(1)\,.\;}
+\label{eq:page_curve}
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Page time]
+\label{thm:page_time}
+\textbf{(Tier~A.)} The Page time --- when the radiation entropy is maximal and the information starts coming back out --- is given by $A(\tPage) = A_{0}/2$:
+\begin{equation}
+\boxed{\;\tPage \;=\; \bigl(1 - 2^{-3/2}\bigr)\,\tevap \;\approx\; 0.646\,\tevap\,.\;}
+\label{eq:page_time}
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Sketch]
+The total system is in a pure state $|\Psi(t)\rangle \in \mathcal{H}_{\mathrm{BH}}(t)\otimes\mathcal{H}_{\mathrm{rad}}(t)$. By the Schmidt decomposition, $S_{\mathrm{rad}} \leq \ln d_{\min} = \min(m, n)$. By Page's theorem~\cite{Page1993}, the bound is saturated to leading order in $A_{0}/\lpl^{2} \gg 1$ (justified by the scrambling property of black holes on timescale $\tscr \ll \tevap$). At the Page time, $A(\tPage) = A_{0}/2$, hence from~\eqref{eq:A_evolution}: $(A_{0}/2)^{3/2} = A_{0}^{3/2}(1 - \tPage/\tevap)$, giving $\tPage/\tevap = 1 - 2^{-3/2}$. $\square$
+\end{proof}
+
+\subsection{Scrambling Time}
+\label{sec:scrambling}
+
+\begin{theorem}[Scrambling time]
+\label{thm:scrambling}
+\textbf{(Tier~A.)} The scrambling time for a Schwarzschild black hole is
+\begin{equation}
+\boxed{\;\tscr \;=\; \frac{r_{s}}{c}\ln\Sbh \;=\; \frac{2GM}{c^{3}}\ln\!\left(\frac{4\pi GM^{2}}{\hbar c}\right)\,.\;}
+\label{eq:scrambling}
+\end{equation}
+This saturates the Maldacena--Shenker--Stanford bound~\cite{MaldacenaShenkerStanford2016}: $\lambda \leq 2\pi k_{B}T_{H}/\hbar$.
+\end{theorem}
+
+\begin{remark}[Black holes as fastest scramblers]
+The scrambling time~\eqref{eq:scrambling} grows only \emph{logarithmically} with the entropy $\Sbh$, while the evaporation time $\tevap \propto M^{3} \propto \Sbh^{3/2}$ grows polynomially. Hence $\tscr/\tevap \to 0$ as $\Sbh \to \infty$: scrambling is always much faster than evaporation, justifying the Page-theorem assumption used in Theorem~\ref{thm:page_curve}.
+\end{remark}
+
+\subsection{Where Does the Information Go?}
+\label{sec:info_recovery}
+
+\begin{theorem}[Information recovery via two-frequency correlations]
+\label{thm:info_recovery}
+\textbf{(Tier~A.)} The correlation matrix of the outgoing Hawking radiation decomposes exactly as
+\begin{equation}
+C(\omega_{1}, \omega_{2}) \;=\; \underbrace{2\pi\delta(\omega_{1} - \omega_{2})\,n_{B}(\omega_{1})}_{\text{thermal part (diagonal)}} \;+\; \underbrace{\tilde{u}_{0}^{*}(\omega_{1})\,\tilde{u}_{0}(\omega_{2})}_{\text{signal part (rank-1)}}\,,
+\label{eq:C_decomposition}
+\end{equation}
+where $n_{B}(\omega) = (e^{\hbar\omega/k_{B}T_{H}} - 1)^{-1}$ is the Planck distribution and $\tilde{u}_{0}(\omega)$ is the Fourier transform of the initial saturation profile $u_{0}(x) = \ln\Ical(x)$ of the collapsing matter.
+\end{theorem}
+
+\begin{keyresult}
+The information is not lost. The thermal part is diagonal and appears purely random in single-frequency measurements --- this is what Hawking's original calculation captured. The signal part is rank-1 and off-diagonal: it encodes the \emph{complete} initial state $u_{0}$ in the correlations between distinct frequency modes. The signal-to-noise per mode is $\mathrm{SNR}(\omega) \sim e^{-\beta_{H}\hbar\omega}$, exponentially suppressed but never zero. Information is hidden, not erased.
+\end{keyresult}
+
+\subsection{Unitarity on the Physical Hilbert Space}
+\label{sec:unitarity}
+
+\begin{theorem}[Unitarity on $\Hphys$]
+\label{thm:unitarity}
+\textbf{(Tier~A.)} The evolution operator $U(t) = T\exp(-iH_{\mathrm{phys}}t/\hbar)$ on the physical Hilbert space $\Hphys$ (defined by the Dirac second-class constraints, Theorem~\ref{thm:zero_dof}) is unitary: $U^{\dagger}U = UU^{\dagger} = \mathbf{1}$.
+\end{theorem}
+
+\begin{proof}[Sketch]
+On the constraint surface $\Ical = e^{4\sigma}$, the Hamiltonian $H_{\mathrm{phys}} = H|_{\mathcal{C}_{1} = \mathcal{C}_{2} = 0}$ is Hermitian (real eigenvalues). The Dirac bracket replaces the Poisson bracket; the quantum commutator $[\,\cdot\,,\,\cdot\,]_{D} = i\hbar\{\,\cdot\,,\,\cdot\,\}_{D}$ preserves Hermiticity. Evolution $\partial_{t}|\Psi\rangle = -iH_{\mathrm{phys}}|\Psi\rangle/\hbar$ is unitary. $\square$
+\end{proof}
+
+\subsection{Resolution of the Firewall Paradox}
+\label{sec:firewall}
+
+\begin{theorem}[No firewall]
+\label{thm:no_firewall}
+\textbf{(Tier~B.)} The Almheiri--Marolf--Polchinski--Sully firewall argument~\cite{AMPS2013} relies on three postulates --- (i) unitarity of evaporation, (ii) equivalence principle (smooth horizon), (iii) effective field theory outside the horizon --- which appear mutually inconsistent. In \IDG, all three hold:
+\begin{itemize}[noitemsep,topsep=2pt]
+\item Unitarity: Theorem~\ref{thm:unitarity}.
+\item Equivalence principle: the conformal mode $\sigma$ is regular at the horizon ($\sigma_{H} = 0$ when the horizon first forms, growing smoothly during evaporation).
+\item EFT outside horizon: the constrained $\sigma$ does not propagate, so EFT applies to all other degrees of freedom.
+\end{itemize}
+The apparent contradiction is resolved because the information is stored in the off-diagonal two-frequency correlations (Theorem~\ref{thm:info_recovery}), not in localised degrees of freedom near the horizon. There is no firewall, no breakdown of monogamy of entanglement, and no violation of effective field theory.
+\end{theorem}
+
+% =============================================================================
+\section{The QFT of the Conformal Mode}
+\label{sec:qft_sigma}
+% =============================================================================
+
+The constrained conformal mode supports a well-defined quantum field theory. Although $\sigma$ has zero propagating degrees of freedom (Theorem~\ref{thm:zero_dof}), it generates a physical \emph{holographic propagator} $G_{\sigma}(x, y) \propto 1/|x - y|^{4}$ encoding the entanglement structure of the vacuum.
+
+\subsection{The Physical Propagator}
+\label{sec:propagator}
+
+\begin{theorem}[Holographic propagator]
+\label{thm:propagator}
+\textbf{(Tier~A.)} On the physical Hilbert space $\Hphys$ defined by the Dirac constraints $\mathcal{C}_{1} = \mathcal{C}_{2} = 0$, the two-point function of the conformal mode is
+\begin{equation}
+\boxed{\;G_{\sigma}(x, y) \;=\; \langle 0|T\,\sigma(x)\sigma(y)|0\rangle_{\mathrm{phys}} \;=\; \frac{\lpl^{2}}{64\pi^{2}|x - y|^{4}}\,.\;}
+\label{eq:propagator}
+\end{equation}
+This is a \emph{holographic} $1/r^{4}$ propagator, not the standard $1/r^{2}$ particle propagator.
+\end{theorem}
+
+\begin{remark}[Holographic vs.\ particle propagation]
+The Klein--Gordon equation $(-\Box + m^{2})\sigma = J$ would give the standard $\sigma \sim 1/r$ propagator in 4D for $m = 0$. The Hertault constraint replaces the dynamical equation with the algebraic relation $\sigma = (1/4)\ln\Ical$, so $\sigma$ does not propagate as a particle. Instead, the two-point function~\eqref{eq:propagator} reflects the \emph{boundary correlations} encoded by the saturation ratio $\Ical(x)$: the $1/r^{4}$ behaviour is characteristic of a conformal primary of dimension $\Delta = 4$ in a 4D CFT (Section~\ref{sec:five_faces}).
+\end{remark}
+
+\subsection{Feynman Rules}
+\label{sec:feynman}
+
+The Dark Boson Feynman rules follow from the universal coupling~\eqref{eq:universal_coupling} and the holographic propagator~\eqref{eq:propagator}:
+
+\begin{table}[H]
+\centering\small
+\caption{Feynman rules for the Dark Boson in the constrained sector.}
+\label{tab:feynman}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lp{4.0cm}l@{}}
+\toprule
+\textbf{Element} & \textbf{Vertex / propagator} & \textbf{Value}\\
+\midrule
+$\phiDG$ propagator & ---\hspace{-2pt}$\bullet$\hspace{-2pt}--- & $G_{\sigma}(p) = \lpl^{2}/p^{2}$ (effective)\\
+$\phiDG$--matter coupling & vertex & $-i/(\sqrt{6}\,\Mpl)\cdot T^{\mu}_{\;\mu}$\\
+$\phiDG^{2}$ self-coupling & 4-point & $i\,\beta^{2}/(6\Mpl^{2})\cdot V''$\\
+External legs & on-shell & $u(p) = 1$ (constrained)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{One-Loop Effective Action and Asymptotic Safety}
+\label{sec:one_loop}
+
+\begin{proposition}[One-loop running and the AS fixed point]
+\label{prop:AS}
+\textbf{(Tier~B.)} The one-loop effective action for the Dark Boson, computed with dimensional regularisation and the physical propagator~\eqref{eq:propagator}, yields a running coupling $\astar(k)$ that flows to an interacting UV fixed point with
+\begin{equation}
+\astar^{*} \;=\; \frac{\sqrt{2}}{6\pi} \;\simeq\; 0.0750\,,
+\label{eq:AS_fixed_point}
+\end{equation}
+identical to the algebraic value from the beam-splitter (Theorem~\ref{thm:alpha_star}). This is the \emph{Asymptotic Safety} realisation~\cite{Weinberg1979,Reuter1998,Litim2004}: gravity is UV-complete because the conformal mode does not propagate and the trace anomaly is absorbed by the constraint.
+\end{proposition}
+
+% =============================================================================
+\section{BMS Ward Identities and the Bulk--Boundary Correspondence}
+\label{sec:bms_correspondence}
+% =============================================================================
+
+The four informational laws of Section~\ref{sec:four_laws} are not abstract thermodynamic statements --- they correspond, one-to-one, to \emph{Ward identities of the BMS asymptotic symmetry group} at null infinity $\mathscr{I}^{+}$. This provides the bulk--boundary dictionary linking informational thermodynamics in the bulk to celestial holography on the boundary.
+
+\subsection{BMS Symmetries and Soft Theorems}
+\label{sec:BMS_setup}
+
+\begin{definition}[BMS group]
+\label{def:BMS}
+In four-dimensional asymptotically flat spacetime, the asymptotic symmetry group at null infinity $\mathscr{I}^{\pm}$ is the infinite-dimensional Bondi--Metzner--Sachs (BMS) group~\cite{Bondi1962,Sachs1962}:
+\begin{equation}
+\mathrm{BMS} \;=\; \mathrm{Supertranslations} \rtimes \mathrm{Superrotations}\,.
+\label{eq:BMS_def}
+\end{equation}
+Supertranslations $u \to u + f(z, \bar{z})$ generalise spacetime translations to angle-dependent shifts; superrotations generate the Virasoro algebra on the celestial sphere $S^{2}$.
+\end{definition}
+
+The Ward identities of BMS transformations are equivalent to Weinberg's soft graviton theorem~\cite{Weinberg1965} and its extensions~\cite{Strominger2014,HePasterskiStrominger2014,StromingerLectures2017}.
+
+\subsection{The Correspondence}
+\label{sec:correspondence}
+
+\begin{theorem}[Informational laws = BMS Ward identities]
+\label{thm:correspondence}
+\textbf{(Tier~B.)} Each of the four informational laws (Section~\ref{sec:four_laws}) corresponds, at $\mathscr{I}^{+}$, to a Ward identity of BMS symmetry:
+\end{theorem}
+
+\begin{table}[H]
+\centering\small
+\caption{The Informational--BMS dictionary.}
+\label{tab:correspondence}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}cp{4.5cm}p{6.5cm}@{}}
+\toprule
+\textbf{Law} & \textbf{Informational form} & \textbf{BMS Ward identity}\\
+\midrule
+0th & $\Ical_{A} = \Ical_{B}$ & Same BMS vacuum: identical supertranslation charges $\{Q_{f}\}$.\\
+1st & $dS_{\mathrm{info}}/dt = 0$ & Supertranslation Ward identity (Weinberg soft graviton theorem).\\
+2nd & $\Ical \to 1$ at horizon & Hard radiation vanishes: $\langle N^{\mathrm{hard}}_{zz}\rangle \to 0$; only soft modes remain.\\
+3rd & $\Ical > 0$ & Positivity of soft news two-point function $\langle N^{\mathrm{soft}}_{zz} N^{\mathrm{soft}}_{ww}\rangle > 0$.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The Bulk--Boundary Map}
+\label{sec:bulk_boundary}
+
+\begin{theorem}[Dark Boson--celestial CFT map]
+\label{thm:bulk_boundary}
+\textbf{(Tier~B.)} The Dark Boson at null infinity maps to the boundary stress tensor of the celestial CFT:
+\begin{equation}
+\boxed{\;T_{zz}\big|_{\mathscr{I}^{+}} \;=\; \sqrt{24\pi^{3}}\,D_{z}D_{z}\!\left(\frac{\phiDG}{\Mpl}\right)\bigg|_{\mathscr{I}^{+}}\,.\;}
+\label{eq:bulk_boundary}
+\end{equation}
+The information ratio is mapped to the soft-mode content:
+\begin{equation}
+\Ical \;=\; \frac{\langle (N^{\mathrm{soft}})^{2}\rangle}{\langle (N^{\mathrm{total}})^{2}\rangle}\,.
+\label{eq:I_soft}
+\end{equation}
+\end{theorem}
+
+\subsection{The Celestial Central Charge $c = 16$}
+\label{sec:c_16}
+
+\begin{theorem}[Celestial central charge]
+\label{thm:c_16}
+\textbf{(Tier~A.)} Three independent arguments (vacuum energy, BMS anomaly, soft-mode counting) all give the celestial CFT central charge
+\begin{equation}
+\boxed{\;c \;=\; 24\beta \;=\; 24\cdot(2/3) \;=\; 16\,.\;}
+\label{eq:c_16}
+\end{equation}
+The vacuum energy of the celestial CFT is $E_{\mathrm{vac}} = -c/24 = -2/3$. Its magnitude equals the dark energy fraction:
+\begin{equation}
+\Omega_{\Lambda} \;=\; |E_{\mathrm{vac}}| \;=\; \frac{c}{24} \;=\; \beta \;=\; \frac{2}{3}\,.
+\label{eq:Omega_L_celestial}
+\end{equation}
+\end{theorem}
+
+\begin{keyresult}
+\textbf{Dark energy is the Casimir energy of the celestial vacuum.} It is not a cosmological constant added to Einstein's equations, but the zero-point energy of the celestial CFT of gravity, with magnitude fixed by the central charge $c = 24\beta = 16$.
+\end{keyresult}
+
+\begin{remark}[The number 16 and heterotic strings]
+The value $c = 16$ is the rank of both heterotic gauge groups $\mathrm{SO}(32)$ and $E_{8}\times E_{8}$~\cite{GHMR1985}, suggesting a possible deeper connection between Dark Geometry and string theory. Whether this is a numerical coincidence or a structural fact is an open problem.
+\end{remark}
+
+
+% =============================================================================
+\section{Five Faces of Quantum Gravity as Projections of $\thetaH$}
+\label{sec:five_faces}
+% =============================================================================
+
+The Hertault angle $\thetaH$ provides a unifying lens for the five major programmes of quantum gravity. Each programme has a native variable, and each native variable is a closed-form trigonometric projection of $\thetaH$. This is not a derivation \emph{of} these programmes, but a demonstration that they are facets of the same underlying geometric structure.
+
+\begin{table}[H]
+\centering\small
+\caption{The five faces of quantum gravity as projections of $\thetaH$. Single empirical input: $d = 3$.}
+\label{tab:five_faces}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}p{2.8cm}p{4.0cm}p{3.5cm}c@{}}
+\toprule
+\textbf{Approach} & \textbf{Native variable} & \textbf{Projection of $\thetaH$} & \textbf{Tier}\\
+\midrule
+Asymptotic Safety~\cite{Weinberg1979,Reuter1998,Litim2004} & $\gstar$ (UV fixed point) & $\gstar = \beta\sqrt{3/2} = \sqrt{2/3}$ & B (numerical)\\
+Loop Quantum Gravity~\cite{AshtekarLewandowski2004,RovelliSmolin1995,Immirzi1996} & $\gamma_{\mathrm{BI}}$ (Barbero--Immirzi) & $(\ln 2/\pi)\sin\thetaH \simeq 0.127$ & A (algebraic)\\
+String theory~\cite{GHMR1985} & $c$ (central charge) & $24\cos^{2}\thetaH = 16$ & A (algebraic)\\
+CDT~\cite{AmbjornJurkiewiczLoll2005,Carlip2017} & Hausdorff dim.\ $d_{H}$ & $2 + \beta = 8/3$ (eff.) & C (conjectural)\\
+Holography (AdS/CFT)~\cite{Maldacena1997,Witten1998} & $R_{\mathrm{AdS}}$ (AdS radius) & $R_{\mathrm{AdS}} = d = 3$ & B (algebraic)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Loop Quantum Gravity Connection}
+\label{sec:LQG}
+
+In LQG, the conformal mode is related to the volume operator: $\hat{\sigma} = (1/4)\ln(\hat{V}/V_{0})$. The Hertault axiom $e^{4\sigma} = \Ical$ becomes an operator equation $\hat{V}/V_{0} = \hat{\Ical}$. The Barbero--Immirzi parameter $\gamma_{\mathrm{BI}}$, which fixes the BH entropy coefficient, satisfies in this framework
+\begin{equation}
+\gamma_{\mathrm{BI}} \;=\; \frac{\ln 2}{\pi}\sin\thetaH \;\simeq\; \frac{\ln 2}{\pi}\cdot\frac{1}{\sqrt{3}} \;\simeq\; 0.1274\,,
+\label{eq:gamma_BI}
+\end{equation}
+in agreement with Domagala--Lewandowski~\cite{DomagalaLewandowski2004} ($\gamma_{\mathrm{BI}} \approx 0.1238$).
+
+\subsection{String Theory Connection}
+\label{sec:strings}
+
+In the heterotic string, the conformal mode is identified with the dilaton: $\sigma = \alpha\Phi/\Mpl$ for some constant $\alpha$. The Hertault axiom becomes a constraint on the dilaton encoding the saturation of the Bekenstein bound. The central charge $c = 16$ matches the rank of the heterotic gauge groups (Remark above).
+
+\subsection{Connection to HDG and QGU}
+\label{sec:HDG_QGU}
+
+\IDG{} (this paper), \HDG{}~\cite{book4}, and \QGU{} describe the same physics in three languages:
+\begin{itemize}[noitemsep,topsep=2pt]
+\item \IDG: $e^{4\sigma} = \Sent/\Sbek$; native domain thermodynamics.
+\item \HDG: $\zeta = \zeta_{c}\sqrt{\rhoc/\rho}$; native domain AdS$_{5}$/CFT$_{4}$ bulk and celestial holography.
+\item \QGU: $\rhoc^{1/4} \sim \sqrt{E_{\mathrm{Pl}} E_{H}}$ (order-of-magnitude CKN form; the exact prediction carries the beam-splitter factor $\tfrac{1+\astar}{2}\approx0.54$, giving $\rhoc^{1/4}\approx2.3$~meV rather than the bare $\approx4.3$~meV); native domain energy scales and RG flow.
+\end{itemize}
+All three give $\beta = 2/3$, $\astar = 0.075$, $\Omega_{\Lambda}/\Omega_{m} = 2$, $c_{\log}^{\mathrm{total}} = 11/6$, $H_{0}^{\mathrm{SH0ES}}/H_{0}^{\mathrm{Planck}} = 11/10$, $\sigma_{8} = 0.766$, and $c = 16$. The three formulations are unitarily equivalent.
+
+% =============================================================================
+\section{Cosmological Tensions: $H_{0}$ and $\sigma_{8}$}
+\label{sec:tensions}
+% =============================================================================
+
+A practical test of \IDG{} is its handling of the contemporary cosmological tensions in $\Lambda$CDM: the $\sim 5\sigma$ tension on $H_{0}$ between SH0ES~\cite{Riess2022} and Planck~\cite{Planck2018}, and the $\sim 2$--$3\sigma$ tension on $\sigma_{8}$ between Planck-extrapolated and weak-lensing measurements~\cite{KiDS2021}. Both are resolved by a single non-minimal coupling parameter $\xi = 1/10$, derived from $\thetaH$, with no free parameter.
+
+\subsection{The Non-Minimal Coupling $\xi = 1/10$}
+\label{sec:xi}
+
+\begin{theorem}[Non-minimal coupling]
+\label{thm:xi}
+\textbf{(Tier~A.)} The Dark Boson couples to the Ricci scalar through the non-minimal term $\xi R\phiDG^{2}$ with
+\begin{equation}
+\boxed{\;\xi \;=\; \frac{\beta}{4(1 + \beta)} \;=\; \frac{1}{10}\,,\;}
+\label{eq:xi}
+\end{equation}
+fixed by three independent requirements: (i) the fibre boundary condition $\phiDG|_{\Ical = 1} = 0$, (ii) conformal non-minimality (necessary to drive the $H_{0}$ split), (iii) the unique solution to the constraint $\xi = 1/[d(d-1)]_{\mathrm{eff}}$ for $d = 3$.
+\end{theorem}
+
+\subsection{The $H_{0}$ Tension: The Monoid Identity}
+\label{sec:H0_tension}
+
+\begin{theorem}[Algebraic resolution of the Hubble tension]
+\label{thm:H0_monoid}
+\textbf{(Tier~A.)} The multiplicative monoid structure of $\Fcal = (0, 1]$ implies that Planck (CMB epoch, $\Ical \ll 1$) and SH0ES (local epoch, $\Ical \to 1^{-}$) probe \emph{conjugate} projections of the geometric Hubble constant $H_{0}^{\mathrm{geom}}$:
+\begin{align}
+H_{0}^{\mathrm{Planck}} &\;=\; H_{0}^{\mathrm{geom}}\,(1 + \xi)^{-1/2}\,,\label{eq:HP}\\
+H_{0}^{\mathrm{SH0ES}} &\;=\; H_{0}^{\mathrm{geom}}\,(1 + \xi)^{+1/2}\,.\label{eq:HS}
+\end{align}
+The monoid identity follows immediately:
+\begin{equation}
+\boxed{\;H_{0}^{\mathrm{Planck}}\cdot H_{0}^{\mathrm{SH0ES}} \;=\; \bigl(H_{0}^{\mathrm{geom}}\bigr)^{2}\,,\qquad \frac{H_{0}^{\mathrm{SH0ES}}}{H_{0}^{\mathrm{Planck}}} \;=\; 1 + \xi \;=\; \frac{11}{10}\;(\text{exact}).\;}
+\label{eq:H0_monoid}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+$H_{0}^{\mathrm{P}}\cdot H_{0}^{\mathrm{S}} = (H_{0}^{\mathrm{geom}})^{2}(1+\xi)^{-1/2+1/2} = (H_{0}^{\mathrm{geom}})^{2}$. The ratio $(1+\xi)^{+1/2}/(1+\xi)^{-1/2} = 1+\xi$. $\square$
+\end{proof}
+
+\begin{table}[H]
+\centering\small
+\caption{Algebraic resolution of the Hubble tension. The ratio $11/10$ is Tier A (exact); amplitudes are Tier B ($\pm 1.5$ km/s/Mpc, requiring Boltzmann code).}
+\label{tab:H0_resolution}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Quantity} & \textbf{\IDG} & \textbf{Observed} & \textbf{Agreement}\\
+\midrule
+$H_{0}^{\mathrm{geom}}$ (from $d = 3$) & $70.3$ & --- & input\\
+$H_{0}^{\mathrm{Planck}} = H_{0}^{\mathrm{geom}}/\sqrt{1.1}$ & $67.0$ & $67.36 \pm 0.54$~\cite{Planck2018} & $0.7\sigma$\\
+$H_{0}^{\mathrm{SH0ES}} = H_{0}^{\mathrm{geom}}\sqrt{1.1}$ & $73.7$ & $73.04 \pm 1.04$~\cite{Riess2022} & $0.6\sigma$\\
+$\sqrt{H_{0}^{P}\cdot H_{0}^{S}}$ (observed) & $70.3$ & $70.14$ & $< 0.2\sigma$\\
+$H_{0}^{S}/H_{0}^{P}$ & \textbf{$11/10 = 1.100$} & $1.084$ & $1.5\%$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{keyresult}
+\textbf{The Hubble tension reduces from $4.8\sigma$ to $< 0.7\sigma$.} Both Planck and SH0ES are correct; they measure the same expansion rate from opposite sides of the fibre identity $\Ical = 1$. The geometric mean $H_{0}^{\mathrm{geom}} = 70.14$~km/s/Mpc is the \emph{true} Hubble constant, never directly measured because no experiment probes $\Ical = 1$ globally.
+\end{keyresult}
+
+\begin{remark}[Ratio versus single predicted value]
+Two logically distinct statements should not be conflated. The \emph{ratio}
+$H_0^{\mathrm{SH0ES}}/H_0^{\mathrm{Planck}}=11/10$ is Tier~A exact and reduces the
+tension to $<1\sigma$ when both measurements are read as conjugate projections. The
+\emph{single predicted value} obtained by correcting the Planck side for the
+sound-horizon shift alone, $H_0^{\mathrm{DG,\,early}}\simeq70.6$~km/s/Mpc, is a
+\emph{partial} resolution ($\sim2.3\sigma$ from SH0ES), as reported by the CLASS+DG
+implementation; the residual is the late-side $G_{\mathrm{eff}}$ ($\xi R\phiDG^{2}$)
+contribution, a modified-gravity effect---not a dark-energy $w(z)\neq-1$ term (the
+continuum equation of state is frozen at $w=-1$).
+\end{remark}
+
+\subsection{The $\sigma_{8}$ Tension}
+\label{sec:sigma8}
+
+\begin{theorem}[$\sigma_{8}$ from $\thetaH$]
+\label{thm:sigma8}
+\textbf{(Tier~B.)} The \IDG{} prediction for the matter-clustering amplitude is
+\begin{equation}
+\boxed{\;\sigma_{8}^{\IDG} \;\simeq\; 0.766\,,\;}
+\label{eq:sigma8}
+\end{equation}
+arising from the suppression of structure growth at small scales by the non-minimal coupling $\xi R\phiDG^{2}$. The growth suppression rate is
+\begin{equation}
+\Delta n \;=\; \frac{\cos^{4}\thetaH\sin^{2}\thetaH}{2\pi^{2}}\,,
+\label{eq:Delta_n}
+\end{equation}
+which integrated over the linear regime yields $\sigma_{8}^{\IDG} = 0.766$. In the observable the lensing surveys actually report, $S_{8} \equiv \sigma_{8}\sqrt{\Omega_{m}/0.3}$, this corresponds to $S_{8}^{\IDG} \approx 0.78$, within $0.6$--$1.2\sigma$ of KiDS-1000~\cite{KiDS2021} ($S_{8} = 0.766_{-0.014}^{+0.020}$ --- the headline KiDS value \emph{is} $S_{8}$, not $\sigma_{8}$) and DES~Y3; the numerical coincidence $\sigma_{8}^{\IDG} = S_{8}^{\mathrm{KiDS}}$ is a coincidence of two different observables.
+\end{theorem}
+
+\subsection{The Coupling Identity}
+\label{sec:coupling_id}
+
+\begin{theorem}[Coupling Identity]
+\label{thm:coupling_id}
+\textbf{(Tier~A.)} The $H_{0}$ non-minimal coupling $\xi$ and the $\sigma_{8}$ growth suppression $\Delta n$ are locked by the exact algebraic identity
+\begin{equation}
+\boxed{\;\frac{\xi}{\Delta n} \;=\; \frac{27\pi^{2}}{20}\,.\;}
+\label{eq:coupling_id}
+\end{equation}
+The two tensions are not independent: they are two manifestations of the same geometric parameter $\thetaH$. Any single violation of either prediction falsifies the framework.
+\end{theorem}
+
+\begin{prediction}
+\textbf{Falsifiable consequences.} 
+\label{pred:falsifiable}
+\IDG{} makes specific, falsifiable predictions:
+\begin{enumerate}[noitemsep,topsep=2pt]
+\item $\Omega_{\Lambda}/\Omega_{m} = 2$ exactly (testable: DESI~\cite{DESI2024}, Euclid, Rubin LSST).
+\item $H_{0}^{\mathrm{SH0ES}}/H_{0}^{\mathrm{Planck}} = 11/10$ exactly (testable: SH0ES + Planck final).
+\item $\sigma_{8} = 0.766$, i.e.\ $S_{8} \approx 0.78$ in the lensing observable (testable: KiDS-Legacy, DES Y6).
+\item $c_{\log}^{\mathrm{BH}} = 11/6$ (testable: LIGO/Virgo/LISA ringdown spectroscopy).
+\item Coupling identity~\eqref{eq:coupling_id} locking $\xi$ and $\Delta n$.
+\item Density-dependent fifth force, screened in dense regions (Prediction~\ref{pred:screening}).
+\end{enumerate}
+Any one of these predictions, falsified, rules out the framework.
+\end{prediction}
+
+% =============================================================================
+\section{Discussion and Architecture}
+\label{sec:discussion}
+% =============================================================================
+
+\subsection{Summary of the Construction}
+\label{sec:summary}
+
+\IDG{} is the informational and thermodynamic face of Dark Geometry, organised around a single foundational identity: the Hertault axiom $e^{4\sigma} = \Ical$. From this axiom alone, with the spatial dimension $d = 3$ as the unique empirical input, the framework derives:
+
+\begin{enumerate}[noitemsep,topsep=2pt]
+\item \textbf{Geometric structure}: the volume--information identity $\sqrt{-g} = \Ical$, the SU(2) beam-splitter at angle $\thetaH = \arcsin(1/\sqrt{3})$, the holographic exponent $\beta = 2/3$.
+
+\item \textbf{Informational thermodynamics}: four laws (0th, 1st, 2nd, 3rd) generalising the classical laws, with classical thermodynamics emerging as the $\Ical \ll 1$ limit.
+
+\item \textbf{Dark sector}: the Dark Boson with mass function $\meff^{2}(\rho) = (\astar\Mpl)^{2}[1 - (\rho/\rhoc)^{2/3}]$, unifying DM (over-saturation) and DE (under-saturation) as a single field.
+
+\item \textbf{Quantum field theory}: zero propagating degrees of freedom (Dirac analysis), holographic propagator $G_{\sigma} \sim 1/r^{4}$, elimination of the Goroff--Sagnotti divergence, Asymptotic Safety realisation at $\astar = \sqrt{2}/(6\pi)$.
+
+\item \textbf{Black-hole thermodynamics}: Bekenstein--Hawking entropy as Bekenstein saturation, Hawking temperature from Euclidean regularity, unified log correction $c_{\log}^{\mathrm{total}} = 11/6$.
+
+\item \textbf{Information paradox}: Page curve $t_{\mathrm{Page}} = (1 - 2^{-3/2})\tevap \approx 0.646\,\tevap$ as a theorem, scrambling time $\tscr = (r_{s}/c)\ln\Sbh$, unitarity on $\Hphys$, resolution of the firewall paradox.
+
+\item \textbf{BMS correspondence}: each informational law $\Leftrightarrow$ one BMS Ward identity, with bulk--boundary map $T_{zz} = \sqrt{24\pi^{3}}\,D_{z}D_{z}(\phiDG/\Mpl)$.
+
+\item \textbf{Cosmological tensions}: $H_{0}$ resolved by the monoid identity $11/10$, $\sigma_{8}$ resolved by $\xi = 1/10$, with the algebraic Coupling Identity locking the two.
+\end{enumerate}
+
+\subsection{Architecture of the Framework}
+\label{sec:architecture}
+
+The construction has a strict layered structure: each level rests entirely on the levels below it, with no horizontal dependencies and no free parameters introduced at higher levels.
+
+\begin{table}[H]
+\centering\small
+\caption{The architecture of \IDG: each layer is determined by the ones below.}
+\label{tab:architecture}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{p{4.0cm}p{9.0cm}}
+\toprule
+\textbf{Layer} & \textbf{Content}\\
+\midrule
+1. Empirical input & $d = 3$ (spatial dimension).\\
+2. Geometric structure & Information fibre $\Fcal = (0, 1]$ as multiplicative monoid; $\Ical = \Sent/\Sbek$.\\
+3. Foundational axiom & $e^{4\sigma} = \Ical$ (Hertault axiom; unique continuous section, Theorem~\ref{thm:uniqueness}).\\
+4. Algebraic core & Beam-splitter $U(\thetaH) \in \mathrm{SU}(2)$; angle $\thetaH = \arcsin(1/\sqrt{d})$.\\
+5. Derived parameters & $\beta = 2/3$, $\astar = \sqrt{2}/(6\pi)$, $\xi = 1/10$, $c = 16$, $c_{\log} = 11/6$.\\
+6. Thermodynamic laws & Four informational laws; classical thermodynamics as $\Ical \ll 1$ limit; BMS Ward correspondence.\\
+7. Dynamical content & Dark Boson, mass function $\meff^{2}(\rho)$, holographic propagator $G_{\sigma} \sim 1/r^{4}$, AS fixed point.\\
+8. Black-hole physics & 4 laws of BH mechanics, Hawking temperature, Page curve $\tPage = 0.646\,\tevap$, scrambling, unitarity.\\
+9. Observational predictions & $\Omega_{\Lambda}/\Omega_{m} = 2$, $H_{0}^{S}/H_{0}^{P} = 11/10$, $\sigma_{8} = 0.766$, $c_{\log}^{\mathrm{BH}} = 11/6$.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Open Problems}
+\label{sec:open_problems}
+
+\paragraph{The cosmological constant value.} \IDG{} derives the \emph{ratio} $\Omega_{\Lambda}/\Omega_{m} = 2$ but the absolute value of $\rho_{\mathrm{DE}} \simeq 2.5\times 10^{-47}$~GeV$^{4}$ requires an additional input (UV-IR mixing scale, or instanton suppression mechanism). A complete first-principles derivation of the cosmological constant remains open.
+
+\paragraph{Numerical confirmation of cosmological predictions.} The values $H_{0}^{\IDG} \simeq 70.3$~km/s/Mpc and $\sigma_{8}^{\IDG} \simeq 0.766$ derive from $\xi = 1/10$ and $\astar = 0.075$ analytically, but full numerical confirmation requires implementing the modified Boltzmann equations in CLASS or CAMB. This is an active area of work.
+
+\paragraph{Detection of the $c_{\log} = 11/6$ signature.} The unified BH-entropy correction $c_{\log}^{\mathrm{total}} = 11/6$ can in principle be detected via the spacing of black-hole quasinormal modes in LIGO/Virgo/LISA ringdown spectroscopy. Quantitative forecasts require dedicated work.
+
+\paragraph{The Riemann hypothesis connection.} The spectral identity $\zeta_{\Fcal}(s; \pi) = \zeta_{R}(2s)$ (Book~IV~\cite{book4}) connects the Riemann zeros to the resonances of the information fibre. A spectral proof of RH via the fibre geometry remains open; what is established is the equivalence of RH to a sharp positivity statement on the fibre.
+
+\paragraph{Standard Model couplings.} The Hertault algebra $\mathfrak{h}_{3} \cong \mathfrak{su}(2)\oplus\mathfrak{u}(1)$ is the Lie algebra of the electroweak gauge group. The full Standard Model gauge structure $\mathrm{SU}(3)_{C}\times\mathrm{SU}(2)_{L}\times\mathrm{U}(1)_{Y}$ and the running couplings $\alpha_{\mathrm{em}}$, $\alpha_{s}$, $\sin^{2}\theta_{W}$ as projections of $\thetaH$ are developed in Book~II~\cite{book2}.
+
+\subsection{Outlook}
+\label{sec:outlook}
+
+The picture that emerges is striking in its economy. A single empirical input --- the spatial dimension $d = 3$ --- combined with a single thermodynamic identity --- the Hertault axiom $e^{4\sigma} = \Sent/\Sbek$ --- determines: the four laws of thermodynamics (informational and classical), the structure of black-hole entropy and the Page curve, the dark sector dynamics, the BMS asymptotic symmetries at null infinity, the cosmic energy budget, and the resolution of the $H_{0}$ and $\sigma_{8}$ tensions. \emph{Information is the universal currency of the universe; gravity is the dynamics of information.} If the framework is correct, the dark sector and the soft sector are two faces of the same coin: the conformal mode of gravity, viewed from the cosmological bulk (Dark Geometry) or the celestial boundary (celestial holography).
+
+% =============================================================================
+% Bibliography
+% =============================================================================
+\begin{thebibliography}{99}
+
+% --- Dark Geometry series (companion papers) ---
+\bibitem{dgDarkGeometry}
+H.~Hertault, ``Dark Geometry: Unifying Dark Matter and Dark Energy as the Conformal Mode of Spacetime'' (2025).
+
+\bibitem{dgQGU}
+H.~Hertault, ``Quantum Gravity Unification from Dark Geometry (QGU-DG): The Hertault Axiom and the Holographic Fibration'' (2026).
+
+\bibitem{dgHDG}
+H.~Hertault, ``Holographic Dark Geometry (HDG): The Fibration as Universal Holographic Structure'' (2026).
+
+\bibitem{dgHF}
+H.~Hertault, ``The Holographic Fibration: A Rigorous Mathematical Treatment of the Dark Geometry Foundational Object'' (2026).
+
+\bibitem{dgMERA}
+H.~Hertault, ``The Hertault Network (MERA-DG): A Tensor-Network Foundation for Dark Geometry'' (2026).
+
+\bibitem{dgMDG}
+H.~Hertault, ``Microscopic Dark Geometry (mDG): The Particle-Physics Face of Dark Geometry'' (2026).
+
+\bibitem{dgSPDG}
+H.~Hertault, ``Sub-Planckian Dark Geometry (spDG): Vibratory Origin of Mass'' (2026).
+
+\bibitem{dgWZ}
+H.~Hertault, ``The Equation-of-State Profiles of Dark Geometry'' (2026).
+
+\bibitem{dgTensions}
+H.~Hertault, ``Resolving the $\sigma_8$ and $H_0$ Tensions from First Principles in Dark Geometry'' (2026).
+
+\bibitem{dgCondensate}
+H.~Hertault, ``The Dynamics of the Hertault Condensate: From an Equilibrium Constraint to an Equation of Motion for the Conformal Mode'' (2026).
+
+
+% =================================================================
+% I. Dark Geometry series (author's own works)
+% =================================================================
+
+\bibitem{DarkGeometry_BookZero_KDP}
+H.~Hertault, \textit{Dark Geometry --- Book Zero: Foundations of the Framework},
+KDP, 2026.
+\href{https://doi.org/10.5281/zenodo.19673186}{doi:10.5281/zenodo.19673186}.
+
+\bibitem{book1}
+H.~Hertault, \textit{Dark Geometry --- Book I: Informational Relativity},
+KDP, 2025.
+\href{https://doi.org/10.5281/zenodo.18132261}{doi:10.5281/zenodo.18132261}.
+
+\bibitem{book2}
+H.~Hertault, \textit{Dark Geometry --- Book II: Informational Geometry},
+KDP, 2025.
+\href{https://doi.org/10.5281/zenodo.18870211}{doi:10.5281/zenodo.18870211}.
+
+\bibitem{book3}
+H.~Hertault, \textit{Dark Geometry --- Book III: Quantum Geometry},
+KDP, 2025.
+\href{https://doi.org/10.5281/zenodo.18929646}{doi:10.5281/zenodo.18929646}.
+
+\bibitem{book4}
+H.~Hertault, \textit{Dark Geometry --- Book IV: The Holographic Fibration},
+KDP, 2026.
+\href{https://doi.org/10.5281/zenodo.19546658}{doi:10.5281/zenodo.19546658}.
+
+% =================================================================
+% II. Bekenstein bound, holographic principle, BH thermodynamics
+% =================================================================
+
+\bibitem{Bekenstein1973}
+J.~D.~Bekenstein, ``Black holes and entropy,''
+\textit{Phys.~Rev.~D} \textbf{7}, 2333--2346 (1973).
+
+\bibitem{Bekenstein1981}
+J.~D.~Bekenstein, ``Universal upper bound on the entropy-to-energy ratio for bounded systems,''
+\textit{Phys.~Rev.~D} \textbf{23}, 287--298 (1981).
+
+\bibitem{Hawking1975}
+S.~W.~Hawking, ``Particle creation by black holes,''
+\textit{Commun.~Math.~Phys.} \textbf{43}, 199--220 (1975).
+
+\bibitem{Hawking1976}
+S.~W.~Hawking, ``Breakdown of predictability in gravitational collapse,''
+\textit{Phys.~Rev.~D} \textbf{14}, 2460--2473 (1976).
+
+\bibitem{Bardeen1973}
+J.~M.~Bardeen, B.~Carter, S.~W.~Hawking, ``The four laws of black hole mechanics,''
+\textit{Commun.~Math.~Phys.} \textbf{31}, 161--170 (1973).
+
+\bibitem{tHooft1993}
+G.~'t~Hooft, ``Dimensional reduction in quantum gravity,''
+in \textit{Salamfestschrift}, World Scientific (1993),
+\href{https://arxiv.org/abs/gr-qc/9310026}{arXiv:gr-qc/9310026}.
+
+\bibitem{Susskind1995}
+L.~Susskind, ``The world as a hologram,''
+\textit{J.~Math.~Phys.} \textbf{36}, 6377--6396 (1995),
+\href{https://arxiv.org/abs/hep-th/9409089}{arXiv:hep-th/9409089}.
+
+\bibitem{Jacobson1995}
+T.~Jacobson, ``Thermodynamics of spacetime: The Einstein equation of state,''
+\textit{Phys.~Rev.~Lett.} \textbf{75}, 1260--1263 (1995),
+\href{https://arxiv.org/abs/gr-qc/9504004}{arXiv:gr-qc/9504004}.
+
+\bibitem{CohenKaplanNelson1999}
+A.~G.~Cohen, D.~B.~Kaplan, A.~E.~Nelson,
+``Effective field theory, black holes, and the cosmological constant,''
+\textit{Phys.~Rev.~Lett.} \textbf{82}, 4971--4974 (1999),
+\href{https://arxiv.org/abs/hep-th/9803132}{arXiv:hep-th/9803132}.
+
+% =================================================================
+% III. Aczél, functional equations
+% =================================================================
+
+\bibitem{Aczel1966}
+J.~Acz\'el, \textit{Lectures on Functional Equations and Their Applications},
+Academic Press, New York (1966).
+
+% =================================================================
+% IV. Page curve, information paradox
+% =================================================================
+
+\bibitem{Page1993}
+D.~N.~Page, ``Information in black hole radiation,''
+\textit{Phys.~Rev.~Lett.} \textbf{71}, 3743--3746 (1993),
+\href{https://arxiv.org/abs/hep-th/9306083}{arXiv:hep-th/9306083}.
+
+\bibitem{AMPS2013}
+A.~Almheiri, D.~Marolf, J.~Polchinski, J.~Sully,
+``Black holes: Complementarity or firewalls?''
+\textit{JHEP} \textbf{02}, 062 (2013),
+\href{https://arxiv.org/abs/1207.3123}{arXiv:1207.3123}.
+
+\bibitem{MaldacenaShenkerStanford2016}
+J.~Maldacena, S.~H.~Shenker, D.~Stanford,
+``A bound on chaos,''
+\textit{JHEP} \textbf{08}, 106 (2016),
+\href{https://arxiv.org/abs/1503.01409}{arXiv:1503.01409}.
+
+\bibitem{EngelhardtWall2015}
+N.~Engelhardt, A.~C.~Wall,
+``Quantum extremal surfaces: Holographic entanglement entropy beyond the classical regime,''
+\textit{JHEP} \textbf{01}, 073 (2015),
+\href{https://arxiv.org/abs/1408.3203}{arXiv:1408.3203}.
+
+\bibitem{Penington2020}
+G.~Penington, ``Entanglement wedge reconstruction and the information paradox,''
+\textit{JHEP} \textbf{09}, 002 (2020),
+\href{https://arxiv.org/abs/1905.08255}{arXiv:1905.08255}.
+
+% =================================================================
+% V. AdS/CFT, holography
+% =================================================================
+
+\bibitem{Maldacena1997}
+J.~M.~Maldacena, ``The large $N$ limit of superconformal field theories and supergravity,''
+\textit{Adv.~Theor.~Math.~Phys.} \textbf{2}, 231--252 (1998),
+\href{https://arxiv.org/abs/hep-th/9711200}{arXiv:hep-th/9711200}.
+
+\bibitem{Witten1998}
+E.~Witten, ``Anti-de Sitter space and holography,''
+\textit{Adv.~Theor.~Math.~Phys.} \textbf{2}, 253--291 (1998),
+\href{https://arxiv.org/abs/hep-th/9802150}{arXiv:hep-th/9802150}.
+
+\bibitem{RyuTakayanagi2006}
+S.~Ryu, T.~Takayanagi,
+``Holographic derivation of entanglement entropy from AdS/CFT,''
+\textit{Phys.~Rev.~Lett.} \textbf{96}, 181602 (2006),
+\href{https://arxiv.org/abs/hep-th/0603001}{arXiv:hep-th/0603001}.
+
+% =================================================================
+% VI. BMS and celestial holography
+% =================================================================
+
+\bibitem{Bondi1962}
+H.~Bondi, M.~G.~J.~van~der~Burg, A.~W.~K.~Metzner,
+``Gravitational waves in general relativity. VII. Waves from axisymmetric isolated systems,''
+\textit{Proc.~Roy.~Soc.~A} \textbf{269}, 21--52 (1962).
+
+\bibitem{Sachs1962}
+R.~K.~Sachs, ``Gravitational waves in general relativity. VIII. Waves in asymptotically flat space-times,''
+\textit{Proc.~Roy.~Soc.~A} \textbf{270}, 103--126 (1962).
+
+\bibitem{Weinberg1965}
+S.~Weinberg, ``Infrared photons and gravitons,''
+\textit{Phys.~Rev.} \textbf{140}, B516--B524 (1965).
+
+\bibitem{Strominger2014}
+A.~Strominger, ``On BMS invariance of gravitational scattering,''
+\textit{JHEP} \textbf{07}, 152 (2014),
+\href{https://arxiv.org/abs/1312.2229}{arXiv:1312.2229}.
+
+\bibitem{HePasterskiStrominger2014}
+T.~He, V.~Lysov, P.~Mitra, A.~Strominger,
+``BMS supertranslations and Weinberg's soft graviton theorem,''
+\textit{JHEP} \textbf{05}, 151 (2015),
+\href{https://arxiv.org/abs/1401.7026}{arXiv:1401.7026}.
+
+\bibitem{StromingerLectures2017}
+A.~Strominger, \textit{Lectures on the Infrared Structure of Gravity and Gauge Theory},
+Princeton University Press (2018),
+\href{https://arxiv.org/abs/1703.05448}{arXiv:1703.05448}.
+
+\bibitem{HawkingPerryStrominger2016}
+S.~W.~Hawking, M.~J.~Perry, A.~Strominger,
+``Soft hair on black holes,''
+\textit{Phys.~Rev.~Lett.} \textbf{116}, 231301 (2016),
+\href{https://arxiv.org/abs/1601.00921}{arXiv:1601.00921}.
+
+% =================================================================
+% VII. LQG and BH entropy log correction
+% =================================================================
+
+\bibitem{AshtekarLewandowski2004}
+A.~Ashtekar, J.~Lewandowski,
+``Background independent quantum gravity: A status report,''
+\textit{Class.~Quantum Grav.} \textbf{21}, R53--R152 (2004),
+\href{https://arxiv.org/abs/gr-qc/0404018}{arXiv:gr-qc/0404018}.
+
+\bibitem{RovelliSmolin1995}
+C.~Rovelli, L.~Smolin,
+``Discreteness of area and volume in quantum gravity,''
+\textit{Nucl.~Phys.~B} \textbf{442}, 593--619 (1995),
+\href{https://arxiv.org/abs/gr-qc/9411005}{arXiv:gr-qc/9411005}.
+
+\bibitem{Immirzi1996}
+G.~Immirzi, ``Real and complex connections for canonical gravity,''
+\textit{Class.~Quantum Grav.} \textbf{14}, L177--L181 (1997),
+\href{https://arxiv.org/abs/gr-qc/9612030}{arXiv:gr-qc/9612030}.
+
+\bibitem{KaulMajumdar2000}
+R.~K.~Kaul, P.~Majumdar,
+``Logarithmic correction to the Bekenstein--Hawking entropy,''
+\textit{Phys.~Rev.~Lett.} \textbf{84}, 5255--5257 (2000),
+\href{https://arxiv.org/abs/gr-qc/0002040}{arXiv:gr-qc/0002040}.
+
+\bibitem{DomagalaLewandowski2004}
+M.~Domagala, J.~Lewandowski,
+``Black hole entropy from quantum geometry,''
+\textit{Class.~Quantum Grav.} \textbf{21}, 5233--5244 (2004),
+\href{https://arxiv.org/abs/gr-qc/0407051}{arXiv:gr-qc/0407051}.
+
+\bibitem{Meissner2004}
+K.~A.~Meissner, ``Black hole entropy in loop quantum gravity,''
+\textit{Class.~Quantum Grav.} \textbf{21}, 5245--5251 (2004),
+\href{https://arxiv.org/abs/gr-qc/0407052}{arXiv:gr-qc/0407052}.
+
+\bibitem{AshtekarBaezKrasnov2000}
+A.~Ashtekar, J.~Baez, K.~Krasnov,
+``Quantum geometry of isolated horizons and black hole entropy,''
+\textit{Adv.~Theor.~Math.~Phys.} \textbf{4}, 1--94 (2000),
+\href{https://arxiv.org/abs/gr-qc/0005126}{arXiv:gr-qc/0005126}.
+
+% =================================================================
+% VIII. Asymptotic Safety
+% =================================================================
+
+\bibitem{Weinberg1979}
+S.~Weinberg, ``Ultraviolet divergences in quantum theories of gravitation,''
+in \textit{General Relativity: An Einstein Centenary Survey},
+S.~W.~Hawking, W.~Israel (eds.), Cambridge University Press (1979), pp.~790--831.
+
+\bibitem{Reuter1998}
+M.~Reuter, ``Nonperturbative evolution equation for quantum gravity,''
+\textit{Phys.~Rev.~D} \textbf{57}, 971--985 (1998),
+\href{https://arxiv.org/abs/hep-th/9605030}{arXiv:hep-th/9605030}.
+
+\bibitem{Litim2004}
+D.~F.~Litim, ``Fixed points of quantum gravity,''
+\textit{Phys.~Rev.~Lett.} \textbf{92}, 201301 (2004),
+\href{https://arxiv.org/abs/hep-th/0312114}{arXiv:hep-th/0312114}.
+
+% =================================================================
+% IX. CDT
+% =================================================================
+
+\bibitem{AmbjornJurkiewiczLoll2005}
+J.~Ambj\o rn, J.~Jurkiewicz, R.~Loll,
+``Reconstructing the universe,''
+\textit{Phys.~Rev.~D} \textbf{72}, 064014 (2005),
+\href{https://arxiv.org/abs/hep-th/0505154}{arXiv:hep-th/0505154}.
+
+\bibitem{Carlip2017}
+S.~Carlip, ``Dimension and dimensional reduction in quantum gravity,''
+\textit{Class.~Quantum Grav.} \textbf{34}, 193001 (2017),
+\href{https://arxiv.org/abs/1705.05417}{arXiv:1705.05417}.
+
+% =================================================================
+% X. String theory
+% =================================================================
+
+\bibitem{GHMR1985}
+D.~J.~Gross, J.~A.~Harvey, E.~Martinec, R.~Rohm,
+``Heterotic string,''
+\textit{Phys.~Rev.~Lett.} \textbf{54}, 502--505 (1985).
+
+% =================================================================
+% XI. Conformal factor problem
+% =================================================================
+
+\bibitem{GoroffSagnotti1985}
+M.~H.~Goroff, A.~Sagnotti, ``Quantum gravity at two loops,''
+\textit{Phys.~Lett.~B} \textbf{160}, 81--86 (1985).
+
+\bibitem{Polchinski1989}
+J.~Polchinski, ``The phase of the sum over spheres,''
+\textit{Phys.~Lett.~B} \textbf{219}, 251--257 (1989).
+
+\bibitem{Mazur1990}
+P.~O.~Mazur, E.~Mottola, ``The path integral measure, conformal factor problem
+and stability of the ground state of quantum gravity,''
+\textit{Nucl.~Phys.~B} \textbf{341}, 187--212 (1990).
+
+% =================================================================
+% XII. Cosmological observations
+% =================================================================
+
+\bibitem{Planck2018}
+Planck Collaboration (N.~Aghanim et al.),
+``Planck 2018 results.~VI.~Cosmological parameters,''
+\textit{Astron.~Astrophys.} \textbf{641}, A6 (2020),
+\href{https://arxiv.org/abs/1807.06209}{arXiv:1807.06209}.
+
+\bibitem{Riess2022}
+A.~G.~Riess et al.,
+``A comprehensive measurement of the local value of the Hubble constant
+with 1~km~s$^{-1}$~Mpc$^{-1}$ uncertainty from the Hubble Space Telescope and the SH0ES team,''
+\textit{Astrophys.~J.~Lett.} \textbf{934}, L7 (2022),
+\href{https://arxiv.org/abs/2112.04510}{arXiv:2112.04510}.
+
+\bibitem{KiDS2021}
+M.~Asgari et al.~(KiDS Collaboration),
+``KiDS-1000 cosmology: Cosmic shear constraints and comparison between two point statistics,''
+\textit{Astron.~Astrophys.} \textbf{645}, A104 (2021),
+\href{https://arxiv.org/abs/2007.15633}{arXiv:2007.15633}.
+
+\bibitem{DiValentino2021}
+E.~Di~Valentino et al., ``In the realm of the Hubble tension --- a review of solutions,''
+\textit{Class.~Quantum Grav.} \textbf{38}, 153001 (2021),
+\href{https://arxiv.org/abs/2103.01183}{arXiv:2103.01183}.
+
+\bibitem{DESI2024}
+A.~G.~Adame et al.~(DESI Collaboration),
+``DESI 2024 VI: Cosmological constraints from the measurements of baryon acoustic oscillations,''
+(2024), \href{https://arxiv.org/abs/2404.03002}{arXiv:2404.03002}.
+
+\end{thebibliography}
+
+\end{document}

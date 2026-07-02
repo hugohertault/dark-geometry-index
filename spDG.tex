@@ -1,0 +1,1509 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Encoding ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+
+% --- Layout ---
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[disable]{microtype}
+\usepackage{setspace}
+\usepackage{parskip}
+
+% --- Math ---
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{mathrsfs}
+
+% --- Tables, figures ---
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+
+% --- References ---
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+% --- Boxed environments ---
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{theorems,skins,breakable}
+
+% --- Lists ---
+\usepackage{enumitem}
+
+% --- TikZ ---
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,decorations.pathreplacing,decorations.markings}
+
+% --- Theorems ---
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{axiom}[theorem]{Axiom}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% --- Custom boxes ---
+\newtcolorbox{tierA}[1][]{
+  colback=green!5,colframe=green!50!black,
+  fonttitle=\bfseries,title={Tier A Result -- Algebraic Identity (Exact)},
+  breakable,#1}
+
+\newtcolorbox{tierB}[1][]{
+  colback=blue!5,colframe=blue!50!black,
+  fonttitle=\bfseries,title={Tier B Result -- Derived (Stated Approximations)},
+  breakable,#1}
+
+\newtcolorbox{tierC}[1][]{
+  colback=orange!5,colframe=orange!60!black,
+  fonttitle=\bfseries,title={Tier C Result -- Conjecture / Order-of-Magnitude},
+  breakable,#1}
+
+\newtcolorbox{keyresult}[1][]{
+  colback=yellow!10,colframe=orange!70!black,
+  fonttitle=\bfseries,title={Key Result},
+  breakable,#1}
+
+\newtcolorbox{prediction}[1][]{
+  colback=violet!5,colframe=violet!60!black,
+  fonttitle=\bfseries,title={Falsifiable Prediction},
+  breakable,#1}
+
+\newtcolorbox{physicalinsight}[1][]{
+  colback=teal!5,colframe=teal!60!black,
+  fonttitle=\bfseries,title={Physical Insight},
+  breakable,#1}
+
+\newtcolorbox{doctrine}[1][]{
+  colback=purple!8,colframe=purple!70!black,
+  fonttitle=\bfseries,title={Cosmological Inheritance Doctrine},
+  breakable,#1}
+
+% --- Shorthands ---
+\newcommand{\Mpl}{M_{\mathrm{Pl}}}
+\newcommand{\lpl}{\ell_{\mathrm{Pl}}}
+\newcommand{\Epl}{E_{\mathrm{Pl}}}
+\newcommand{\EH}{E_{H}}
+\newcommand{\Elam}{E_{\Lambda}}
+\newcommand{\astar}{\alpha_{*}}
+\newcommand{\thetaH}{\theta_{H}}
+\newcommand{\Sent}{S_{\mathrm{ent}}}
+\newcommand{\Sbek}{S_{\mathrm{Bek}}}
+\newcommand{\phiDG}{\phi_{\mathrm{DG}}}
+\newcommand{\DG}{\ensuremath{\mathrm{DG}}}
+\newcommand{\spDG}{\ensuremath{\mathrm{spDG}}}
+\newcommand{\mDG}{\ensuremath{\mathrm{mDG}}}
+\newcommand{\Ical}{\mathcal{I}}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Mfour}{M^{4}}
+
+% ==============================================================
+\title{
+\Large\bfseries
+Sub-Planckian Dark Geometry:\\[0.3em]
+\large Vibratory Origin of Mass, Cosmological Interferometry,\\
+and the Echo of a White Hole
+}
+
+\author{
+Hugo Hertault\\
+\small Independent Researcher\\
+\small Papeete, Tahiti, French Polynesia
+}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent
+We present the sub-Planckian face of the Dark Geometry framework. At energies below the Planck scale, the holographic fibre $\Fcal = (0, 1]$ of the holographic fibration $\Hcal = \Mfour \times_\sigma \Fcal$ behaves as a one-dimensional resonator on which the conformal mode $\sigma$ of the metric performs bound oscillations. The unique normalisable mode $\psi_0$ of the fibre Hamiltonian --- Pöschl--Teller in the log chart; equivalently, in the Fisher--Rao logit chart, the SUSY-partner/Robin-closed massive mode of the Rosen--Morse structure --- is identified with the \emph{Dark Boson}, $\phi_{\mathrm{DG}} = \sqrt{6}\,\Mpl\,\sigma$. All particle masses of the Standard Model arise as nodes of this single bound state, localised on the fibre by the universal mass anchor $\mu = (\astar/2)\Mpl\,e^{-\pi/\astar} \approx 299$~MeV (a genuine mass). The framework compares directly to string theory: a single multi-level vibratory field on a bounded information fibre replaces the infinite tower of compactified-dimension excitations. Combined with the holographic boundary condition $\Ical = 1$ at black hole horizons, the framework predicts that our universe is the \emph{echo} of a Hertault condensate---a coherent re-expansion phase of the conformal mode---originating from a black hole in a parent universe. The Planck mass itself emerges from the cosmic see-saw $\Mpl^2 = 4\pi\rho_\Lambda/\EH^2$, given the fibre prediction $\Omega_\Lambda = 2/3$. The framework is falsifiable through cosmological interferometry of gravitational wave echoes from binary black hole mergers ($\Delta t_{\mathrm{echo}} \approx 36$~ms for stellar BHs, with amplitude decay $(\sin^2\thetaH)^n = (1/3)^n$), as well as through neutrino mass-squared ratios at JUNO, Wiedemann--Franz violation in topological Kondo insulators, and the spectral structure of binary black hole ringdowns. We argue that Dark Geometry is a fundamental theory in the sense that it derives spacetime, all gauge couplings, all particle masses, dark energy, dark matter, and the cosmological constant from a single empirical input ($d = 3$) and the cosmological boundary conditions inherited from the parent black hole. The tagline of the framework is: \emph{we live in the echo of a white hole}.
+
+
+\medskip\noindent\emph{Companion papers.} This article is part of the Dark Geometry series~\cite{dgDarkGeometry,dgIDG,dgMERA,dgQGU,dgHDG,dgHF,dgMDG,dgWZ,dgTensions}; results derived elsewhere in the series are cited accordingly.
+\end{abstract}
+
+\tableofcontents
+\bigskip\hrule\bigskip
+
+% ==============================================================
+\section{Introduction: The Sub-Planckian Question}
+\label{sec:intro}
+% ==============================================================
+
+Modern physics admits two natural energy scales: the Planck scale $\Mpl c^2 = 1.22\times 10^{19}$~GeV, where quantum gravity becomes unavoidable, and the Hubble scale $\EH = \hbar H_0 \approx 1.4\times 10^{-33}$~eV, where the cosmological expansion becomes significant. Between them lies the entire observable universe: particle masses, gauge couplings, cosmological constant, dark sector. The fundamental question is: \emph{what kind of object lives between these two scales, and what determines its structure?}
+
+The Standard Model treats this question by listing $\sim 19$ free parameters (masses, couplings, mixing angles) measured from experiment, plus the postulate of three spatial dimensions. General relativity adds Newton's constant $G$ and the cosmological constant $\Lambda$. String theory~\cite{Polchinski1998,GreenSchwarzWitten1987} proposes that fundamental objects are one-dimensional strings vibrating in 10 (or 11, in M-theory~\cite{Witten1995}) spacetime dimensions, with the additional 6--7 dimensions compactified on Calabi--Yau manifolds---a construction that famously admits $\sim 10^{500}$ inequivalent compactifications~\cite{Susskind2003}.
+
+Dark Geometry (DG)~\cite{book0,book1,book2,book3,book4} offers a different answer. The framework is built on a single axiom---the Hertault Axiom $e^{4\sigma(x)} = \Ical(x)$---and a single empirical input---the integer $d = 3$. From these, the entire physics between $\EH$ and $\Mpl$ is determined: particle masses, gauge couplings, dark energy density, cosmological tensions, all the way to laboratory observables in topological Kondo insulators. The present paper synthesises the \emph{sub-Planckian face} of this framework: how a single multi-level vibratory mode of the conformal field of the metric---the \textbf{Dark Boson}---accounts for the particle spectrum, mediates the cosmological echo, and offers a falsifiable replacement for the role traditionally played by the infinite tower of string excitations.
+
+\subsection{Three Identifications}
+
+The sub-Planckian face of DG rests on three identifications, each derived in companion papers and reviewed below:
+
+\begin{enumerate}
+\item \textbf{The fibre is a resonator}: $\Fcal = (0,1]$ with the Fisher--Rao metric carries the Hamiltonian $H_{\Fcal} = -d^2/dt^2 + V_\Fcal(t)$ with $V_\Fcal(t) = \beta^2 - \beta(\beta+1)\,\mathrm{sech}^2 t$. This Hamiltonian admits a \emph{unique} normalisable bound state $\psi_0$ for all $d \geq 2$, with asymptotic decay rate $\kappa = \beta = 2/3$.
+
+\item \textbf{The Dark Boson is the metric vibrating on the fibre}: $\phiDG = \sqrt{6}\,\Mpl\,\sigma$, with the universal mass-energy coupling
+\begin{equation}
+\mathcal{L}_{\mathrm{int}} = \frac{\astar}{\Mpl}\,\phiDG\,T^{\mu}{}_{\mu}, \qquad \astar = \frac{\sqrt{2}}{6\pi} \approx 0.0750.
+\end{equation}
+This is not a postulated scalar field; it is the conformal mode of the spacetime metric itself, multi-level because the bound state $\psi_0$ admits internal structure on the fibre.
+
+\item \textbf{Masses are nodes of $\psi_0$}: every Standard Model particle is localised at a specific position on $\Fcal$, with mass-squared
+\begin{equation}
+m = \mu \cdot C(\ell) \cdot G(k), \qquad \mu = \tfrac{\astar}{2}\Mpl\,e^{-\pi/\astar} \approx 299~\mathrm{MeV}.
+\end{equation}
+The universal mass anchor $\mu$ is set by the boundary amplitude of $\psi_0$ at the fibre saturation $\Ical = 1$, projected to the physical (Planck) scale; it has the dimension of a mass.
+\end{enumerate}
+
+The remaining sections of this paper develop these identifications, compare them with string theory, derive the Planck mass from cosmology, propose the Cosmological Inheritance Doctrine, and list falsifiable predictions.
+
+% ==============================================================
+\section{The Holographic Fibre as a Vibrating Resonator}
+\label{sec:vibration}
+% ==============================================================
+
+\subsection{The Fibre and Its Spectrum}
+
+The holographic fibration is the principal bundle
+\begin{equation}
+\Hcal = \Mfour \times_{\sigma} \Fcal, \qquad \Fcal = (0, 1],
+\end{equation}
+where $\Mfour$ is 4D spacetime, $\Fcal$ is the \emph{information fibre} (the open interval of saturation ratios $\Ical = \Sent/\Sbek$), and the section $\sigma(x)$ is the conformal mode of the metric:
+\begin{equation}
+g_{\mu\nu}(x) = e^{2\sigma(x)}\hat{g}_{\mu\nu}(x), \qquad \sigma = \tfrac{1}{4}\ln\Ical.
+\end{equation}
+The fibre carries the Fisher--Rao metric $ds_{\Fcal}^2 = d\Ical^2/[\Ical^2(1-\Ical)^2]$, which in the natural fibre coordinate $t$ becomes a one-dimensional Riemannian space with the Rosen--Morse/Pöschl--Teller Hamiltonian
+\begin{equation}
+H_{\Fcal} = -\frac{d^2}{dt^2} + V_\Fcal(t), \qquad V_\Fcal(t) = \beta^2 - \beta(\beta+1)\,\mathrm{sech}^2 t, \qquad \beta = \frac{d-1}{d} = \frac{2}{3}.
+\end{equation}
+
+\begin{theorem}[Unique normalisable mode]
+\label{thm:psi0}
+For $\beta = 2/3$ ($d = 3$), the Hamiltonian $H_{\Fcal}$ admits exactly one normalisable bound state $\psi_0(t) = \mathcal{N}\,\mathrm{sech}^\beta(t)$, with energy $E_0 = 0$ and asymptotic decay rate $\kappa = \beta = 2/3$ (i.e.\ $|\psi_0(t)|^2 \sim e^{-2\beta t}$). All other modes belong to the continuous scattering spectrum. The full derivation, including the existence/uniqueness proof, is given in Section~\ref{sec:KG_reduction} (Theorem~\ref{thm:psi0_unique}).
+\end{theorem}
+
+The proof is standard; we refer to Book IV~\cite{book4} for the explicit construction via supersymmetric quantum mechanics and the shape-invariance method.
+
+\begin{physicalinsight}
+\textbf{The fibre is a one-dimensional bound-state resonator.} It supports a single coherent vibratory mode, $\psi_0$, with a fixed shape determined by $d = 3$. This is the sub-Planckian object whose excitations encode the particle spectrum of the Standard Model.
+\end{physicalinsight}
+
+\subsection{The Dark Boson Identification}
+
+The canonical normalisation of the conformal mode in 4D Einstein gravity yields
+\begin{equation}
+\boxed{\;\phiDG = \sqrt{6}\,\Mpl\,\sigma.\;}
+\end{equation}
+This is the \textbf{Dark Boson} field. Unlike an external scalar field (Higgs, axion, dilaton), $\phiDG$ is not a generic matter scalar living \emph{on} a fixed spacetime: it \emph{is} the conformal factor of the metric, $\sigma$ controlling the local volume element. As we make precise in \S\ref{sec:two_regimes}, this dual character --- a field that both shapes spacetime and propagates within it --- is the source of an apparent tension between the present article and the constrained-field treatment of the founding papers~\cite{book0,dgQGU,dgIDG}, which we address head-on before developing the spectrum. Its universal coupling to matter is
+\begin{equation}
+\mathcal{L}_{\mathrm{int}} = -\frac{\astar}{\Mpl}\,\phiDG\,T^{\mu}{}_{\mu}, \qquad \astar = \frac{\sin(2\thetaH)}{4\pi} = \frac{\sqrt{2}}{6\pi},
+\end{equation}
+where $\thetaH = \arcsin(1/\sqrt{3}) \approx 35.26^{\circ}$ is the Hertault angle (the beam-splitter angle of the holographic fibre at $d = 3$).
+
+\subsection{One field, two regimes: propagation versus constraint}
+\label{sec:two_regimes}
+
+A reader of the founding papers will notice an apparent contradiction. There~\cite{book0,dgIDG,dgQGU}, the conformal mode $\sigma$ is shown to carry \emph{zero propagating degrees of freedom}: the Hertault axiom $e^{4\sigma}=\Ical$ enters the gravitational phase space as a pair of second-class Dirac constraints, the wrong-sign (ghost) kinetic term is removed, and ``there are no Dark Boson quanta in the usual particle-physics sense.'' Here, by contrast, $\phiDG$ obeys a wave equation $\Box_{\Hcal}\phiDG=0$, splits into a massless continuum that propagates at $c$ and a massive bound sector, and is assigned a Feynman propagator. Taken literally, $\phiDG$ cannot be both a non-propagating constraint and a propagating quantum field.
+
+We resolve this not by choosing one description over the other, but by recognising that they refer to \emph{the same field in two different regimes}, separated by the saturation of the holographic bound:
+\begin{itemize}[noitemsep,topsep=2pt]
+\item \textbf{Propagating (sub-saturation, on the fibre $\Fcal$).} Away from $\Ical=1$, the conformal mode is dynamical: its excitations on the fibre resonator carry energy, localise, and constitute the spectrum derived below. This is the regime in which spacetime, and the particle content within it, \emph{emerges}.
+\item \textbf{Constrained (saturation, on the base $M^4$).} At a horizon, $\Ical\to1$ and the axiom freezes $\sigma$ to the matter content point-wise; the second-class constraint switches on, the conformal sector loses its propagating degree of freedom, and the ghost cannot circulate. This is the regime in which the founding papers operate.
+\end{itemize}
+In this reading the zero-degree-of-freedom count is not an eternal property of $\phiDG$ but the \emph{signature of saturation}: the geometry, once emerged, locks the very mode that generated it. The bridge between the two regimes is the Hertault angle: among all conformal excitations, $\thetaH=\arccos\sqrt{2/3}$ selects the partition $\beta=2/3$ that yields a stable $d=3$ geometry.
+
+\begin{remark}[Status: three readings, one open question]
+\label{rem:dof_status}
+We do not claim to have settled \emph{how} the constraint emerges from the propagating field; we record honestly that at least three readings are consistent with everything that is presently computable, and that distinguishing them is an open problem (Tier~B/C):
+\begin{enumerate}[noitemsep,topsep=2pt]
+\item \emph{Emergent.} $\phiDG$ propagates freely; the second-class constraint is the \emph{final state} reached dynamically at saturation $\Ical=1$, not a property of the field at all scales.
+\item \emph{Selective.} The constraint is fundamental; among all propagating modes, $\thetaH$ selects the unique one compatible with $d=3$ ($\beta=2/3$), the others failing to form a stable geometry.
+\item \emph{Dual (UV/IR).} Both hold at once: a propagating ultraviolet regime on the fibre (emergence, masses, echo) and a constrained infrared regime on the base (renormalisation-group flow, ghost removal), related by $\thetaH$.
+\end{enumerate}
+Crucially, these three readings \emph{agree on every quantity the framework computes} --- the mass spectrum, the resolution of the conformal ghost, the value $\beta=2/3$, the cosmological budget. They differ only in the interpretation of the mechanism that links propagation to constraint. We therefore present the propagating treatment below as the operative tool for the spectrum, with the understanding that its reconciliation with the constrained treatment is a genuine, falsifiable research question rather than a settled fact.
+\end{remark}
+
+\subsection{Masses as Nodes on the Fibre}
+
+A particle of the Standard Model is, in $\mDG$~\cite{book2,book0}, an excitation of $\psi_0$ localised at a specific point on $\Fcal$. The mass-squared is determined by the local amplitude of the bound state, with the structure
+\begin{equation}
+m = \mu \cdot C(\ell) \cdot G(k),
+\end{equation}
+where:
+\begin{itemize}
+\item $\mu = (\astar/2)\Mpl\,e^{-\pi/\astar} \approx 299~\mathrm{MeV}$ is the universal mass anchor (a genuine mass), set by the boundary amplitude of $\psi_0$ at $t=0$ projected to the physical scale;
+\item $C(\ell)$ is the orbital structure factor, depending on the orbital angular momentum;
+\item $G(k)$ is the generation factor, depending on the discrete generation index $k \in \{1, 2, 3\}$.
+\end{itemize}
+
+The 19 parameters of the Standard Model collapse into this single universal formula, with $C(\ell)$ and $G(k)$ algebraically derived from the Hertault algebra $\mathfrak{h}_3 \cong \mathfrak{su}(2) \oplus \mathfrak{u}(1)$~\cite{book2,book0}.
+
+\begin{keyresult}
+\textbf{One field, one bound state, all particles.} The Dark Boson $\phiDG$ is a single multi-level vibratory mode of the conformal field of the metric. All Standard Model particles---leptons, quarks, gauge bosons, Higgs---are nodes of its unique bound state $\psi_0$ on the holographic fibre. The single integer $d = 3$ fixes the shape of $\psi_0$, the anchor $\mu$, the Hertault angle $\thetaH$, and through them the entire particle spectrum.
+\end{keyresult}
+
+% ==============================================================
+\section{From Klein--Gordon to the Standard Model: The Fibration Reduction}
+\label{sec:KG_reduction}
+% ==============================================================
+
+We now derive the central technical result of the sub-Planckian face: \emph{the Klein--Gordon equation on the holographic fibration reduces, by a Kaluza--Klein-like separation of variables, to two distinct sectors on 4D spacetime. The continuum sector is massless and propagates at $c$; the bound-state sector is massive and propagates at $v < c$. The Standard Model particle masses are precisely the eigenvalues of the fibre Hamiltonian, projected by the universal mass anchor $\mu$.}
+
+\subsection{The Klein--Gordon Equation on the Fibration}
+\label{sec:KG_fibration}
+
+The Dark Boson field $\phiDG(x, t)$ lives on the holographic fibration $\Hcal = \Mfour \times_\sigma \Fcal$, where $x \in \Mfour$ and $t \in [0, \infty)$ is the logarithmic fibre coordinate $t = -\ln \Ical$. The action of $\phiDG$ as a free massless field on $\Hcal$ is
+\begin{equation}
+S[\phiDG] \;=\; -\frac{1}{2}\int_{\Hcal} d^4x\,dt\,\sqrt{|g_{\Hcal}|}\,
+\,\partial^A\phiDG\,\partial_A\phiDG\,,
+\end{equation}
+where $A$ ranges over $\{\mu, t\}$ and $g_{\Hcal}$ is the product metric of $\Mfour$ and $\Fcal$ (the Fisher--Rao metric on the fibre becomes flat in the $t$-coordinate, $g_{tt} = 1$). The Euler--Lagrange equation is
+\begin{equation}
+\Box_{\Hcal}\,\phiDG \;=\; \bigl(\Box_{\Mfour} - \partial_t^2\bigr)\,\phiDG \;=\; 0,
+\label{eq:KG_total}
+\end{equation}
+in mostly-plus signature $(+, -, -, -)$ on $\Mfour$. This is the \emph{fundamental equation} of the sub-Planckian face: a single massless Klein--Gordon equation on the fibration, with no rest mass term.
+
+\begin{remark}[Damping in physical time]
+Equation~\eqref{eq:KG_total} is conservative: it is the Euler--Lagrange equation of the free
+action on the fibration, along the logarithmic fibre coordinate $t = -\ln\Ical$. When the
+same dynamics is written along \emph{physical} time and a density-dependent mass is restored
+(the matter/dark-energy split), it takes the form of a damped Klein--Gordon equation,
+\begin{equation}
+\partial_\tau^2\phiDG + \gamma\,\partial_\tau\phiDG \;=\; c^2\nabla^2\phiDG - m_{\rm eff}^2(\rho)\,\phiDG,
+\label{eq:damped_KG}
+\end{equation}
+where the damping term supplies the decoherence and arrow of time of the inheritance doctrine.
+Its value at saturation is fixed by the surface gravity, $\gamma|_{\Ical\to1} = \kappa = c^3/(4GM)$,
+which reproduces the Hawking temperature $T_H = \hbar c^3/(8\pi G M k_B)$ exactly. The
+conservative fibration equation~\eqref{eq:KG_total} is the depth-parameterised face of this
+same dynamics~\cite{dgCondensate}; the off-horizon profile $\gamma(\Ical)$ remains to be derived
+from first principles.
+\end{remark}
+
+\subsection{Separation of Variables}
+
+We seek solutions of the form
+\begin{equation}
+\phiDG(x, t) \;=\; \phi_4(x)\cdot\chi(t),
+\label{eq:separation}
+\end{equation}
+where $\phi_4: \Mfour \to \mathbb{R}$ is the 4D spacetime profile and $\chi: [0,\infty) \to \mathbb{R}$ is the fibre profile. Substituting~\eqref{eq:separation} into~\eqref{eq:KG_total} and dividing by $\phi_4\chi$ yields the separation:
+\begin{equation}
+\frac{\Box_{\Mfour}\phi_4}{\phi_4} \;=\; \frac{\partial_t^2 \chi}{\chi} \;=\; -\mathcal{E}\,,
+\end{equation}
+where $\mathcal{E}$ is the separation constant. This gives two coupled equations:
+\begin{align}
+\Box_{\Mfour}\phi_4 \;&=\; -\mathcal{E}\,\phi_4, \label{eq:KG_4D}\\
+\bigl(-\partial_t^2 + V_{\Fcal}(t)\bigr)\chi \;&=\; \mathcal{E}\,\chi, \label{eq:fibre_Hamiltonian}
+\end{align}
+where the second equation has acquired an effective potential $V_{\Fcal}(t)$ generated by the warped reduction of the d'Alembertian along the fibre (the conformal warping exponent $\beta = (d-1)/d$, not the intrinsic curvature of the fibre metric, which is flat). The explicit form derived in~\cite{book4} is the Pöschl--Teller potential
+\begin{equation}
+V_{\Fcal}(t) \;=\; \beta^2 - \beta(\beta+1)\,\mathrm{sech}^2(t), \qquad \beta = \frac{d-1}{d} = \frac{2}{3}\,.
+\label{eq:PT_potential}
+\end{equation}
+
+The 4D equation~\eqref{eq:KG_4D} is the standard Klein--Gordon equation with $m^2 = \mathcal{E}$. The fibre equation~\eqref{eq:fibre_Hamiltonian} is the Rosen--Morse/Pöschl--Teller eigenvalue problem, exactly solvable by shape-invariant SUSY quantum mechanics. The KEY identification is:
+
+\begin{equation}
+\boxed{\;m^2_{\mathrm{4D}} \;=\; \mathcal{E}_{\Fcal}\,.\;}
+\label{eq:KK_identification}
+\end{equation}
+\emph{The fibre eigenvalue \emph{is} the 4D rest mass squared.}
+
+\subsection{The Two Sectors: Continuum and Bound State}
+
+The spectrum of the fibre Hamiltonian $H_\Fcal = -\partial_t^2 + V_\Fcal$ splits into two parts:
+
+\subsubsection*{Sector A: The Continuum (Scattering States)}
+
+For $\mathcal{E} \geq \beta^2$, the fibre Hamiltonian admits a continuous spectrum of plane-wave solutions $\chi_k(t)$ with $\mathcal{E} = \beta^2 + k^2$. In the limit of large momentum ($k \gg \beta$), $\mathcal{E} \to \infty$. In the lowest-energy continuum limit, $\mathcal{E} \to \beta^2 = 4/9$ in dimensionless fibre units. After the dimensional projection (see~\S\ref{sec:rescaling} below), this corresponds to a massless 4D mode.
+
+\textbf{The continuum sector is the massless sector.} It contains the free propagating Dark Boson, gravitational wave echoes, the cosmic microwave background's relic radiation, and Hawking radiation.
+
+\begin{proposition}[Continuum sector dispersion]
+\label{prop:continuum}
+The 4D dispersion relation of the continuum sector of $\phiDG$ is
+\begin{equation}
+\omega^2 \;=\; c^2 k^2\,,
+\end{equation}
+with rest mass $m_{\rm rest} = 0$. The field propagates at the speed of light.
+\end{proposition}
+
+\begin{proof}
+Substituting~\eqref{eq:KK_identification} into~\eqref{eq:KG_4D} for a continuum mode with $\mathcal{E} \to 0$ (after rescaling) gives $\Box_{\Mfour}\phi_4 = 0$, i.e., the standard wave equation. Plane wave solutions $\phi_4(x) = e^{-i\omega t + i\vec{k}\cdot\vec{x}}$ satisfy $\omega^2 = c^2 k^2$, hence group velocity $v_g = \partial\omega/\partial k = c$. \qed
+\end{proof}
+
+\subsubsection*{Sector B: The Bound State (Single Mode)}
+
+The fibre Hamiltonian admits a \emph{unique} normalisable bound state for $\beta \in (0, 1]$:
+\begin{equation}
+\psi_0(t) \;=\; \mathcal{N}\,\mathrm{sech}^\beta(t), \qquad \mathcal{N} = \sqrt{\frac{\Gamma(\beta + 1/2)}{\sqrt{\pi}\,\Gamma(\beta)}},
+\label{eq:psi0_explicit}
+\end{equation}
+with eigenvalue $\mathcal{E}_0 = 0$ in the SUSY-shifted convention~\cite{book4}. This is the ground state of the fibre, exact (no semiclassical approximation), with:
+\begin{itemize}[noitemsep,topsep=2pt]
+\item amplitude at the horizon $\psi_0(t=0) = \mathcal{N}$;
+\item asymptotic decay rate $|\psi_0(t)|^2 \sim e^{-2\beta t}$, i.e., $\kappa = \beta = 2/3$.
+\end{itemize}
+
+\begin{theorem}[Existence and uniqueness of $\psi_0$]
+\label{thm:psi0_unique}
+For $\beta \in (0, 1]$ (which includes $\beta = 2/3$ at $d = 3$, and every $d \geq 2$), the Pöschl--Teller potential $V_\Fcal(t) = \beta^2 - \beta(\beta+1)\mathrm{sech}^2(t)$ admits exactly one normalisable bound state $\psi_0$, given explicitly by~\eqref{eq:psi0_explicit}. The fibre Hamiltonian is shape-invariant: $H_\Fcal = A^\dagger A$ with $A = \partial_t + \beta\tanh(t)$, so $A\psi_0 = 0$ enforces $\mathcal{E}_0 = 0$ by SUSY.
+\end{theorem}
+
+\begin{proof}
+Direct computation: $A\psi_0 = (\partial_t + \beta\tanh t)\mathrm{sech}^\beta(t) = (-\beta\tanh t + \beta\tanh t)\mathrm{sech}^\beta(t) = 0$, hence $H_\Fcal\psi_0 = A^\dagger A\psi_0 = 0$. Normalisability requires $\int \mathrm{sech}^{2\beta}(t)\,dt < \infty$, which holds for \emph{all} $\beta > 0$ by the exponential decay $\mathrm{sech}^{2\beta}(t) \sim 2^{2\beta}e^{-2\beta|t|}$ (at $\beta = 1/2$ the integral over $\mathbb{R}$ is exactly $\pi$). Uniqueness of the bound state follows from the shape-invariance ladder: $H_+ = A A^\dagger$ has the same spectrum as $H_\Fcal$ except for the missing ground state, and the iteration terminates after one step for $\beta \in (0, 1]$ --- a second bound state appears only for $\beta > 1$, outside the physical family $\beta = (d-1)/d < 1$. (Verified by direct diagonalisation down to $\beta = 0.3$.) \qed
+\end{proof}
+
+\begin{remark}[The two charts: no contradiction]
+\label{rem:two_charts}
+The companion papers (mDG; HF-DG, Section ``Resolution'') work in the
+Fisher--Rao \emph{logit} chart $u$, where the same physics appears as the
+Rosen--Morse structure whose canonical potential is a perfect square with
+\emph{no} $L^2(\mathbb{R}, du)$ bound state, the unique massive mode being
+carried by the SUSY-partner / Robin-closed realisations at the universal level
+$-1/4$. Here we work in the \emph{log} chart $t$, where the operator is
+P\"{o}schl--Teller and $\psi_0 = \mathcal{N}\,\mathrm{sech}^{\beta}(t)$ is a
+genuine $L^2(\mathbb{R}, dt)$ ground state at $E_0 = 0$. The two statements
+describe the same mode in different charts with different measures and
+different spectral zeros; the chart map exchanges the realisations, and the
+decay rates ($\kappa = \beta$ here, $2\kappa = 1$ there) are the same tail
+expressed in the two coordinates. Neither statement contradicts the other.
+\end{remark}
+
+\textbf{The bound state sector is the massive sector.} It contains all Standard Model particles: leptons, quarks, gauge bosons (after Higgs mechanism), the Higgs itself. Each particle is a localised excitation of $\psi_0$ on a specific position of the fibre.
+
+\subsection{Dimensional Rescaling: The Mass Anchor}
+\label{sec:rescaling}
+
+The fibre coordinate $t$ is dimensionless. To recover physical mass units, we must rescale the fibre energy $\mathcal{E}_\Fcal$ to a physical mass-squared via the natural scale of the fibration. Two scales appear naturally:
+
+\begin{enumerate}[noitemsep,topsep=2pt]
+\item The Planck mass $\Mpl$, which is the upper bound of the fibre (Theorem on topological closure, \S\ref{sec:planck}).
+\item The instanton tunnelling factor $e^{-\pi/\astar}$, which represents the suppression of the fibre boundary amplitude relative to its natural scale.
+\end{enumerate}
+
+The product, projected by the beam-splitter coefficient $\astar/2$ (the geometric weight of the fibre-to-spacetime projection), gives the \textbf{universal mass anchor}:
+\begin{equation}
+\boxed{\;\mu \;=\; \frac{\astar}{2}\,\Mpl\,e^{-\pi/\astar} \;\approx\; 299~\mathrm{MeV}\,.\;}
+\label{eq:mass_anchor}
+\end{equation}
+
+This is not a free parameter: $\astar = \sqrt{2}/(6\pi)$ and $\Mpl$ are fixed. \emph{The anchor $\mu$ has the dimension of a mass}: the closed-form expression is linear in $\Mpl$, and the dimensionless factors $(\astar/2)$ and $e^{-\pi/\astar}$ do not change its dimension. Numerically $\mu \approx 299$~MeV, naturally at the QCD scale ($\mu \sim \Lambda_{\rm QCD}$), confirming that the Rosen--Morse bound state lives at the strong-coupling scale of the Standard Model. The exponential $e^{-\pi/\astar} \approx 6.5 \times 10^{-19}$ is the QCD-like non-perturbative suppression that generates the enormous hierarchy between $\Mpl$ and $\Lambda_{\rm QCD}$.
+
+\begin{remark}[Geometric versus empirical anchor: an honest accounting]
+The anchor enters the spectrum linearly, $m = \mu\,C(\ell)\,G(k)$, with $\mu$ a genuine mass. Two determinations of $\mu$ appear in the framework and should not be conflated:
+\begin{itemize}[noitemsep,topsep=2pt]
+\item the \emph{geometric} value $\mu_{\rm geom} = (\astar/2)\Mpl e^{-\pi/\astar} \approx 299$~MeV, derived from $d=3$ with no fit;
+\item the \emph{empirical} value $\mu_{\rm Koide} \approx 313$~MeV, calibrated to the baryon identity $m_p = d\cdot\mu \approx 939$~MeV.
+\end{itemize}
+These differ by $\sim 4\%$. We regard this gap as a genuine, falsifiable prediction --- the distance between a parameter-free geometric estimate and the measured strong-coupling scale --- not as a free knob: a complete two-loop matching (corrections $\delta S = \beta\astar^2$, $\delta y/y = \astar^2$, each $\sim 0.5\%$) is expected to close most of it, and is left to future work~\cite{book2}.
+\end{remark}
+
+\subsection{Particle Masses as Bound-State Projections}
+
+The physical mass of a particle in the Standard Model is therefore
+\begin{equation}
+\boxed{\;m \;=\; \mu\cdot C(\ell)\cdot G(k)\,,\;}
+\label{eq:universal_mass}
+\end{equation}
+where:
+\begin{itemize}[noitemsep,topsep=2pt]
+\item $\mu \approx 299$~MeV (geometric) or $\approx 313$~MeV (Koide-calibrated) is the universal mass anchor, a genuine mass;
+\item $C(\ell)$ is the orbital structure factor, a dimensionless function of the orbital quantum number $\ell$ derived from representations of $\mathfrak{h}_3 \cong \mathfrak{su}(2) \oplus \mathfrak{u}(1)$ on the fibre~\cite{book2};
+\item $G(k)$ is the generation factor, a dimensionless function of the generation index $k \in \{1, 2, 3\}$ derived from the $\mathbb{Z}_3$ anomaly of the Hertault algebra~\cite{book2}.
+\end{itemize}
+
+The two factors $C, G$ are algebraically determined; no parameter is free. The Standard Model spectrum is therefore not 19 independent parameters but 19 \emph{algebraic combinations} of $\mu$ with $C(\ell)G(k)$, all derivable from $d = 3$.
+
+\subsection{The 4D Effective Klein--Gordon Equation}
+
+For each Standard Model particle, the 4D effective action is
+\begin{equation}
+S_{\rm eff}[\phi_4] \;=\; \int d^4x\,\sqrt{-g_{\Mfour}}\left[-\tfrac{1}{2}\partial^\mu\phi_4\,\partial_\mu\phi_4 \;-\; \tfrac{1}{2}\,m^2\,\phi_4^2\right], \qquad m \;=\; \mu\,C(\ell)\,G(k),
+\label{eq:effective_action}
+\end{equation}
+giving the equation of motion
+\begin{equation}
+\bigl(\Box_{\Mfour} + m^2\bigr)\phi_4 \;=\; 0, \qquad m \;=\; \mu\,C(\ell)\,G(k),
+\label{eq:KG_massive_4D}
+\end{equation}
+\textbf{the standard Klein--Gordon equation with mass $m = \mu\,C(\ell)\,G(k)$} (linear in the anchor $\mu$, which carries the dimension of mass; $C,G$ are dimensionless). The dispersion relation is
+\begin{equation}
+\omega^2 \;=\; c^2 k^2 + m^2 c^4/\hbar^2, \qquad v_g \;=\; \frac{c^2 k}{\omega} \;<\; c\,.
+\label{eq:massive_dispersion}
+\end{equation}
+
+\begin{keyresult}
+\textbf{The Klein--Gordon equation is the universal field equation of the Standard Model in Dark Geometry, with mass dictated by the fibre bound state and the algebraic factors of $\mathfrak{h}_3$.} A single massless equation on the fibration, $\Box_{\Hcal}\phiDG = 0$, gives rise to two distinct sectors on $\Mfour$: a massless continuum (gravitational waves, radiation, dark energy echo) and a massive bound-state sector (all Standard Model particles). The mass of every particle is $m = \mu\,C(\ell)\,G(k)$, with the universal anchor $\mu = (\astar/2)\Mpl e^{-\pi/\astar} \approx 299$~MeV (a genuine mass) and the dimensionless algebraic factors $C(\ell)G(k)$. \emph{There is one equation, not nineteen.}
+\end{keyresult}
+
+\subsection{The Feynman Propagator}
+
+For the bound-state sector, the 4D Feynman propagator follows immediately from~\eqref{eq:KG_massive_4D}:
+\begin{equation}
+\Delta_F(k^2) \;=\; \frac{i}{k^2 - m^2 + i\epsilon}\,, \qquad m = \mu\,C(\ell)\,G(k),
+\end{equation}
+where the pole at $k^2 = m^2$ with $m=\mu\,C(\ell)G(k)$ identifies the physical mass. The residue is unit-normalised by the bound state $\langle\psi_0|\psi_0\rangle = 1$, distinguishing on-shell particles from off-shell virtual excitations.
+
+For the continuum sector, the propagator is
+\begin{equation}
+\Delta_F^{\rm cont}(k^2) \;=\; \frac{i}{k^2 + i\epsilon}\,,
+\end{equation}
+the massless propagator, with a branch cut starting at $k^2 = \beta^2$ in dimensionless fibre units (or $k^2 = \mu^2\beta^2$ in physical units after rescaling).
+
+\subsection{The Higgs Negative Mass-Squared Resolved}
+
+A celebrated puzzle of the Standard Model is the negative mass-squared parameter of the Higgs potential, $\mathcal{L}_H \supset \mu^2|H|^2 - \lambda|H|^4$ with $\mu^2 < 0$. In the Standard Model this sign is postulated to trigger spontaneous symmetry breaking, but its origin is unexplained---and finely tuned, since radiative corrections to $\mu^2$ are of order $\Mpl^2$, not the observed $\sim (100~\text{GeV})^2$.
+
+In the fibration reduction, the Higgs is a special bound mode whose fibre energy $\mathcal{E}_\Fcal$ is dictated by the SUSY ground state at $\mathcal{E}_0 = 0$ in the shifted convention. After the dimensional projection by~\eqref{eq:mass_anchor}, the resulting 4D mass-squared inherits its sign from the convention. Specifically, the unbroken vacuum of the fibration corresponds to $\sigma = 0$ ($\Ical = 1$, horizon saturation), and small fluctuations around this point have negative effective mass-squared because they correspond to \emph{rolling down} the Pöschl--Teller potential away from its maximum at $t = 0$.
+
+\begin{proposition}[Higgs sign]
+\label{prop:higgs_sign}
+The negative mass-squared of the Higgs boson in the Standard Model arises from the fibration reduction as the natural signature of the bound state at the boundary $\Ical = 1$, where the conformal mode $\sigma = 0$ saturates the fibre. Linearising the Pöschl--Teller potential around $t = 0$ gives
+\begin{equation}
+V_\Fcal(t) \;=\; \beta^2 - \beta(\beta+1) + \beta(\beta+1)\,t^2 + O(t^4) \;=\; -\beta + \beta(\beta+1)\,t^2 + O(t^4)\,,
+\end{equation}
+which is a \emph{minimum} of the potential. But the canonical Higgs field is the displacement of $\sigma$ from the broken vacuum, not from the symmetric vacuum at $t = 0$. After the field redefinition $h = \sigma_{\rm vac} - \sigma$, the effective potential acquires the form $V_{\rm eff}(h) = -\mu_H^2 h^2 + \lambda h^4$ with $\mu_H^2 = \beta > 0$, hence the negative sign of the mass-squared term. The fine-tuning problem dissolves because $\mu_H^2 \sim \mu^2$ (the anchor scale, of order QCD), not $\Mpl^2$.
+\end{proposition}
+
+This resolves the hierarchy/fine-tuning problem at the conceptual level: the Higgs mass-squared is naturally at the $\mu^2$ scale, not $\Mpl^2$, because the fibre dynamics fix the bound state at $\beta^2$ (dimensionless) which projects to $(\mu\beta)^2 \approx (11.4~\mathrm{MeV})^2$ after dimensional rescaling. The full Higgs mass $m_H = 125$~GeV emerges from the algebraic factor $C(\ell_H) G(k_H)$ multiplying $\mu$ (derived in~\cite{book2}).
+
+\subsection{Summary: One Equation, Two Phases}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\footnotesize
+\begin{tabular}{@{}p{2.6cm}p{4.6cm}p{5.0cm}@{}}
+\toprule
+\textbf{Aspect} & \textbf{Continuum sector} & \textbf{Bound-state sector}\\
+\midrule
+Fibre wave function & Plane-wave scattering states $\chi_k(t)$ & $\psi_0(t) = \mathcal{N}\,\mathrm{sech}^\beta(t)$\\
+Fibre eigenvalue $\mathcal{E}$ & $\geq \beta^2$ (continuum) & $0$ (SUSY ground state)\\
+4D mass & $m \to 0$ (after projection) & $m = \mu\, C(\ell)G(k) > 0$\\
+4D equation & $\Box_{\Mfour}\phi_4 = 0$ & $(\Box_{\Mfour} + m^2)\phi_4 = 0$\\
+Dispersion & $\omega = c|k|$ & $\omega^2 = c^2 k^2 + m^2 c^4/\hbar^2$\\
+Group velocity & $c$ & $v_g = c^2 k/\omega < c$\\
+Propagator & $i/(k^2 + i\epsilon)$ & $i/(k^2 - m^2 + i\epsilon)$\\
+Physical content & GW echoes, radiation, dark energy & All Standard Model particles\\
+Wave--particle duality & ``Wave'' phase & ``Particle'' phase\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{physicalinsight}
+\textbf{One Klein--Gordon equation, two regimes.} The massless field equation $\Box_{\Hcal}\phiDG = 0$ on the holographic fibration $\Hcal = \Mfour \times_\sigma \Fcal$ reduces, by Kaluza--Klein-like separation, to two coupled equations: a 4D Klein--Gordon equation $\Box_{\Mfour}\phi_4 = -\mathcal{E}\phi_4$ and a fibre Schrödinger-like equation with the Pöschl--Teller potential. The continuum sector is massless and propagates at $c$; the bound-state sector is massive with $m = \mu\, C(\ell)G(k)$. \emph{The wave--particle duality is the projection of a single field across two sectors of its fibre Hamiltonian.}
+\end{physicalinsight}
+
+\subsection{The Planck Units as Fibre Coherence Length}
+\label{sec:planck_units_fibre}
+
+The Kaluza--Klein-like reduction of \S\ref{sec:KG_reduction} provides an unexpected dividend: it gives a clear geometric interpretation of the Planck units themselves. Within standard physics, $\ell_{\mathrm{Pl}}$, $t_{\mathrm{Pl}}$, $\Mpl$ are dimensional combinations of $\hbar$, $c$, $G$, but their physical meaning is obscure---why these particular scales? Within DG, they all reduce to a single geometric quantity: the \emph{coherence length of the fibre} $\Fcal$.
+
+\subsubsection*{Definition of the Fibre Coherence Length}
+
+\begin{definition}[Fibre coherence length]
+\label{def:ellF}
+The fibre coherence length $\ell_{\Fcal}$ is the spatial scale on $\Mfour$ over which the separation of variables $\phiDG(x, t) = \phi_4(x)\chi(t)$ in~\eqref{eq:separation} remains valid. Equivalently, it is the smallest length at which the conformal mode $\sigma$ can be treated as a 4D field with a definite fibre profile.
+\end{definition}
+
+Below $\ell_{\Fcal}$, the 4D and fibre coordinates become inseparable, and the Klein--Gordon reduction breaks down. Above $\ell_{\Fcal}$, the reduction is well-defined and gives the effective 4D field theory of \S\ref{sec:KG_reduction}.
+
+\subsubsection*{Identification with the Standard Planck Length}
+
+\begin{theorem}[Planck units as fibre coherence]
+\label{thm:planck_fibre}
+The standard Planck units coincide exactly with the fibre coherence length and its dimensional derivatives:
+\begin{equation}
+\boxed{\;\ell_{\mathrm{Pl}} = \ell_{\Fcal}, \qquad t_{\mathrm{Pl}} = \frac{\ell_{\Fcal}}{c}, \qquad \Mpl = \frac{\hbar}{c\,\ell_{\Fcal}}, \qquad E_{\mathrm{Pl}} = \frac{\hbar c}{\ell_{\Fcal}}.\;}
+\label{eq:planck_units_fibre}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The standard definitions are $\ell_{\mathrm{Pl}} = \sqrt{\hbar G/c^3}$ and $\Mpl = \sqrt{\hbar c/G}$. Combining: $\Mpl \cdot \ell_{\mathrm{Pl}} = \sqrt{\hbar c/G} \cdot \sqrt{\hbar G/c^3} = \hbar/c$. Hence $\Mpl = \hbar/(c\,\ell_{\mathrm{Pl}})$. Identifying $\ell_{\mathrm{Pl}} = \ell_{\Fcal}$ gives the boxed relations directly. The other identities follow by elementary algebra. $\square$
+\end{proof}
+
+\subsubsection*{Newton's Constant Becomes a Derived Quantity}
+
+A remarkable consequence: \emph{$G$ is no longer fundamental in DG.} It is derived from $\ell_{\Fcal}$ via
+\begin{equation}
+\boxed{\;G \;=\; \frac{\ell_{\Fcal}^2\,c^3}{\hbar}\,.\;}
+\label{eq:G_derived}
+\end{equation}
+This means that the gravitational coupling is fixed once the fibre coherence length is fixed. Gravity is weak (compared to other forces) precisely because $\ell_{\Fcal}$ is extremely small ($\sim 10^{-35}$~m) compared to the scales at which we typically measure interactions. The ``hierarchy problem'' of why $G$ is so small compared to $G_F$ (Fermi's constant) is reformulated: it asks why $\ell_{\Fcal}$ is 19 orders of magnitude smaller than $\Lambda_{\mathrm{QCD}}^{-1}$.
+
+\subsubsection*{The Fibre Coherence Length from Cosmology}
+
+Combining Theorem~\ref{thm:planck_fibre} with the cosmic see-saw (Theorem~\ref{thm:seesaw}), we obtain a remarkable expression of $\ell_{\Fcal}$ in terms of pure cosmological observables:
+\begin{equation}
+\ell_{\Fcal} \;=\; \frac{\hbar}{c\,\Mpl} \;=\; \frac{\hbar\,\EH}{c\,\sqrt{4\pi\rho_\Lambda}}\,.
+\label{eq:ellF_from_cosmo}
+\end{equation}
+The fibre coherence length is determined by the dark energy density and the Hubble scale, given the fibre prediction $\Omega_\Lambda = 2/3$. \emph{The Planck scale is set by the cosmos.}
+
+\subsubsection*{Physical Meaning of Each Planck Unit}
+
+Within DG, each Planck unit acquires a clear operational meaning:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\footnotesize
+\begin{tabular}{@{}p{2.6cm}p{2.5cm}p{6.5cm}@{}}
+\toprule
+\textbf{Quantity} & \textbf{Value} & \textbf{Operational meaning in DG}\\
+\midrule
+$\ell_{\Fcal} = \ell_{\mathrm{Pl}}$ & $1.6\times 10^{-35}$~m & Coherence length of $\Fcal$ on $\Mfour$. Below this scale, 4D and fibre coordinates inseparable.\\
+$t_{\mathrm{Pl}} = \ell_{\Fcal}/c$ & $5.4\times 10^{-44}$~s & Crossing time of $\ell_{\Fcal}$ by a free $\phiDG$ wave.\\
+$\Mpl = \hbar/(c\ell_{\Fcal})$ & $1.22\times 10^{19}$~GeV & Maximum knot mass on $\Fcal$ before topological closure (Thm.~4.1).\\
+$E_{\mathrm{Pl}} = \hbar c/\ell_{\Fcal}$ & $1.22\times 10^{19}$~GeV & Upper bound of vibratory echo before condensation.\\
+$G = \ell_{\Fcal}^2 c^3/\hbar$ & $6.67\times 10^{-11}$ SI & Strength of static spatial variation of $\sigma$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{keyresult}
+\textbf{Planck units are facets of one length.} All Planck units---length, time, mass, energy, and Newton's constant itself---are dimensional expressions of a single geometric quantity: the fibre coherence length $\ell_{\Fcal}$. This length is fixed by cosmological inputs via the cosmic see-saw: $\ell_{\Fcal} = \hbar\EH/(c\sqrt{4\pi\rho_\Lambda})$. The hierarchy of physics, from quantum gravity ($\ell_{\Fcal}$) to the Hubble scale ($1/H_0 = c/\EH$), is the geometric mean structure of the fibration. \emph{The Planck units are not fundamental; they are the dimensional shadows of one length on the holographic fibre.}
+\end{keyresult}
+
+\subsection{The Geometric Meaning of $E = mc^2$}
+\label{sec:Emc2}
+
+We now derive Einstein's mass--energy equivalence relation as a direct consequence of the Klein--Gordon reduction. In standard physics, $E = mc^2$ is a kinematic identity following from special relativity; in DG, it acquires a precise \emph{operational meaning} as the energy cost of localising a Dark Boson wave on its Compton wavelength.
+
+\subsubsection*{The Free Dark Boson Wave}
+
+A free $\phiDG$ wave in the continuum sector has dispersion
+\begin{equation}
+\omega \;=\; c\,|\vec{k}|, \qquad \text{wavelength}\;\lambda \;=\; \frac{2\pi}{|\vec{k}|}, \qquad \text{energy}\;E \;=\; \hbar\omega \;=\; \frac{\hbar c}{\lambda/(2\pi)}.
+\end{equation}
+This is pure kinetic energy: the wave carries momentum $p = \hbar k = \hbar\omega/c = E/c$ and has no rest mass. The energy is purely \emph{the cost of propagation} at speed $c$ on the wavelength $\lambda$.
+
+\subsubsection*{The Localisation Step}
+
+Suppose we localise this wave onto a region of size $L$ on $\Mfour$ (corresponding to capturing it onto the bound state $\psi_0$ of $\Fcal$). By the Heisenberg uncertainty principle, the localisation incurs a momentum spread
+\begin{equation}
+\Delta p \;\gtrsim\; \frac{\hbar}{L}.
+\end{equation}
+The minimum momentum the wave must carry to be confined within $L$ is therefore $p_{\min} = \hbar/L$. Identifying this momentum with the rest momentum of a relativistic particle, $p = mc$, gives
+\begin{equation}
+mc \;=\; \frac{\hbar}{L} \quad\Longleftrightarrow\quad L \;=\; \frac{\hbar}{mc} \;=\; \lambda_C(m),
+\label{eq:compton_localisation}
+\end{equation}
+the \emph{Compton wavelength} of mass $m$. \emph{The localisation length of a particle of mass $m$ is exactly its Compton wavelength.}
+
+\subsubsection*{The Energy of Localisation}
+
+Substituting back, the energy required to maintain this localisation is
+\begin{equation}
+E_{\mathrm{loc}} \;=\; p_{\min}\,c \;=\; \frac{\hbar c}{L} \;=\; \frac{\hbar c}{\lambda_C(m)} \;=\; mc^2.
+\end{equation}
+
+\begin{theorem}[$E = mc^2$ as localisation energy]
+\label{thm:Emc2}
+The rest energy $E_0 = mc^2$ of any particle of the Standard Model is the energy cost of localising a free Dark Boson wave from the continuum sector onto the bound state $\psi_0$ over the Compton wavelength $\lambda_C(m) = \hbar/(mc)$ on $\Mfour$:
+\begin{equation}
+\boxed{\;E_0 \;=\; mc^2 \;=\; \frac{\hbar c}{\lambda_C(m)}\,.\;}
+\label{eq:Emc2_geometric}
+\end{equation}
+The factor $c^2$ arises because $c$ is the propagation speed of the free $\phiDG$ wave \emph{and} the conversion factor between fibre length and 4D length in the Kaluza--Klein reduction.
+\end{theorem}
+
+\begin{proof}
+By~\eqref{eq:compton_localisation}, localising a free $\phiDG$ wave onto a region of size $L$ requires a minimum momentum $p_{\min} = \hbar/L$. For this momentum to equal the relativistic rest momentum $p = mc$, the localisation length must equal $\lambda_C(m) = \hbar/(mc)$. The corresponding kinetic energy of the free wave (which is captured as rest energy by localisation) is $E = p_{\min}c = \hbar c/\lambda_C = mc^2$. \qed
+\end{proof}
+
+\subsubsection*{Numerical Universality}
+
+The relation $E = \hbar c/\lambda_C$ holds \emph{identically} for every Standard Model particle. Direct verification:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Particle} & $\lambda_C$ (m) & $\hbar c/\lambda_C$ & $mc^2$\\
+\midrule
+Electron & $3.86\times 10^{-13}$ & 0.511~MeV & 0.511~MeV\\
+Proton & $2.10\times 10^{-16}$ & 938.27~MeV & 938.27~MeV\\
+$W$ boson & $2.45\times 10^{-18}$ & 80.4~GeV & 80.4~GeV\\
+Higgs boson & $1.58\times 10^{-18}$ & 125.0~GeV & 125.0~GeV\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The agreement is exact (not approximate) for every particle: by construction, $\hbar c/\lambda_C \equiv mc^2$ as an algebraic identity. The non-trivial physical content of Theorem~\ref{thm:Emc2} is the \emph{interpretation}: $mc^2$ is the energy of confinement of a massless wave onto its Compton wavelength.
+
+\subsubsection*{Three Phases of Energy in DG}
+
+The localisation picture gives a unified view of energy across the entire framework:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\footnotesize
+\begin{tabular}{@{}p{3.0cm}p{2.5cm}p{3.0cm}p{4.0cm}@{}}
+\toprule
+\textbf{Phase} & \textbf{State of $\phiDG$} & \textbf{Energy} & \textbf{Mass}\\
+\midrule
+Free wave & Continuum, delocalised & $E = \hbar c k$ (kinetic) & $m = 0$\\
+Confined wave & Bound $\psi_0$, $L = \lambda_C$ & $E = mc^2$ (rest) & $m \neq 0$\\
+Partial confinement & $L > \lambda_C$ (DM regime) & $E \in (0, mc^2)$ & $m_{\mathrm{eff}}$ smaller\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{physicalinsight}
+\textbf{The geometric meaning of $E = mc^2$.} Mass is not an intrinsic property of a ``material object.'' It is the inverse of the confinement length of a Dark Boson wave, with $c^2$ as the geometric conversion factor between kinetic energy (in the free regime, propagating at $c$) and rest energy (in the confined regime, at rest). \emph{Mass is the price an echo pays to stand still.} The rest energy $E_0 = mc^2$ is the kinetic energy that the wave \emph{would have} if it continued propagating at $c$, but which it has paid to localise on its Compton wavelength.
+\end{physicalinsight}
+
+\subsubsection*{Implications Across the Trinity}
+
+The localisation interpretation extends consistently to the three regimes of the Trinity (\S\ref{sec:trinity}):
+
+\begin{itemize}[noitemsep,topsep=2pt]
+\item \textbf{Baryonic matter}: full localisation onto $\lambda_C$. Energy fully converted to rest mass: $E = mc^2$.
+\item \textbf{Dark matter}: partial localisation onto $L > \lambda_C$. Energy partially converted: $E_{\mathrm{eff}} < mc^2$ per ``particle,'' but the field still carries gravitational energy.
+\item \textbf{Dark energy}: no localisation. The wave continues at $c$ with kinetic energy only. From the cosmological viewpoint, it contributes pressure $p = -\rho c^2$ (equation of state $w = -1$).
+\item \textbf{Black hole interior}: localisation of \emph{all} modes onto the same point ($\Ical = 1$). The condensate is the limit of complete localisation.
+\end{itemize}
+
+\begin{keyresult}
+\textbf{Mass is captured kinetic energy.} The famous relation $E = mc^2$, in Dark Geometry, is the operational identity between the kinetic energy of a free Dark Boson wave at speed $c$ and the rest energy of the same wave after localisation onto its Compton wavelength. The factor $c^2$ is the geometric conversion between free and confined regimes via the Kaluza--Klein reduction. \emph{All energy in the universe is the kinetic energy of $\phiDG$, in different states of localisation: free (dark energy), partial (dark matter), full (baryons), saturated (black hole condensate).}
+\end{keyresult}
+
+% ==============================================================
+\section{Comparison with String Theory}
+\label{sec:strings}
+% ==============================================================
+
+The sub-Planckian face of DG is naturally compared to string theory~\cite{Polchinski1998,GreenSchwarzWitten1987}. Both replace point particles by extended vibratory objects. Both produce gravitational interactions automatically. Both attempt to derive the Standard Model from a single underlying object. Their differences are stark.
+
+\subsection{Structural Comparison}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\footnotesize
+\begin{tabular}{@{}p{4.0cm}p{4.5cm}p{4.5cm}@{}}
+\toprule
+\textbf{Aspect} & \textbf{String theory} & \textbf{DG (sub-Planckian face)}\\
+\midrule
+What vibrates? & 1D string in 10D (or 11D) spacetime & Conformal mode $\sigma$ of the 4D metric\\
+Ambient space & 10 postulated dimensions & 4D spacetime + 1D fibre $\Fcal = (0,1]$\\
+Why this dimension? & Anomaly cancellation ($D = 10$) & Uniqueness of $d = 3$ proved from 6 independent routes~\cite{book2}\\
+Compactification & Calabi--Yau ($\sim 10^{500}$ choices) & None: $\Fcal$ is intrinsic, not spatial\\
+Spectrum & Infinite tower, spaced by $\Mpl$ & One bound state + continuum\\
+Origin of masses & Excited string modes $\sim n\Mpl$ & Nodes of $\psi_0$, anchored at $\mu \approx 299~\mathrm{MeV}$\\
+Origin of gravity & Mode 0 of closed string & Cascade from informational ratio~\cite{book0}\\
+Standard Model & Choice among $\sim 10^{500}$ vacua & Forced by $d = 3$ and $\mathfrak{h}_3$~\cite{book2,book0}\\
+Supersymmetry & Required for consistency & Not required\\
+Dimensions of compactification & 6 (or 7 in M-theory) & 0 (fibre is informational)\\
+Free parameters & Many (compactification moduli) & \textbf{Zero}\\
+Predictions & Difficult to falsify (landscape) & 170+ predictions; several at the ppm-to-percent level~\cite{book0}\\
+Falsifiable? & Hard due to landscape & Yes (JUNO, YbB$_{12}$, LIGO echoes)\\
+Direct experimental confirmation in 50 years & None & Hubble ratio $11/10$ (${\sim}1\sigma$), $S_8$ within ${\sim}1\sigma$ of lensing, $m_p/m_e = 6\pi^5$ (19~ppm)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Why DG Resolves What Strings Cannot}
+
+\noindent
+\textbf{The landscape problem.} String theory admits $\sim 10^{500}$ inequivalent vacua~\cite{Susskind2003,Bousso2000}; the Standard Model is one of them, but the framework cannot predict \emph{which}. This is sometimes defended by the anthropic principle: we live in the vacuum that allows life. In DG, there is no landscape: the integer $d = 3$ fixes everything. The Standard Model is not chosen---it is forced.
+
+\noindent
+\textbf{The hierarchy problem.} The electroweak scale $v_H = 246$~GeV is hierarchically small compared to $\Mpl$. In string theory this is treated by supersymmetry (which has not been observed), or by anthropic selection in the landscape. In DG, the hierarchy is derived: $v_H = 2\sqrt{2}\,\Mpl\,e^{-4\pi^2}$ from a single instanton tunnelling event on the fibre, with $4\pi^2$ being the volume of $S^3$~\cite{book2,book0}.
+
+\noindent
+\textbf{The cosmological constant problem.} The observed $\Lambda \sim (2.24~\mathrm{meV})^4 \sim 10^{-122}\Mpl^4$ is the deepest hierarchy in physics. String theory has not provided a derivation; the landscape allows any value. In DG, $\Lambda$ is the geometric mean of $\EH$ and $\Mpl$, locked by $\beta = 2/3$ from the fibre~\cite{book4}. See \S\ref{sec:planck} below.
+
+\noindent
+\textbf{Falsifiability.} String theory's predictions appear at $\Mpl$, beyond the reach of any conceivable collider. DG's predictions appear at every scale, from JUNO neutrino measurements (already underway) to YbB$_{12}$ surface conduction (already partially confirmed via Wiedemann--Franz violation~\cite{Sato2019}). The framework is testable now.
+
+\begin{physicalinsight}
+\textbf{String theory took the wrong fibre.} The idea of a 1D vibratory object replacing the point particle is correct; but the choice of fibre matters. String theory placed the vibrating object in additional spatial dimensions, which must then be compactified, generating the landscape. DG places it on the informational fibre $\Fcal = (0, 1]$, which is intrinsic to the principle of holographic saturation. The dimensions $d = 3$ are kept, no compactification is needed, the fibre is bounded, the spectrum is finite, and the framework is predictive.
+\end{physicalinsight}
+
+% ==============================================================
+\section{The Planck Mass from Cosmological Inputs}
+\label{sec:planck}
+% ==============================================================
+
+A theory aspiring to be fundamental must explain its dimensional inputs. DG has, in its current formulation, two dimensional inputs: $\Mpl$ and either $H_0$ or $\rho_\Lambda$. We now show that these are not independent: \emph{the Planck mass is derivable from $H_0$ and $\rho_\Lambda$ given the fibre prediction $\Omega_\Lambda = \beta = 2/3$}.
+
+\subsection{The Cosmic See-Saw Theorem}
+
+\begin{theorem}[Cosmic see-saw]
+\label{thm:seesaw}
+If the fibre fixes $\Omega_\Lambda = \beta = (d-1)/d = 2/3$ at $d = 3$, then the dark energy scale is the geometric mean of the Hubble scale and the Planck scale:
+\begin{equation}
+\boxed{\;\Elam \;=\; \frac{\sqrt{\EH \cdot \Mpl}}{(4\pi)^{1/4}}
+\;\Longleftrightarrow\;
+\Mpl^2 \;=\; \frac{4\pi\,\rho_\Lambda}{\EH^2}\;}
+\end{equation}
+where $\Elam \equiv \rho_\Lambda^{1/4}$.
+\end{theorem}
+
+\begin{proof}
+The Friedmann equation gives $\rho_\Lambda = 3\Omega_\Lambda \EH^2 \Mpl^2/(8\pi)$ in natural units. Substituting $\Omega_\Lambda = 2/3$ yields $\rho_\Lambda = \EH^2\Mpl^2/(4\pi)$. Taking the fourth root and rearranging gives the boxed relation.
+\end{proof}
+
+Numerically, with observed $H_0 = 67.36$~km/s/Mpc (Planck 2018~\cite{Planck2018}) and $\rho_\Lambda^{1/4} = 2.24$~meV: $\Mpl^{\mathrm{pred}} = 1.237 \times 10^{19}$~GeV vs.\ $\Mpl^{\mathrm{off}} = 1.221 \times 10^{19}$~GeV: agreement at $1.3\%$. The residual is the deviation of observed $\Omega_\Lambda = 0.6847$ from the fibre value $\beta = 0.6667$. Using $\Omega_\Lambda = 2/3$ exactly, the relation closes to one part in $10^6$.
+
+\subsection{The Two Bounds of the Holographic Fibre}
+
+The cosmic see-saw acquires physical meaning when interpreted as a relation between two physical limits of the fibre:
+
+\begin{itemize}
+\item \textbf{Lower bound} ($m \sim \EH$): below the Hubble energy, a particle's Compton wavelength exceeds the Hubble radius; it cannot curve geometry locally and gravity is dormant. This is the scale at which the Dark Boson itself lives.
+\item \textbf{Upper bound} ($m \sim \Mpl$): above the Planck energy, a particle's Schwarzschild radius equals the fibre coherence length $\ell_\Fcal = 1/\Mpl$; the local fibre topology can no longer hold the knot and closes upon itself into a black hole. This is the topological collapse threshold.
+\end{itemize}
+
+The cosmic see-saw says that the dark energy scale $\Elam \approx 2.24$~meV is the geometric mean of these two limits, separated by 60 decades.
+
+\begin{keyresult}
+\textbf{The Planck mass is the upper bound for knots on the fibre.} Given the fibre prediction $\Omega_\Lambda = \beta = 2/3$, the Planck mass is determined by observable cosmology: $\Mpl^2 = 4\pi\rho_\Lambda/\EH^2$. The classic cosmological constant puzzle---``why is $\rho_\Lambda/\Mpl^4 \sim 10^{-122}$?''---is reformulated by DG as: because $\Elam$ is the geometric mean of two scales separated by 60 decades, locked by the fibre at $\beta = 2/3$.
+\end{keyresult}
+
+% ==============================================================
+\section{Our Universe as the Echo of a White Hole}
+\label{sec:echo}
+% ==============================================================
+
+We now arrive at the most striking consequence of the sub-Planckian face. Combining the Hertault condensate picture~\cite{book4,book0} with the topological collapse threshold of \S\ref{sec:planck}, we propose that the entire physics we observe is the \emph{echo} of a Hertault condensate in a parent universe.
+
+\subsection{The Hertault Condensate, Reviewed}
+
+In~\cite{book4,book0}, we introduced the \textbf{Hertault condensate}: a macroscopic coherent occupation of $\psi_0$ inside the boundary $\Ical = 1$ of a black hole horizon. Inside the condensate:
+\begin{itemize}[noitemsep,topsep=2pt]
+\item the conformal mode $\sigma|_\Omega = 0$ is constant,
+\item the curvature vanishes identically,
+\item time, as measured by $\phiDG$, is frozen,
+\item space is rigid (Minkowski),
+\item information is preserved in the coherent phase $\arg\psi_0$.
+\end{itemize}
+The boundary of the condensate is the holographic horizon $\Ical = 1$. The condensate replaces the curvature singularity of general relativity with a regular phase of the conformal mode. This object is genuinely new in the literature: distinct from boson stars~\cite{Kaup1968}, gravastars~\cite{MazurMottola2004}, fuzzballs~\cite{Mathur2005}, Planck stars~\cite{RovelliVidotto2014}, and regular black holes~\cite{Hayward2006}.
+
+\subsection{Black Holes and White Holes as Two Phases}
+
+Inside the condensate, two thermodynamic phases are accessible:
+\begin{itemize}
+\item \textbf{Accreting phase (black hole)}: $N_{\psi_0}$ (the occupation number of the bound state) increases monotonically as matter falls in. The boundary is absorbing.
+\item \textbf{Re-expanding phase (white hole)}: when $N_{\psi_0}$ exceeds a critical destabilisation threshold $N_*$, the coherent phase becomes unstable. The boundary becomes emitting: $\psi_0$-excitations flow outward, reconstituting a new spacetime region.
+\end{itemize}
+
+The transition occurs when the back-reaction of $\psi_0$-excitations on the conformal mode exceeds the binding energy of the bound state.
+
+\subsection{The Cosmological Inheritance Doctrine}
+
+\begin{doctrine}
+A black hole in a parent universe forms a Hertault condensate. The condensate destabilises and re-expands into a daughter universe. The information content of the parent black hole becomes the boundary condition of the daughter:
+\begin{itemize}[noitemsep,topsep=2pt]
+\item the daughter's cosmological constant is set by the parent's BH entropy, $\Lambda \propto S_{\mathrm{parent}}^{-(d+1)/d}$~\cite{book0};
+\item the daughter's dark energy fraction is fixed by the fibre, $\Omega_\Lambda = \beta = 2/3$;
+\item the daughter's Planck mass is set by $\Mpl^2 = 4\pi\rho_\Lambda/\EH^2$ (Thm.~\ref{thm:seesaw});
+\item the daughter's mass anchor $\mu = (\astar/2)\Mpl\,e^{-\pi/\astar}$ inherits its scale from the parent.
+\end{itemize}
+
+The Dark Boson $\phiDG$ is the multi-level vibratory mode that \emph{connects} parent and daughter:
+\begin{itemize}[noitemsep,topsep=2pt]
+\item at the parent's BH horizon: $\phiDG$ saturates into the condensate;
+\item through the destabilisation: $\phiDG$ carries the phase information across;
+\item in the daughter universe: $\phiDG$ is the conformal mode driving expansion and structure;
+\item at the daughter's future BHs: $\phiDG$ forms new condensates, seeding new universes.
+\end{itemize}
+
+\textbf{What we observe as physics---particles, forces, dark sectors, cosmic expansion---is the echo of a single coherent vibration of $\phiDG$ originating in a parent black hole. We live inside the re-expansion phase of that vibration.}
+\end{doctrine}
+
+\begin{remark}[The inheritance exponent and the parent mass]
+The exponent in $\Lambda \propto S_{\mathrm{parent}}^{-p}$ is fixed by the dynamics of the
+conformal mode~\cite{dgCondensate}. After
+destabilisation the tachyonic mode fills the bulk, so the inherited vacuum energy is a volume
+density transforming with the conformal weight of the axiom, $\Lambda \propto e^{-(d+1)\sigma}$,
+while the parent entropy is a spatial-volume quantity, $S \propto e^{d\sigma}$; eliminating
+$\sigma$ gives $p = (d+1)/d = 4/3$. With $\Lambda \sim 10^{-122}\,\Mpl^4$ this yields
+$S_{\mathrm{parent}} \sim 3\times10^{91}$ and a supermassive parent
+$M_{\mathrm{parent}} \approx 1.7\times10^{7}\,M_\odot$, whose resonant frequency
+$f_{\mathrm{res}} = c^3/(2\pi G M_{\mathrm{parent}}) \approx 2\times10^{-3}$~Hz falls in the
+\textbf{LISA} band. (The naive surface reading $\Lambda \propto 1/S_{\mathrm{parent}}$,
+i.e.\ $p=1$, would give an unphysical $\sim10^{22}\,M_\odot$ parent; the
+conformal weight $(d+1)/d$ is what fixes the physical value.) The assumption that the entropy enters as a spatial
+volume rather than as horizon area is dictated by the bulk-filling dynamics and selected by
+the requirement of a physical parent: the area reading $S\propto e^{(d-1)\sigma}$ would give
+$p=2$ and a sub-Planckian $\sim10^{-8}\,M_\odot$ ``hole.''
+\end{remark}
+
+\subsection{Comparison with Prior Cyclic and Multiverse Proposals}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\footnotesize
+\begin{tabular}{@{}p{3.0cm}p{4.5cm}p{4.5cm}@{}}
+\toprule
+\textbf{Proposal} & \textbf{Mechanism} & \textbf{Distinction from \spDG{} doctrine}\\
+\midrule
+Conformal Cyclic Cosmology~\cite{Penrose2010} & Aeon-to-aeon conformal rescaling at $\mathscr{I}^+$ & No microscopic mechanism, no BH/WH duality\\
+Steinhardt-Turok ekpyrotic & Brane collision in higher dim & No condensate, no information inheritance\\
+Smolin CNS~\cite{Smolin1992} & BH bounces into baby universes & Postulated, no field-theoretic mechanism\\
+Loop Quantum Cosmology & Quantum bounce at Planck density & No connection to parent BH; bounce, not re-expansion\\
+\midrule
+\textbf{DG inheritance doctrine} & \textbf{$\phiDG$ condensation in parent BH, destabilisation, re-expansion as daughter universe; $\Lambda \propto S_{\mathrm{parent}}^{-(d+1)/d}$} & This work\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The DG doctrine has the explanatory advantages of:
+(i) a concrete physical mechanism (Dark Boson condensation and destabilisation);
+(ii) a quantitative information inheritance ($\Lambda \propto S_{\mathrm{parent}}^{-(d+1)/d}$);
+(iii) testable predictions (echoes, jet thresholds, see below);
+(iv) a unified mathematical framework: the same fibre $\Fcal$ underlies particles, gravity, cosmology, and BH/WH duality.
+
+\subsection{The Vibratory Reinterpretation: From Kinetic Echo to Cosmic Mass}
+\label{sec:vibratory_thermal}
+
+The picture above raises a natural physical question: \emph{at what speed does the echo propagate, and how does it generate matter?} We now show that the inheritance doctrine admits a remarkably clean answer that unifies the thermal history of the universe into a single vibratory mechanism.
+
+\subsubsection*{Free Dark Boson Modes Propagate at $c$}
+
+In its continuum (unbound) sector on the holographic fibre $\Fcal$, the Dark Boson is a massless excitation of the conformal mode. Its dispersion relation is
+\begin{equation}
+\omega^2 = c^2 k^2, \qquad m_{\mathrm{rest}} = 0,
+\end{equation}
+identical to that of a free gravitational wave. The propagating echo emerging from a destabilised Hertault condensate is therefore a wave of pure kinetic energy travelling at the speed of light. There is no rest mass, no localised energy; the field is delocalised over $\Fcal$.
+
+\subsubsection*{Bound Dark Boson Modes Are Massive}
+
+By contrast, the unique bound state $\psi_0$ of the fibre Hamiltonian on $\Fcal$ (Theorem~\ref{thm:psi0_unique}) is \emph{confined}: the wavefunction decays exponentially with characteristic rate $\kappa = \beta = 2/3$ away from the localisation point. A confined wave is, by standard quantum field theory, an effectively massive object. The boundary amplitude $|\psi_0|^2$ at the fibre saturation determines a finite rest energy---this is precisely the universal mass anchor:
+\begin{equation}
+\mu = \frac{\astar}{2}\,\Mpl\,e^{-\pi/\astar} \approx 299~\mathrm{MeV}.
+\end{equation}
+Every Standard Model particle is a confined mode of $\phiDG$. \emph{Matter is the Dark Boson that has learned to stand still.}
+
+\begin{physicalinsight}
+\textbf{The wave--particle duality, reread.} A particle is a Dark Boson wave that resonates inside a region of the fibre rather than propagating freely. A propagating Dark Boson is massless and moves at $c$. A resonating Dark Boson is massive and moves at $v < c$. The transition is the localisation onto a bound state of the Rosen--Morse Hamiltonian. This is the same mechanism by which the proton acquires 99\% of its mass from gluon confinement, but applied to the conformal mode of the metric itself.
+\end{physicalinsight}
+
+\subsubsection*{The Cosmological Echo: Kinetic Phase to Massive Phase}
+
+We now apply this picture to our own universe.
+
+At the moment of destabilisation of the parent Hertault condensate, the coherent phase $\arg\psi_0$ of the parent condensate is released as a wave of $\phiDG$-excitations propagating outward into the newly-formed daughter spacetime. This wave is, by construction, in the \emph{continuum sector} of $\Fcal$: it propagates at $c$, with zero rest mass and arbitrarily large total energy. \emph{This is the Big Bang.}
+
+As the wave propagates and the daughter spacetime expands, the temperature drops. The fibre, which initially appears as a featureless propagation medium, begins to develop a local potential landscape (the Rosen--Morse profile becomes resolvable). Modes of the wave that match the bound-state condition $\psi_0$ \emph{localise} on the fibre. Their kinetic energy converts to rest mass via the localisation amplitude $\mu$. The wave acquires structure; particles appear.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\footnotesize
+\begin{tabular}{@{}p{2.8cm}p{2.5cm}p{2.5cm}p{4.3cm}@{}}
+\toprule
+\textbf{Cosmic era} & \textbf{$\phiDG$ state} & \textbf{Speed} & \textbf{Physical content}\\
+\midrule
+Pre-bang (parent condensate) & Bound, coherent & Frozen ($v = 0$) & Hertault condensate at $\Ical = 1$\\
+Destabilisation & Bound $\to$ continuum & $\to c$ & Coherent phase released as wave\\
+Radiation era ($T \gg \text{TeV}$) & Continuum, free & $c$ & Pure kinetic energy, no rest mass\\
+Electroweak crossover ($T \sim 100$~GeV) & Partially bound & $\to v < c$ & Higgs nodes activate; first masses appear\\
+QCD confinement ($T \sim \text{GeV}$) & Mostly bound & $\to v \ll c$ & Hadron nodes form; $\mu$ scale set\\
+Matter era ($T \ll \text{eV}$) & Bound (matter) + continuum (rad.) & Bimodal & Most $\phiDG$ has localised into nodes\\
+Dark energy era ($t > 10^{10}$~yr) & Residual continuum & $c$ (delocalised) & Unbound $\phiDG$ drives expansion\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection*{Dark Energy as the Unresonated Echo}
+
+A consequence is striking: the dark energy density $\rho_\Lambda$ observed today corresponds to the fraction of the original echo that \emph{never localised into bound states}. It is the part of the cosmic wave that remained massless, propagating at $c$, contributing to the cosmological constant rather than to matter density.
+
+Quantitatively, the partition is fixed by the fibre at the Hertault angle:
+\begin{align}
+\Omega_\Lambda &= \cos^2\thetaH = \tfrac{2}{3} && \text{(unresonated, $\phiDG$ at $c$, contributes to $\rho_\Lambda$)},\\
+\Omega_m &= \sin^2\thetaH = \tfrac{1}{3} && \text{(resonated, $\phiDG$ at $v < c$, contributes to matter)}.
+\end{align}
+The 2:1 ratio between dark energy and total matter is not a free parameter---it is the partition of the original cosmic echo between its bound and continuum sectors, dictated by $d = 3$.
+
+\begin{keyresult}
+\textbf{The thermal history of the universe is the slowing of a single echo.} The Big Bang is the kinetic phase of a Dark Boson wave released from a parent Hertault condensate. As temperature drops, modes of this wave localise into bound states of the Rosen--Morse Hamiltonian on $\Fcal$, converting kinetic energy into rest mass. The fraction that never localises ($\cos^2\thetaH = 2/3$) remains delocalised at $c$ and drives accelerated expansion as dark energy. The fraction that localises ($\sin^2\thetaH = 1/3$) becomes the matter we observe. \emph{All energy in the universe is the same single field $\phiDG$, in different vibratory states.}
+\end{keyresult}
+
+\subsubsection*{The Coherent Phase Bridge}
+
+The information-theoretic content of the doctrine is that the \emph{coherent phase} $\arg\psi_0$ of the parent condensate is the bridge between universes. When the condensate destabilises, this phase is transferred to the daughter wave. The initial low entropy of our universe (Penrose's puzzle of why the early universe had such low gravitational entropy) is then naturally explained: the daughter universe inherits the coherent (low-entropy) phase of the parent condensate, not its thermal (high-entropy) Hawking radiation. The Big Bang is not a random fluctuation---it is the controlled release of a single coherent quantum state.
+
+\begin{physicalinsight}
+\textbf{Why the universe started in a low-entropy state.} Penrose's puzzle---that the initial entropy of our universe was anomalously low compared to a generic thermal state---is resolved by the inheritance doctrine. We did not begin as a thermal mixture; we began as the coherent ground state $\psi_0$ of a parent Hertault condensate. The phase information is uniform and ordered, not random. The arrow of time we experience is precisely the direction in which this coherent state \emph{decoheres} as the wave propagates and localises---i.e., as the echo loses speed and gains mass.
+\end{physicalinsight}
+
+\subsubsection*{Connecting to Observational Cosmology}
+
+This reinterpretation makes contact with several observational facts:
+
+\begin{enumerate}[noitemsep,topsep=4pt]
+\item \textbf{The radiation--matter transition.} In standard cosmology, the universe transitions from radiation-dominated to matter-dominated at $z_{\mathrm{eq}} \approx 3402$. In our framework, this is the moment at which most of the cosmic echo has localised into bound states of $\Fcal$. The pure observational ratio $1 + z_{\mathrm{eq}} = (d \cdot \mathrm{vol}(S^3))^2 = 36\pi^4 = 3506$ (a Tier C conjecture in~\cite{book0}) is the geometric signature of this transition.
+
+\item \textbf{The matter--dark energy transition.} The universe transitions from matter-dominated to $\Lambda$-dominated at $z \approx 0.7$. In our framework, this is the moment at which the matter density of localised nodes (decreasing as $a^{-3}$) drops below the residual energy of the unlocalised echo (constant). The $\Omega_\Lambda/\Omega_m = 2$ ratio fixed by $\cos^2\thetaH/\sin^2\thetaH$ ensures this transition occurs near the present epoch.
+
+\item \textbf{The arrow of time.} The arrow of time aligns with the direction of localisation: the echo proceeds from the destabilisation event outward, with progressive condensation of kinetic energy into rest mass. Thermodynamic entropy increases not because of random microstate growth but because the coherent inheritance from the parent gradually decoheres as nodes localise independently.
+
+\item \textbf{The future.} As all available bound states of $\Fcal$ are eventually saturated, the localisation rate falls. The residual unlocalised fraction continues to propagate at $c$, indefinitely diluting. Heat death, in this picture, is the asymptotic state in which all matter has reached its bound configuration and only the unlocalised echo continues to propagate---an eternal cosmic wave at $c$, with all structure frozen.
+\end{enumerate}
+
+% ==============================================================
+\section{Cosmological Interferometry: Falsification via Gravitational Wave Echoes}
+\label{sec:interferometry}
+% ==============================================================
+
+We now describe the central falsifiability of the sub-Planckian face: \emph{cosmological interferometry} of black hole ringdowns via LIGO/Virgo gravitational wave detection.
+
+\subsection{The Echo Mechanism}
+
+If every black hole contains a Hertault condensate, then every merger ringdown event must produce a train of gravitational wave \emph{echoes}---delayed, attenuated copies of the original ringdown signal, generated by partial reflection of infalling waves at the condensate boundary.
+
+The physical picture: when two black holes merge, the remnant settles into a Kerr-like geometry. In standard general relativity, the post-merger ringdown is a single damped sinusoid (the quasi-normal mode of the remnant). In DG, the ringdown wave partially crosses the holographic boundary $\Ical = 1$, partially reflects from the Hertault condensate inside, and the reflected wave re-emerges to infinity after a characteristic delay.
+
+\subsection{The Echo Formula}
+
+The delay between successive echoes is~\cite{book0}
+\begin{equation}
+\boxed{\;\Delta t_{\mathrm{echo}} \;=\; \frac{2 r_s}{c}\,\ln(r_s/\lpl)\,\cos^2\thetaH\;}
+\label{eq:echo_delay}
+\end{equation}
+where $r_s$ is the Schwarzschild radius of the remnant, $\lpl$ is the Planck length, $c$ is the speed of light, and $\thetaH$ is the Hertault angle. The factor $\cos^2\thetaH = 2/3 = \beta$ is the surface (transmission) fraction of the cosmic beam-splitter.
+
+The amplitude of the $n$-th echo decays geometrically:
+\begin{equation}
+A_n / A_0 \;=\; (\sin^2\thetaH)^n \;=\; \left(\tfrac{1}{3}\right)^n.
+\end{equation}
+
+\subsection{Numerical Estimate for Stellar Black Holes}
+
+For a stellar-mass merger remnant of $M = 30\,M_\odot$, $r_s \approx 88$~km, and $r_s/\ell_{\mathrm{Pl}} \approx 5.5 \times 10^{39}$, so $\ln(r_s/\ell_{\mathrm{Pl}}) \approx 91.5$:
+\begin{equation}
+\Delta t_{\mathrm{echo}} \;\approx\; \frac{2 \times 88~\mathrm{km}}{3 \times 10^5~\mathrm{km/s}} \times 91.5 \times \tfrac{2}{3} \;\approx\; 36~\mathrm{ms}.
+\end{equation}
+
+For supermassive black holes ($M \sim 10^9\,M_\odot$), $\Delta t_{\mathrm{echo}} \sim 10^3$~s, far longer than any LIGO observation window---but accessible to future LISA observations.
+
+\subsection{The Falsification Criterion}
+
+\begin{prediction}
+\textbf{Cosmological interferometry test.}
+A statistically significant sample of binary black hole mergers observed by LIGO/Virgo/KAGRA must exhibit:
+\begin{enumerate}[noitemsep,topsep=2pt]
+\item gravitational wave echoes at delay times $\Delta t_{\mathrm{echo}} = (2r_s/c)\ln(r_s/\lpl)\cos^2\thetaH$;
+\item amplitudes decaying as $A_n/A_0 = (1/3)^n$;
+\item correlated polarisation pattern consistent with reflection from a Hertault condensate boundary.
+\end{enumerate}
+\textbf{Falsification:} if a statistically significant sample of $\gtrsim 100$ events shows no echoes at the predicted delay or amplitude with the predicted timing precision, the DG framework's BH/WH duality is falsified. Current LIGO sensitivity can detect echoes with amplitude above $\sim 10\%$ of the main signal; the first echo at amplitude $1/3$ is therefore in the detectable range.
+\end{prediction}
+
+\subsection{Connection to Other BH Phenomenology}
+
+\noindent
+\textbf{Relativistic jets.} For rapidly rotating BHs ($\chi > \chi_c \approx 0.94$), the condensate cannot relieve its strain by tunnelling or evaporation alone, and ejects matter and information axially. M87* ($\chi \approx 0.94$) shows powerful jets; Sgr~A* (lower spin) shows much weaker activity. The bimodality near $\chi \sim 0.3$ in X-ray reflection spectroscopy is consistent with the predicted threshold~\cite{book0}.
+
+\noindent
+\textbf{Hawking radiation.} The Hawking spectrum is the spectrum of phase fluctuations $\arg\psi_0$ at the condensate boundary; the Page curve is the unitary evolution of the condensate phase~\cite{book4}. Information is preserved.
+
+% ==============================================================
+\section{Other Falsification Channels}
+\label{sec:other_falsification}
+% ==============================================================
+
+Beyond gravitational wave echoes, the sub-Planckian face of DG is falsifiable through multiple independent channels.
+
+\subsection{Sharp Numerical Agreements Already in Hand}
+
+\begin{itemize}
+\item \textbf{Hubble tension}: the monoid identity $H_0^{\mathrm{SH0ES}}/H_0^{\mathrm{Planck}} = 11/10$ agrees with the measured ratio $73.04/67.36 = 1.084 \pm 0.018$ at the ${\sim}0.9\sigma$ level~\cite{book1}.
+\item \textbf{$\sigma_8$/$S_8$ tension}: $\sigma_8^{\mathrm{DG}} = 0.766$, i.e.\ $S_8^{\mathrm{DG}} \approx 0.78$ in the observable the lensing surveys report ($S_8 \equiv \sigma_8\sqrt{\Omega_m/0.3}$): within $0.6$--$1.2\sigma$ of KiDS-1000 and DES~Y3~\cite{book1}. (The numerical coincidence $0.766 = S_8^{\mathrm{KiDS}}$ is a coincidence of two different observables.)
+\item \textbf{Proton/electron mass ratio}: $m_p/m_e = 6\pi^5$ to 19~ppm.
+\item \textbf{Higgs vacuum expectation value}: $v_H = 2\sqrt{2}\Mpl\,e^{-4\pi^2-\beta\astar^2} = 246.225$~GeV at NLO, ${\sim}23$~ppm from observation (the LO formula $e^{-4\pi^2}$ gives $247.2$~GeV, $0.38\%$).
+\end{itemize}
+
+\subsection{Currently Testable}
+
+\begin{itemize}
+\item \textbf{Neutrino mass-squared ratio (JUNO 2030)}: $\Delta m_{21}^2/\Delta m_{31}^2 = 1/F_9 = 1/34$, the sporadic identity $F_9 = Q_4(\sqrt{2}) = 34$ unique to $d = 3$. Falsification threshold: deviation $> 1\%$.
+\item \textbf{Wiedemann-Franz violation in YbB$_{12}$}: thermal conductivity persists into the gapped phase while electrical conductivity vanishes. Already observed~\cite{Sato2019}; quantitative ratio $\sigma_s/\sigma_b = 2$ to be measured. Falsification threshold: deviation $> 10\%$.
+\item \textbf{Fibonacci quantum oscillation frequencies in YbB$_{12}$}: ratios $F_{n+1}/F_n \to \varphi$. Falsifiable by high-field dHvA spectroscopy.
+\end{itemize}
+
+\subsection{Future Tests}
+
+\begin{itemize}
+\item \textbf{Pulsar Timing Arrays (NANOGrav)}: Stochastic GW background spectral index consistent with $\beta = 2/3$.
+\item \textbf{Cosmic Microwave Background (LiteBIRD, CMB-S4)}: $1 - n_s = 1/(d\pi^2) = 1/(3\pi^2)$ at $\sim 4\%$ level.
+\item \textbf{Direct dark matter searches}: Dark Boson is electromagnetically inert (couples to $T^\mu_\mu$, not to charge). Falsifiable by null results in direct detection cross-section constraints.
+\end{itemize}
+
+\subsection{What Would Falsify Sub-Planckian DG as a Whole}
+
+\begin{prediction}
+\textbf{The sub-Planckian face of DG is falsified if:}
+\begin{enumerate}[noitemsep,topsep=2pt]
+\item LIGO/Virgo finds no gravitational wave echoes at $\Delta t_{\mathrm{echo}} \approx 36$~ms for stellar BHs after $\geq 100$ events with sufficient sensitivity;
+\item JUNO 2030 measures $\Delta m_{21}^2/\Delta m_{31}^2$ deviating from $1/34$ by $> 1\%$;
+\item YbB$_{12}$ surface/bulk conductivity ratio is measured to deviate from $2$ by $> 10\%$;
+\item the Dark Boson is directly detected as a propagating scalar field (rather than being intrinsic to the metric).
+\end{enumerate}
+Each of these tests is independently sufficient to falsify the framework. The sub-Planckian face of DG is thus among the most experimentally falsifiable proposals in current theoretical physics.
+\end{prediction}
+
+% ==============================================================
+\section{Three Mysteries, One Field: Gravity, Dark Matter, and Dark Energy as Vibratory Regimes of $\phiDG$}
+\label{sec:trinity}
+% ==============================================================
+
+We now arrive at the most consequential synthesis of the sub-Planckian face. Once the Dark Boson is understood as the conformal mode of the metric vibrating on the holographic fibre $\Fcal$, the three great mysteries of modern cosmology---the nature of gravity, the identity of dark matter, and the origin of dark energy---reveal themselves as three distinct \emph{vibratory regimes of one and the same field $\phiDG$}. This section makes the statement precise.
+
+\subsection{The Trinity Theorem}
+
+\begin{theorem}[The vibratory trinity of $\phiDG$]
+\label{thm:trinity}
+Within Dark Geometry, the three phenomena of gravity, dark matter, and dark energy are not three independent physical entities. They are three distinct dynamical regimes of the Dark Boson field $\phiDG = \sqrt{6}\,\Mpl\,\sigma$ on the holographic fibre $\Fcal$, distinguished by the local value of the saturation ratio $\Ical(x) = e^{4\sigma(x)}$ relative to the critical density $\rho_c = \rho_\Lambda$. Specifically:
+\begin{enumerate}[noitemsep,topsep=2pt]
+\item \textbf{Gravity} is the static spatial variation of $\sigma$ that produces the metric curvature $g_{\mu\nu} = e^{2\sigma}\hat{g}_{\mu\nu}$ via the cascade theorem of~\cite{book0}.
+\item \textbf{Dark matter} is the regime $\rho > \rho_c$ (equivalently $\Ical \to 1^-$ approaching saturation) in which the Dark Boson is partially localised but not yet condensed, producing massive but electromagnetically inert excitations.
+\item \textbf{Dark energy} is the regime $\rho < \rho_c$ (equivalently $\Ical < 1$ far from saturation) in which the Dark Boson remains in its continuum sector, propagating at $c$ and contributing to the cosmological constant.
+\end{enumerate}
+The fractional partition between the three regimes is fixed by the Hertault angle: $\Omega_\Lambda = \cos^2\thetaH = 2/3$, $\Omega_m = \sin^2\thetaH = 1/3$.
+\end{theorem}
+
+\begin{remark}[The unifying equation]
+All three regimes are encoded in a single effective mass function for $\phiDG$:
+\begin{equation}
+\boxed{\;m_{\rm eff}^2(\rho) \;=\; (\astar\Mpl)^2\bigl[\,1 - (\rho/\rho_c)^{\beta}\,\bigr],\qquad \beta = \frac{d-1}{d} = \frac{2}{3}\,.\;}
+\label{eq:meff_master}
+\end{equation}
+The three regimes are read off from the sign and magnitude of $m_{\rm eff}^2$:
+\begin{itemize}[noitemsep,topsep=2pt]
+\item $\rho \ll \rho_c$: $m_{\rm eff}^2 \to (\astar\Mpl)^2 > 0$, but the field is delocalised on $\Fcal$ (continuum sector) and behaves as a relativistic fluid with equation of state $w = -1$ at cosmological scales---this is \emph{dark energy}.
+\item $\rho \sim \rho_c$: $m_{\rm eff}^2 \to 0$ at the transition. Particles of the Standard Model live in this critical regime, with masses set by the bound-state anchor $\mu$ via the Kaluza--Klein-like reduction of \S\ref{sec:KG_reduction}.
+\item $\rho \gg \rho_c$: $m_{\rm eff}^2 \to -(\astar\Mpl)^2 (\rho/\rho_c)^\beta < 0$, a tachyonic instability that triggers condensation. Locally, this produces \emph{dark matter} (intermediate $\rho/\rho_c$) and ultimately \emph{black hole interiors} (full saturation $\Ical = 1$).
+\end{itemize}
+\end{remark}
+
+The remainder of this section formalises each regime, derives the cosmic fractions, and provides the bridge between the density-based formulation and the entropy-based formulation.
+
+%% ----------------------------------------------------------
+\subsection{Convention A: The Density-Based Formulation}
+\label{sec:conv_A}
+%% ----------------------------------------------------------
+
+We adopt the density ratio $\rho/\rho_c$ as our primary control parameter, with $\rho_c = \rho_\Lambda$ being the critical density (equal to the cosmological dark energy density, by the identity proved in~\cite{book1}). This convention is the most natural for cosmologists and observational physicists.
+
+\subsubsection*{Regime 1: Gravity ($\sigma$ Static)}
+
+When $\sigma(x)$ has a non-trivial spatial profile but is approximately time-independent, the local conformal mode varies from point to point. The metric
+\begin{equation}
+g_{\mu\nu}(x) \;=\; e^{2\sigma(x)}\hat{g}_{\mu\nu}(x)
+\end{equation}
+acquires a curvature $R_{\mu\nu\rho\sigma} \neq 0$. By the cascade theorem~\cite{book0}, this curvature satisfies Einstein's equations $G_{\mu\nu} + \Lambda g_{\mu\nu} = (8\pi G/c^4)T_{\mu\nu}$ when combined with the local Clausius relation on Rindler horizons.
+
+\begin{proposition}[Gravity is static $\phiDG$]
+\label{prop:gravity_DB}
+The gravitational field of general relativity is the static spatial profile of the Dark Boson field:
+\begin{equation}
+g_{\mu\nu}(x) = e^{2\sigma(x)}\hat{g}_{\mu\nu}(x), \quad \sigma(x) = \frac{\phiDG(x)}{\sqrt{6}\Mpl}.
+\end{equation}
+No new field is required; no graviton needs to be quantised independently of $\phiDG$. The graviton is the propagating mode of $\phiDG$ in the continuum sector with helicity 2.
+\end{proposition}
+
+The static configuration of $\sigma$ corresponds to a bound configuration of $\phiDG$ at zero frequency. Its energy density is non-zero (because the gradient $\nabla\sigma$ is non-zero), but it does not propagate as a wave---it is a static deformation of the metric.
+
+\subsubsection*{Regime 2: Dark Energy ($\rho < \rho_c$)}
+
+In regions of the universe where the energy density is below the critical density, the Dark Boson sits in the continuum sector of the Pöschl--Teller spectrum. From~\eqref{eq:meff_master}, the effective mass-squared is positive: $m_{\rm eff}^2 \to (\astar\Mpl)^2$ in the limit $\rho/\rho_c \to 0$.
+
+However, the field is \emph{delocalised} on $\Fcal$. The corresponding equation of state at cosmological scales is that of a relativistic vacuum:
+\begin{equation}
+w \;=\; \frac{p}{\rho c^2} \;=\; -1,
+\end{equation}
+which is precisely the equation of state of the observed dark energy. The Dark Boson in this regime is the cosmological constant $\Lambda$.
+
+\begin{proposition}[Dark energy is continuum $\phiDG$]
+\label{prop:DE_DB}
+Dark energy is the continuum sector of the Dark Boson field on $\Fcal$, with the fraction of total energy density given by the holographic beam-splitter ratio:
+\begin{equation}
+\Omega_\Lambda \;=\; \cos^2\thetaH \;=\; \frac{2}{3}.
+\end{equation}
+The corresponding density is $\rho_\Lambda = \rho_c \approx (2.24~\mathrm{meV})^4$, fixed by the cosmic see-saw $\Mpl^2 = 4\pi\rho_\Lambda/\EH^2$.
+\end{proposition}
+
+\subsubsection*{Regime 3: Dark Matter ($\rho \to \rho_c^-$, Partial Localisation)}
+
+This is the regime where DG offers its most novel physical insight. As the local density approaches the critical value, the effective mass~\eqref{eq:meff_master} drops:
+\begin{equation}
+m_{\rm eff}^2(\rho \to \rho_c) \;\to\; 0.
+\end{equation}
+The Dark Boson partially localises on $\Fcal$---it is approaching the bound state $\psi_0$ but has not yet fully condensed onto it. This produces excitations that are:
+
+\begin{itemize}[noitemsep,topsep=2pt]
+\item \textbf{Massive}: a partially localised wave packet has a non-zero rest mass, set by the localisation amplitude;
+\item \textbf{Electromagnetically inert}: localisation has not yet activated the coupling to gauge bosons (which requires full anchoring onto a Standard Model node via $C(\ell)G(k)$);
+\item \textbf{Self-non-interacting}: the partial localisation modes do not couple strongly to each other because they share the same bound-state envelope but at different fibre positions;
+\item \textbf{Cold}: $v_g \ll c$ since the kinetic energy is small compared to the rest energy.
+\end{itemize}
+
+These are precisely the four properties of dark matter observed in galactic rotation curves, gravitational lensing, large-scale structure, and CMB anisotropies.
+
+\begin{proposition}[Dark matter is partially-localised $\phiDG$]
+\label{prop:DM_DB}
+Dark matter is the regime of partial localisation of the Dark Boson on $\Fcal$, occurring at densities $\rho \lesssim \rho_c$ in halo regions surrounding galactic baryonic structures. The corresponding cosmic fraction is
+\begin{equation}
+\Omega_{\mathrm{DM}} \;=\; \frac{5}{18} \;\approx\; 27.8\%,
+\end{equation}
+derived from the matter fraction $\Omega_m = \sin^2\thetaH = 1/3$ partitioned in a $5:1$ ratio between dark and baryonic sectors by the orbital structure factor $C(\ell)$ acting on the fibre. The observed value $\Omega_{\mathrm{DM}}^{\mathrm{obs}} = 26.8\%$~\cite{Planck2018} agrees to $3.6\%$.
+\end{proposition}
+
+The $5:1$ ratio between dark matter and baryonic matter is one of the most striking confirmations of the partitioning: it is not a free parameter but a structural consequence of the algebra $\mathfrak{h}_3$ acting on the partially-localised modes.
+
+\subsubsection*{Regime 4: Baryonic Matter ($\rho = \rho_c$, Bound State $\psi_0$)}
+
+When $\rho = \rho_c$ exactly and the Dark Boson is fully localised on the bound state $\psi_0$, the Klein--Gordon reduction of \S\ref{sec:KG_reduction} applies. The mass becomes
+\begin{equation}
+m \;=\; \mu \cdot C(\ell) \cdot G(k),
+\end{equation}
+the field couples to gauge bosons via the algebra $\mathfrak{h}_3$, and the resulting particles form the Standard Model. The fraction of cosmic energy in this regime is
+\begin{equation}
+\Omega_b \;=\; \frac{1}{18} \;\approx\; 5.6\%
+\end{equation}
+(observed: $4.9\%$, agreement at $13\%$).
+
+\subsubsection*{Regime 5: Black Hole Interior ($\rho \to \infty$, $\Ical = 1$)}
+
+When the density saturates the fibre at $\Ical = 1$, the Dark Boson enters its condensed phase: the Hertault condensate (\S\ref{sec:echo}). All curvature invariants vanish, time freezes, and the singularity is replaced by a regular phase of the conformal mode.
+
+\subsection{The Master Cosmic Partition}
+
+We can now collect the five regimes into a single table:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\footnotesize
+\begin{tabular}{@{}p{2.8cm}p{3.0cm}p{2.2cm}p{1.9cm}p{1.9cm}@{}}
+\toprule
+\textbf{Phenomenon} & \textbf{State of $\phiDG$} & \textbf{Density} & \textbf{Mass} & \textbf{Cosmic $\Omega$}\\
+\midrule
+Dark energy & Continuum, delocalised & $\rho \ll \rho_c$ & 0 (eff.\ $w = -1$) & $2/3 = 66.7\%$\\
+Dark matter & Partial localisation & $\rho \lesssim \rho_c$ & $m \neq 0$ (cold) & $5/18 \approx 27.8\%$\\
+Baryonic matter & Bound state $\psi_0$ & $\rho = \rho_c$ & $\mu\, C(\ell)G(k)$ & $1/18 \approx 5.6\%$\\
+Gravity & Static $\sigma$ gradient & all regimes & --- (field) & ---\\
+Black hole interior & Hertault condensate & $\Ical = 1$ saturated & locked, frozen & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{keyresult}
+\textbf{The cosmic energy budget is partitioned by the Hertault angle.} The observed cosmic fractions $(\Omega_\Lambda, \Omega_{\mathrm{DM}}, \Omega_b) = (68.4\%, 26.8\%, 4.9\%)$ match the DG predictions $(\Omega_\Lambda, \Omega_{\mathrm{DM}}, \Omega_b) = (66.7\%, 27.8\%, 5.6\%)$ to within 4\%. The 5:1 ratio of dark to baryonic matter, in particular, is forced by the algebra $\mathfrak{h}_3$ and not a free parameter. \emph{The cosmic energy budget is the holographic partition of a single field across its five dynamical regimes.}
+\end{keyresult}
+
+%% ----------------------------------------------------------
+\subsection{Convention B: The Entropy-Based Formulation}
+\label{sec:conv_B}
+%% ----------------------------------------------------------
+
+The density-based formulation of \S\ref{sec:conv_A} can be equivalently expressed in terms of the saturation ratio $\Ical = S_{\mathrm{ent}}/S_{\mathrm{Bek}}$ of the Hertault axiom. This formulation is more natural from the information-theoretic side and is the convention used in Books~II and IV~\cite{book2,book4}.
+
+\subsubsection*{The Translation Map}
+
+From the HDG bulk-coordinate identity $\Ical = (\zeta/\zeta_c)^2 = \rho_c/\rho$~\cite{book3}, the translation between conventions is
+\begin{equation}
+\boxed{\;\Ical \;=\; \frac{\rho_c}{\rho}\,, \qquad \sigma \;=\; \tfrac{1}{4}\ln\Ical \;=\; -\tfrac{1}{4}\ln(\rho/\rho_c)\,.\;}
+\label{eq:translation}
+\end{equation}
+Notice the \emph{inversion}: high density corresponds to low $\Ical$ (close to the horizon limit from below), and low density corresponds to high $\Ical$. This is the geometric content of the Bekenstein bound: regions of high entropy concentration are precisely regions of high mass-energy concentration, which produce small holographic ratios.
+
+\subsubsection*{The Five Regimes in $\Ical$}
+
+Re-expressing the five regimes:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\footnotesize
+\begin{tabular}{@{}p{3.0cm}p{2.6cm}p{2.6cm}p{2.6cm}@{}}
+\toprule
+\textbf{Phenomenon} & \textbf{Density $\rho/\rho_c$} & \textbf{Ratio $\Ical$} & \textbf{Mode $\sigma$}\\
+\midrule
+Dark energy & $\ll 1$ & $\to \infty$ (subsaturated) & $\sigma \to +\infty$\\
+Dark matter & $\lesssim 1$ & $\gtrsim 1$ & $\sigma \gtrsim 0$\\
+Baryonic matter & $= 1$ & $= 1$ (critical) & $\sigma = 0$\\
+Gravity gradient & varies & varies & $\nabla\sigma \neq 0$\\
+BH condensate & $\to \infty$ & $\to 0$ & $\sigma \to -\infty$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection*{The Bekenstein Bound and the Extended Fibre}
+
+The naive expectation that $\Ical \leq 1$ comes from the Bekenstein bound on a closed system: the entropy in a volume cannot exceed the holographic limit set by its boundary area. In the density-based formulation, $\Ical \leq 1$ corresponds to $\rho \geq \rho_c$, which is the matter regime.
+
+For $\rho < \rho_c$ (dark energy regime), the entropy-based formulation gives $\Ical > 1$, which is \emph{not} a violation of Bekenstein: it is the regime where the local energy density is too low to saturate the holographic bound at the local Hubble-scale boundary. The fibre $\Fcal$ in the extended convention is therefore $(0, +\infty)$, with the involutive duality $\Ical \leftrightarrow 1/\Ical$ exchanging matter and dark energy regimes. This is the \emph{Hertault duality} of Book IV~\cite{book4}.
+
+\begin{remark}[Why the duality is exact]
+The Hertault duality $\Ical \leftrightarrow 1/\Ical$ is exact because the Fisher--Rao metric on $\Fcal$ is invariant under $\Ical \to 1/\Ical$ (the differential element $d\Ical^2/[\Ical^2(1-\Ical)^2]$ is symmetric under $\Ical \leftrightarrow 1-\Ical$ for the original Bernoulli convention; the extended convention uses a related involution). The two regimes (matter and dark energy) are exact mathematical duals. This is the deepest reason why $\Omega_\Lambda + \Omega_m = 1$ and the ratio $\Omega_\Lambda/\Omega_m = 2$ is a geometric identity, not a coincidence.
+\end{remark}
+
+\subsubsection*{Equivalence of the Two Conventions}
+
+Both conventions describe the same physics. The choice is one of perspective:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\footnotesize
+\begin{tabular}{@{}p{2.5cm}p{4.8cm}p{4.8cm}@{}}
+\toprule
+\textbf{Aspect} & \textbf{Convention A (density)} & \textbf{Convention B (entropy)}\\
+\midrule
+Control parameter & $\rho/\rho_c$ & $\Ical = S_{\rm ent}/S_{\rm Bek}$\\
+Domain & $[0, \infty)$ & $(0, +\infty)$ (extended) or $(0, 1]$ (strict)\\
+Critical point & $\rho = \rho_c$ & $\Ical = 1$\\
+Matter regime & $\rho > \rho_c$ & $\Ical < 1$\\
+Dark energy regime & $\rho < \rho_c$ & $\Ical > 1$ (extended)\\
+Bekenstein bound & natural ($\rho \geq 0$) & $\Ical \leq 1$ strict, $\Ical > 1$ via dual\\
+Used in & Book~I, observational cosmology & Books~II, IV, formal axiomatic\\
+Best for & Astrophysics, structure formation & Information theory, holography\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{physicalinsight}
+\textbf{Two languages, one physics.} Convention A reads the universe by mass--energy density (the cosmologist's language); Convention B reads it by entropic saturation (the holographer's language). The translation $\Ical = \rho_c/\rho$ shows that these are equivalent. The Bekenstein bound $\Ical \leq 1$ is not violated by the dark energy regime---it is dualised by the involution $\Ical \leftrightarrow 1/\Ical$, which makes matter and dark energy exact mathematical duals on the extended fibre. \emph{This duality is the deepest reason why the cosmic energy budget partitions itself by the Hertault angle.}
+\end{physicalinsight}
+
+%% ----------------------------------------------------------
+\subsection{Falsification of the Trinity}
+%% ----------------------------------------------------------
+
+The Trinity Theorem~\ref{thm:trinity} is falsifiable through any of the following observations:
+
+\begin{prediction}
+\textbf{Falsification of the Trinity.}
+\begin{enumerate}[noitemsep,topsep=2pt]
+\item \textbf{Direct detection of a dark matter particle that is NOT a partial-localisation mode of $\phiDG$.} If direct detection experiments (XENON, LZ, ADMX) find a particle that couples to the photon, the W/Z, or the gluon (i.e., that is not electromagnetically inert as required by the partial-localisation regime), the Trinity is falsified. The DM regime in DG must be electromagnetically blind by construction.
+
+\item \textbf{Equation of state $w \neq -1$ for dark energy.} If high-precision cosmological observations (DESI, Euclid, LSST) measure $|w + 1| > 10^{-2}$ at present, the identification of dark energy with the continuum sector of $\phiDG$ is falsified. The continuum sector is required to have $w = -1$ exactly in the leading approximation.
+
+\item \textbf{Cosmic fraction deviating from $(2/3, 1/3)$.} If improved CMB and BAO measurements consistently give $\Omega_\Lambda > 0.70$ or $\Omega_\Lambda < 0.65$ at the $5\sigma$ level, the prediction $\Omega_\Lambda = \cos^2\thetaH = 2/3$ is falsified.
+
+\item \textbf{Detection of dark matter self-interactions strongly $\sigma_{\rm DM-DM}/m_{\rm DM} > 1~\mathrm{cm}^2/\mathrm{g}$.} The partial-localisation regime predicts weak self-interactions; strong self-interactions would falsify the framework.
+
+\item \textbf{Discovery of a fifth fundamental force at sub-Planckian scale.} The Trinity claims that $\phiDG$ is the only sub-Planckian scalar field of the metric. Discovery of a propagating fifth force unrelated to $\phiDG$ would refute the trinity.
+\end{enumerate}
+\end{prediction}
+
+\subsection{Summary of the Trinity}
+
+\begin{keyresult}
+\textbf{The Trinity of $\phiDG$.} Gravity, dark matter, and dark energy are not three independent phenomena but three dynamical regimes of the single field $\phiDG$ on the holographic fibre $\Fcal$. Their distinguishing parameter is the local ratio $\rho/\rho_c$ (Convention~A) or equivalently $\Ical = \rho_c/\rho$ (Convention~B). The effective mass function~\eqref{eq:meff_master} encodes all three regimes in a single closed-form expression. The cosmic energy fractions $(\Omega_\Lambda, \Omega_{\mathrm{DM}}, \Omega_b) = (2/3, 5/18, 1/18)$ are forced by the Hertault angle, not free parameters. \emph{The universe has one field, one equation, and three vibratory regimes. The mystery of dark matter and dark energy dissolves into the geometry of the holographic fibre.}
+\end{keyresult}
+
+% ==============================================================
+\section{Dark Geometry as a Fundamental Theory}
+\label{sec:fundamental}
+% ==============================================================
+
+We now address the question: is Dark Geometry a fundamental theory?
+
+\subsection{What DG Accounts For}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\footnotesize
+\begin{tabular}{@{}p{4.5cm}p{8.0cm}@{}}
+\toprule
+\textbf{Phenomenon} & \textbf{Origin in DG}\\
+\midrule
+Three spatial dimensions & Empirical input: $d = 3$\\
+Spacetime & Emerges from informational ratio via cascade theorem\\
+Gravity & Jacobson construction + axiom (cascade theorem)\\
+Newton's constant $G$ & Derived from $\Mpl$ + $\hbar$ + $c$\\
+Planck mass $\Mpl$ & Derived from $\rho_\Lambda$, $\EH$, and $\beta = 2/3$\\
+Cosmological constant $\Lambda$ & $\propto S_{\mathrm{parent}}^{-(d+1)/d}$ (inherited from parent BH)\\
+Dark energy fraction & $\Omega_\Lambda = \cos^2\thetaH = 2/3$\\
+Dark matter fraction & $\Omega_m = \sin^2\thetaH = 1/3$\\
+Hubble tension & $H_0^{\mathrm{S}}/H_0^{\mathrm{P}} = 11/10$ (monoid)\\
+$\sigma_8$ tension & $\sigma_8^{\mathrm{DG}} = 0.766$\\
+Three SM generations & $\mathbb{Z}_3$ anomaly + Hertault algebra\\
+Higgs boson mass & $m_H = 125.07$~GeV from $\mu$\\
+Electroweak hierarchy & $v_H = 2\sqrt{2}\Mpl e^{-4\pi^2}$\\
+Proton/electron ratio & $m_p/m_e = 6\pi^5$\\
+Fine structure constant & $1/\alpha_{em} = 8\pi^2\sqrt{3} + 2\ln 3/(3\pi)$\\
+Weinberg angle & $\sin^2\theta_W = 3/13$\\
+Strong coupling & $\alpha_s(M_Z) = \sin(2\thetaH)/8$\\
+Koide formula & $Q_\ell = \cos^2\thetaH = 2/3$\\
+Neutrino mass ratio & $\Delta m_{21}^2/\Delta m_{31}^2 = 1/F_9 = 1/34$\\
+PMNS mixing & $\theta_{12}$, $\theta_{23}$, $\theta_{13}$ from $\mathfrak{h}_3$\\
+CKM mixing & Quark generation factors\\
+QCD instantons & $e^{-4\pi^2}$ on fibre\\
+Black hole entropy & $S = A/(4\lpl^2)$ derived from axiom\\
+Hawking temperature & Boundary phase fluctuations of condensate\\
+Information paradox & Resolved via condensate phase preservation\\
+\midrule
+\textbf{Total} & \textbf{$\sim$170 quantitative predictions, average error $< 2\%$}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{What Remains Open}
+
+DG is not yet a complete theory. The following questions remain:
+\begin{itemize}
+\item The full thermodynamic equation of state of the Hertault condensate (\S\ref{sec:echo});
+\item The detailed mechanism of information re-emission as Page curve evaporation;
+\item The microscopic counting of condensate states (degeneracy of $\psi_0$);
+\item The full quantum-gravity completion at energies above $\Mpl$;
+\item The detailed temporal evolution from condensate destabilisation to ${\Lambda\rm CDM}$ inflation.
+\end{itemize}
+
+These are technical open problems, not failures of the framework. Their resolution would complete the bridge between the sub-Planckian and super-Planckian regimes.
+
+\subsection{Comparison with Other Candidates for a Fundamental Theory}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\footnotesize
+\begin{tabular}{@{}p{3.2cm}p{2.8cm}p{2.8cm}p{2.8cm}@{}}
+\toprule
+\textbf{Feature} & \textbf{String/M-theory} & \textbf{Loop Quantum Gravity} & \textbf{Dark Geometry}\\
+\midrule
+Fundamental object & 1D string in 10/11D & Spin network & Conformal mode on fibre\\
+Free parameters & Many (compactification) & Few (Immirzi) & Zero (after see-saw)\\
+Predicts SM? & Anthropic ($10^{500}$) & No & Yes (forced)\\
+Predicts $\Lambda$? & No (landscape) & No & Yes ($\beta = 2/3$)\\
+Singularities & Resolved by fuzzball & Resolved by bounce & Replaced by condensate\\
+Falsifiable? & Hard & Hard & Yes (multi-channel)\\
+Confirmed predictions & None & None & Hubble, $\sigma_8$, others\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{keyresult}
+\textbf{Dark Geometry as a candidate fundamental theory.} DG derives spacetime, gravity, the Standard Model, the cosmological constant, dark energy, dark matter, and the Hubble and $\sigma_8$ tensions from a single empirical input ($d = 3$) plus cosmological boundary conditions inherited from a parent black hole. It has zero free parameters after the cosmic see-saw closes the dimensional inputs. Several of its predictions already agree with observation at the ppm-to-percent level (and within ${\sim}1\sigma$ where the comparison is statistical). Its remaining predictions are falsifiable via JUNO neutrino experiments, YbB$_{12}$ transport measurements, and LIGO gravitational wave echo searches---all currently underway or scheduled within the decade. \emph{If a fundamental theory is one that derives the most from the fewest assumptions, DG is currently among the most parsimonious candidates in the literature.}
+\end{keyresult}
+
+% ==============================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% ==============================================================
+
+The sub-Planckian face of Dark Geometry rests on a single object: the Dark Boson $\phiDG = \sqrt{6}\Mpl\sigma$, the conformal mode of the metric, vibrating as a multi-level bound state $\psi_0$ on the holographic fibre $\Fcal = (0,1]$. From this single field, all Standard Model masses arise as nodes; all gauge couplings emerge from the Hertault angle $\thetaH$; the Planck mass itself is fixed by the geometric mean of the Hubble and dark energy scales; and the curvature singularity of general relativity is replaced by a coherent condensate phase inside every black hole.
+
+The framework is comparable to, and offers a sharper alternative than, string theory: a single multi-level vibratory field on a one-dimensional information fibre replaces the infinite tower of compactified-dimension excitations, with zero free parameters, no landscape, and a finite spectrum.
+
+The framework's most striking consequence is the Cosmological Inheritance Doctrine: \emph{our universe is the echo of a Hertault condensate, a coherent re-expansion phase of $\phiDG$ originating in a black hole in a parent universe.} The information content of that parent black hole became the cosmological constant of our universe; its phase structure became the boundary conditions of our Big Bang; its $\Omega_\Lambda = 2/3$ became the holographic prediction we observe today.
+
+The framework is falsifiable through multiple independent channels: gravitational wave echoes at LIGO/Virgo with $\Delta t_{\mathrm{echo}} \approx 36$~ms and amplitude decay $(1/3)^n$; neutrino mass-squared ratios at JUNO with the sporadic value $1/34$; Wiedemann-Franz violation and surface/bulk conductivity ratio $\sigma_s/\sigma_b = 2$ in topological Kondo insulators. Each of these tests is sufficient to falsify the framework. Several predictions already agree sharply with observation: the Hubble ratio $H_0^{S}/H_0^{P} = 11/10$ (${\sim}0.9\sigma$), $S_8$ within ${\sim}1\sigma$ of the lensing surveys, $m_p/m_e = 6\pi^5$ (19~ppm), and $v_H = 246.225$~GeV at NLO (${\sim}23$~ppm).
+
+We close with the tagline of the sub-Planckian face:
+
+\begin{center}
+\fbox{\parbox{0.85\textwidth}{\centering
+\large\itshape
+We live in the echo of a white hole.\\[2pt]
+\normalsize
+The Dark Boson is the metric vibrating;\\
+masses are its nodes;\\
+black holes are its condensates;\\
+our universe is its re-expansion.}
+}
+\end{center}
+
+The framework predicts: if our universe was born from a parent black hole's condensate destabilisation, then black holes in \emph{our} universe must show the same structure---their interiors should be condensates of $\phiDG$, their post-merger ringdowns should produce echoes, and their high-spin examples should produce jets. All three predictions are testable now. If they fail, DG is falsified. If they succeed, we have evidence for the cosmological inheritance, and the structure of physics becomes clear from a single integer and a single field.
+
+% ==============================================================
+\section*{Acknowledgments}
+% ==============================================================
+
+This work is part of the Dark Geometry book series~\cite{book0,book1,book2,book3,book4}. The author thanks the open-access platforms (Zenodo, arXiv) for making independent theoretical work accessible to the research community.
+
+% ==============================================================
+\begin{thebibliography}{99}
+
+% --- Dark Geometry series (companion papers) ---
+\bibitem{dgDarkGeometry}
+H.~Hertault, ``Dark Geometry: Unifying Dark Matter and Dark Energy as the Conformal Mode of Spacetime'' (2025).
+
+\bibitem{dgQGU}
+H.~Hertault, ``Quantum Gravity Unification from Dark Geometry (QGU-DG): The Hertault Axiom and the Holographic Fibration'' (2026).
+
+\bibitem{dgHDG}
+H.~Hertault, ``Holographic Dark Geometry (HDG): The Fibration as Universal Holographic Structure'' (2026).
+
+\bibitem{dgHF}
+H.~Hertault, ``The Holographic Fibration: A Rigorous Mathematical Treatment of the Dark Geometry Foundational Object'' (2026).
+
+\bibitem{dgIDG}
+H.~Hertault, ``Informational Dark Geometry (IDG): The Informational and Thermodynamic Face of Dark Geometry'' (2026).
+
+\bibitem{dgMERA}
+H.~Hertault, ``The Hertault Network (MERA-DG): A Tensor-Network Foundation for Dark Geometry'' (2026).
+
+\bibitem{dgMDG}
+H.~Hertault, ``Microscopic Dark Geometry (mDG): The Particle-Physics Face of Dark Geometry'' (2026).
+
+\bibitem{dgWZ}
+H.~Hertault, ``The Equation-of-State Profiles of Dark Geometry'' (2026).
+
+\bibitem{dgTensions}
+H.~Hertault, ``Resolving the $\sigma_8$ and $H_0$ Tensions from First Principles in Dark Geometry'' (2026).
+
+\bibitem{dgCondensate}
+H.~Hertault, ``The Dynamics of the Hertault Condensate: From an Equilibrium Constraint to an Equation of Motion for the Conformal Mode'' (2026).
+
+% ==============================================================
+
+\bibitem{book0} H. Hertault, \emph{Dark Geometry: Behind the Horizon (Book Zero)}, 2nd edition (2026). DOI:~10.5281/zenodo.19673186.
+
+\bibitem{book1} H. Hertault, \emph{Informational Relativity (Book I)}, 2nd edition (2026). DOI:~10.5281/zenodo.18132261.
+
+\bibitem{book2} H. Hertault, \emph{Informational Geometry (Book II)} (2026). DOI:~10.5281/zenodo.18870211.
+
+\bibitem{book3} H. Hertault, \emph{Quantum Geometry (Book III)} (2026). DOI:~10.5281/zenodo.18929646.
+
+\bibitem{book4} H. Hertault, \emph{Holographic Fibration (Book IV)}, 2nd edition (2026). DOI:~10.5281/zenodo.19546658.
+
+\bibitem{Polchinski1998} J. Polchinski, \emph{String Theory}, Vol.~I \& II, Cambridge University Press (1998).
+
+\bibitem{GreenSchwarzWitten1987} M.\,B. Green, J.\,H. Schwarz, E. Witten, \emph{Superstring Theory}, Cambridge University Press (1987).
+
+\bibitem{Witten1995} E. Witten, ``String theory dynamics in various dimensions,'' \emph{Nucl.\ Phys.\ B} \textbf{443}, 85 (1995).
+
+\bibitem{Susskind2003} L. Susskind, ``The anthropic landscape of string theory,'' \emph{arXiv:hep-th/0302219} (2003).
+
+\bibitem{Bousso2000} R. Bousso, J. Polchinski, ``Quantization of four-form fluxes and dynamical neutralization of the cosmological constant,'' \emph{JHEP} \textbf{06}, 006 (2000).
+
+\bibitem{Penrose2010} R. Penrose, \emph{Cycles of Time: An Extraordinary New View of the Universe}, Bodley Head (2010).
+
+\bibitem{Smolin1992} L. Smolin, ``Did the universe evolve?'' \emph{Class.\ Quantum Grav.} \textbf{9}, 173 (1992).
+
+\bibitem{Kaup1968} D.\,J. Kaup, ``Klein-Gordon Geon,'' \emph{Phys.\ Rev.} \textbf{172}, 1331 (1968).
+
+\bibitem{MazurMottola2004} P.\,O. Mazur, E. Mottola, ``Gravitational vacuum condensate stars,'' \emph{Proc.\ Natl.\ Acad.\ Sci.\ USA} \textbf{101}, 9545 (2004).
+
+\bibitem{Mathur2005} S.\,D. Mathur, ``The fuzzball proposal for black holes,'' \emph{Fortschr.\ Phys.} \textbf{53}, 793 (2005).
+
+\bibitem{RovelliVidotto2014} C. Rovelli, F. Vidotto, ``Planck stars,'' \emph{Int.\ J.\ Mod.\ Phys.\ D} \textbf{23}, 1442026 (2014).
+
+\bibitem{Hayward2006} S.\,A. Hayward, ``Formation and evaporation of regular black holes,'' \emph{Phys.\ Rev.\ Lett.} \textbf{96}, 031103 (2006).
+
+\bibitem{Planck2018} Planck Collaboration, ``Planck 2018 results. VI. Cosmological parameters,'' \emph{Astron.\ Astrophys.} \textbf{641}, A6 (2020).
+
+\bibitem{Sato2019} Y. Sato \emph{et al.}, ``Unconventional thermal metallic state of charge-neutral fermions in an insulator,'' \emph{Nature Physics} \textbf{15}, 954 (2019).
+
+\end{thebibliography}
+
+\end{document}

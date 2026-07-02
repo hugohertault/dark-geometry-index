@@ -1,0 +1,746 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Encoding & language ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+
+% --- Layout ---
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[disable]{microtype}
+\usepackage{setspace}
+\usepackage{parskip}
+
+% --- Math ---
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{bm}
+
+% --- Tables, figures ---
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{caption}
+
+% --- References, hyperlinks ---
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+% --- Boxed environments ---
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{theorems,skins,breakable}
+
+% --- Lists ---
+\usepackage{enumitem}
+\setlist{nosep}
+
+% --- Theorems ---
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+% --- Custom boxes (Tier classification) ---
+\newtcolorbox{tierA}[1][]{colback=green!5,colframe=green!50!black,
+  fonttitle=\bfseries,title={Tier A -- Algebraic Identity (Exact)},breakable,#1}
+\newtcolorbox{tierB}[1][]{colback=blue!5,colframe=blue!50!black,
+  fonttitle=\bfseries,title={Tier B -- Derived (Stated Approximations)},breakable,#1}
+\newtcolorbox{tierC}[1][]{colback=orange!5,colframe=orange!60!black,
+  fonttitle=\bfseries,title={Tier C -- Conjecture / Order-of-Magnitude},breakable,#1}
+\newtcolorbox{keyresult}[1][]{colback=yellow!10,colframe=orange!70!black,
+  fonttitle=\bfseries,title={Key Result},breakable,#1}
+\newtcolorbox{openfork}[1][]{colback=gray!8,colframe=gray!50!black,
+  fonttitle=\bfseries,title={Open Fork -- Decision Awaiting Data},breakable,#1}
+
+% --- Shorthands (matched to the DG companion papers) ---
+\newcommand{\Mpl}{M_{\mathrm{Pl}}}
+\newcommand{\astar}{\alpha_{*}}
+\newcommand{\thetaH}{\theta_{H}}
+\newcommand{\rhoc}{\rho_{c}}
+\newcommand{\meff}{m_{\mathrm{eff}}}
+\newcommand{\phiDG}{\phi_{\mathrm{DG}}}
+\newcommand{\Ical}{\mathcal{I}}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\DG}{\ensuremath{\mathrm{DG}}}
+\newcommand{\wde}{w_{\mathrm{DE}}}
+\newcommand{\LCDM}{\Lambda\mathrm{CDM}}
+\newcommand{\Geff}{G_{\mathrm{eff}}}
+\newcommand{\fs}{f\sigma_{8}}
+
+\title{\textbf{The Equation-of-State Profiles of Dark Geometry}\\[0.4em]
+\large One Rolling Mode, Several Faces: How the $w(z)$ Profiles Coexist
+and What the Surveys Will Select}
+\author{Hugo Hertault\\\small Tahiti -- French Polynesia}
+\date{May 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+The Dark Geometry (\DG) framework has been described, across its companion papers,
+through several apparently distinct equation-of-state (EoS) statements for the dark
+sector: a rigid $w=-1$ continuum, a thawing/freezing CPL profile with
+$w_{a}=O(\xi)$, a spatial profile interpolating between $w=-1$ in voids and $w=0$ in
+halos, an early-time deviation near recombination, and a transition value
+$w\simeq-1/2$ at the critical surface. This note shows that these are \emph{not}
+five competing predictions but \emph{faces of a single generating mechanism}: one
+homogeneous conformal mode $\bar{\sigma}(t)$ rolling on the Rosen--Morse potential,
+equipped with the non-minimal coupling $\xi R\phiDG^{2}$. We make precise the
+distinction between the \emph{local} field EoS $w(\rho)$ and the \emph{cosmological}
+dark-energy EoS $\wde(z)$, show that they answer different questions and therefore
+cannot contradict one another, and give the bookkeeping that prevents double
+counting. We then organise the surviving profiles into a structured family. Using the
+constrained-field structure of \DG{} (the conformal mode carries zero propagating
+degrees of freedom and is fixed by the local density) together with its
+\emph{Planckian} effective mass in the dark-energy regime,
+$\meff\to\astar\Mpl\approx1.8\times10^{17}$~GeV (throughout this note $\Mpl$
+denotes the \emph{reduced} Planck mass, $2.435\times10^{18}$~GeV), we derive the size of the genuine
+continuum deviation by direct numerical integration:
+$1+\wde\simeq-\rho_{m}^{2}/(2g\,\Mpl^{4}\rhoc)$, giving
+$|1+w_{0}|\sim\rhoc/\Mpl^{4}\sim10^{-120}$. Dark energy in \DG{} is thus a cosmological
+constant to $\sim$120 digits; a CPL slope $w_{a}\approx0.1$ would correspondingly overstate the
+intrinsic slope by $\sim$120 orders of magnitude. We confront this
+with current data (DESI DR2 BAO+CMB+SN), which prefer a thawing dynamical dark energy
+at $2.8$--$4.2\sigma$ depending on the supernova sample, and draw the consequence: no
+funded facility before $\sim 2040$ can resolve such a deviation, so \DG{} cannot
+be \emph{confirmed} in the $(w_{0},w_{a})$ plane. Its refutation is also less clean
+than it appears: because \DG{} carries two modified-gravity handles (an early
+sound-horizon shift and a late scale-dependent $\Geff$) that a standard
+$w_{0}w_{a}$CDM pipeline would partly read as apparent dynamical dark energy, \DG{}
+must be run \emph{through} the survey likelihood, not compared as a fixed EoS point.
+We close by relocating the operative test to growth-of-structure observables
+($\fs(z)$, $\sigma_{8}$), which bypass the EoS inference entirely and where \DG{}
+makes a $\sim4\%$ prediction testable now.
+
+
+\medskip\noindent\emph{Companion papers.} This article is part of the Dark Geometry series~\cite{dgDarkGeometry,dgIDG,dgMERA,dgQGU,dgHDG,dgHF,dgMDG,dgSPDG,dgTensions}; results derived elsewhere in the series are cited accordingly.
+\end{abstract}
+
+% =============================================================================
+\section{Introduction: A Multiplicity to Be Explained, Not Hidden}
+\label{sec:intro}
+
+Read literally, the \DG{} companion papers appear to say several different things
+about the dark-energy equation of state:
+\begin{enumerate}[topsep=2pt]
+\item the continuum sector has $w=-1$ \emph{exactly} at leading order, and a
+present-day deviation $|w+1|>10^{-2}$ is offered as a falsification criterion;
+\item the late-time dynamics admits a Chevallier--Polarski--Linder (CPL) form
+$w(z)=-1+w_{a}\,z/(1+z)$ with $w_{a}\approx 0.10$;
+\item the local field EoS interpolates between $w=-1$ in voids and $w=0$ in halos;
+\item near recombination, $w(z)$ is said to deviate from $-1$ ``at the percent
+level'';
+\item at the critical surface $\rho=\rhoc$ a transition value $w\simeq-1/2$ appears
+in a summary table.
+\end{enumerate}
+The purpose of this note is to take this multiplicity seriously and show that it is
+the expected signature of a single field seen through different observational
+windows, not an inconsistency. Two of the five items turn out to be the \emph{same}
+object expressed at different redshifts; one is a \emph{different physical quantity}
+that should not be called a dark-energy EoS at all; one is a \emph{misattribution}
+of a non-minimal-coupling effect; and one is a \emph{placeholder} awaiting a proper
+derivation. What remains, once these are sorted, is a clean two-parameter family.
+
+\paragraph{A methodological commitment.}
+We state at the outset the posture of this paper. The recent BAO+SN analyses prefer
+a dynamical dark energy at the few-$\sigma$ level, and this preference will sharpen
+or dissolve with DESI DR2, Euclid, and LSST. We do \emph{not} treat the current
+central values as a target to be reproduced by a single \DG{} number. The framework
+fixes the \emph{generating mechanism} and---once the constrained-field structure is
+used (\S\ref{sec:derive}), the \emph{size} of the allowed deviation,
+$|1+w_{0}|\sim\rhoc/\Mpl^{4}\sim10^{-120}$ (the field's Planckian mass freezes it);
+the data are the constraint we
+await, and their role is to \emph{select} a point inside the \DG{} family. A theory
+that can only survive if one pre-registered number is confirmed is brittle; a theory
+that specifies a small, structured family and lets the data locate the point within
+it is the honest object we describe here.
+
+% =============================================================================
+\section{The Single Generating Mechanism}
+\label{sec:mechanism}
+
+Every EoS statement in \DG{} descends from one dynamical object: the spatially
+homogeneous part $\bar{\sigma}(t)$ of the conformal mode --- whose constraint
+status is itself no longer postulated: the Hertault relation has since been derived
+as the equilibrium of an entropic free energy, covariantly and with the Casini
+saturation included (Book~I; consolidated in Book~IV) --- rolling on the Rosen--Morse
+potential $V_{\mathrm{RM}}$ on the information fibre $\Fcal$, together with its
+non-minimal coupling to curvature.
+
+\begin{tierB}
+\textbf{Master dynamics.} The background dark-sector action contributes
+\begin{equation}
+\mathcal{L}_{\bar\sigma}
+= \tfrac{1}{2}K(\Ical)\,\dot{\bar\sigma}^{2} - V_{\mathrm{RM}}(\bar\sigma)
+- \tfrac{1}{2}\xi R\,\phiDG^{2},
+\qquad \phiDG=\sqrt{6}\,\Mpl\,\bar\sigma,
+\label{eq:master}
+\end{equation}
+with $K(\Ical)$ the $\Ical$-dependent kinetic coefficient, $\xi=1/10$ (Tier~A), and
+$\beta=(d-1)/d=2/3$. The homogeneous EoS of the dark-energy (continuum) component is
+\begin{equation}
+\wde(z)=\frac{\tfrac12 K\dot{\bar\sigma}^{2}-V_{\mathrm{RM}}}
+{\tfrac12 K\dot{\bar\sigma}^{2}+V_{\mathrm{RM}}}.
+\label{eq:wgeneral}
+\end{equation}
+\end{tierB}
+
+Three structural facts about \eqref{eq:wgeneral} organise the entire discussion:
+\begin{itemize}[topsep=2pt]
+\item \textbf{Hubble friction freezes the field today.} As long as the present
+slow-roll parameter is small, $\tfrac12 K\dot{\bar\sigma}^{2}\ll V_{\mathrm{RM}}$,
+so $\wde(z\!=\!0)\to-1$. The cosmological-constant limit is the \emph{attractor}, not
+an assumption.
+\item \textbf{The deviation scale is set by $\xi$ and $\astar$.} The slow-roll
+parameter inherited from $V_{\mathrm{RM}}$ is $O(\astar^{2})$ to $O(\xi)$; hence any
+departure of $\wde$ from $-1$ is bounded in magnitude by these algebraic constants,
+not free.
+\item \textbf{The non-minimal term acts at \emph{early} times.} The $\xi R\phiDG^{2}$
+coupling is dynamically irrelevant today (small $R$, frozen field) but enhances the
+effective gravitational coupling before recombination, where $R$ is large. This is a
+modification of $H(z_{*})$ and the sound horizon---\emph{not} of $\wde$.
+\end{itemize}
+
+% =============================================================================
+\section{Two Equations of State, Not One}
+\label{sec:two}
+
+The single most important clarification is that \DG{} carries \emph{two} distinct
+quantities that the word ``$w$'' has been used to denote. Conflating them is the
+origin of the apparent contradictions.
+
+\begin{definition}[Local field EoS]
+$w(\rho)\equiv p(\rho)/\rho_{\phiDG}(\rho)$ is the equation of state of the Dark
+Boson \emph{evaluated at a local density} $\rho$. It is a function of position
+through the mass function $\meff^{2}(\rho)=(\astar\Mpl)^{2}[1-(\rho/\rhoc)^{\beta}]$.
+It interpolates $w(\rho)\to-1$ for $\rho\ll\rhoc$ (voids) and $w(\rho)\to 0$ for
+$\rho\gg\rhoc$ (halos).
+\end{definition}
+
+\begin{definition}[Cosmological dark-energy EoS]
+$\wde(z)$ is the equation of state of the \emph{spatially homogeneous continuum
+component} that drives the background expansion, given by \eqref{eq:wgeneral} with
+$\bar\sigma(t)$. It is a function of redshift only.
+\end{definition}
+
+\begin{keyresult}
+\textbf{They cannot contradict because they are bookkept on opposite sides of the
+cosmic budget.} The field that has localised in dense regions ($w(\rho)\to0$) is
+counted as \emph{matter}, $\Omega_{m}=\sin^{2}\thetaH=1/3$. The field that never
+localised ($w(\rho)\to-1$, continuum sector) is counted as \emph{dark energy},
+$\Omega_{\Lambda}=\cos^{2}\thetaH=2/3$. The cosmological $\wde(z)$ tracks
+\emph{only} the continuum sector; the spatial $w(\rho)\!\to\!0$ regime is already
+inside $\Omega_{m}$. There is no double counting, and the two profiles describe
+disjoint pieces of the same field.
+\end{keyresult}
+
+This dissolves item~(iii): the void-to-halo interpolation is real and is a theorem
+of the mass function, but it is \emph{not} the dark-energy EoS. It is the local
+behaviour whose two limits are partitioned into the two cosmic components by the
+Hertault angle. From here on, ``$\wde(z)$'' always means the cosmological continuum
+quantity.
+
+% =============================================================================
+\section{The Surviving Family: A Clean Taxonomy}
+\label{sec:taxonomy}
+
+With the two-EoS distinction in hand, the five statements reduce to a structured
+family. Table~\ref{tab:taxonomy} is the heart of the paper.
+
+\begin{table}[H]
+\centering\small
+\caption{The \DG{} equation-of-state statements, sorted by what they actually are.
+``Cosmo'' denotes the homogeneous dark-energy EoS $\wde(z)$; ``Local'' denotes the
+position-dependent field EoS $w(\rho)$.}
+\label{tab:taxonomy}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{@{}l l l l X@{}}
+\toprule
+\textbf{Label} & \textbf{Statement} & \textbf{Type} & \textbf{Status} & \textbf{Disposition}\\
+\midrule
+P0 & $\wde=-1$ exact & Cosmo & Attractor (Tier B) & The $z\!=\!0$ value; the frozen-continuum attractor of \eqref{eq:wgeneral}. Keep.\\
+P1 & $1+\wde\!\simeq\!-\rho_m^2/(2g\Mpl^4\rhoc)$ & Cosmo & Derived (Tier B) & $|1+w_0|\!\sim\!10^{-120}$ (\S\ref{sec:derive}); Planckian $\meff$ freezes it. Replaces $w_a\!\approx\!0.1$.\\
+P2 & $w(\rho):\,-1\to 0$ (voids$\to$halos) & Local & Theorem (Tier A/B) & Not a dark-energy EoS; its limits feed $\Omega_\Lambda$ and $\Omega_m$. Keep, relabel.\\
+P3 & ``$w$ deviates near recombination'' & --- & Misattribution & Effect of $\xi R\phiDG^{2}$ on $H(z_*)$/sound horizon, \emph{not} of $\wde$. Relabel as a $\Geff$ effect.\\
+P4 & $w\simeq-1/2$ at $\rho=\rhoc$ & Local & Placeholder & Unmotivated interpolation entry, not derived from \eqref{eq:wgeneral}; it has no standing in the framework and is not used in what follows.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{P0 and P1 are one profile.}
+The CPL form is simply $\wde(z)$ Taylor-expanded about $z=0$. The frozen-continuum
+result (\S\ref{sec:derive}) pins $\wde(0)=-1$ up to a calculable correction
+$|1+w_{0}|\sim\rhoc/\Mpl^{4}\sim10^{-120}$, so the CPL intercept is $w_{0}=-1$ and the
+slope $w_{a}$ is of the \emph{same} unmeasurably small order. Thus ``$\wde=-1$'' and
+the CPL form are not two predictions: the first is the present-day value of the second,
+and both equal the cosmological constant to $\sim$120 digits. In particular the
+falsification criterion of item~(1), $|w_{0}+1|<10^{-2}$, is satisfied \emph{by an
+enormous margin}. The contradiction reported between items (1) and (2) was an artefact
+of (a) evaluating the criterion at $z>0$ and (b) the inflated $w_{a}\approx0.1$
+estimate; neither survives the derivation.
+
+\paragraph{P3 is not an EoS effect.}
+The early-time modification is the non-minimal coupling enhancing $\Geff$ before
+recombination, shortening the comoving sound horizon by $\Delta r_{s}/r_{s}\sim-3\%$.
+Labelling it ``$w(z)\neq-1$ near recombination'' is loose: the homogeneous continuum
+EoS is still $\approx-1$ there. The correct statement is that $H(z_{*})$ is modified
+through $\xi R\phiDG^{2}$, an independent term in the Friedmann equation. This
+removes the apparent early/late sign tension between items (2) and (4).
+
+% =============================================================================
+\section{How the Profiles Coexist Across Cosmic History}
+\label{sec:coexist}
+
+The profiles are not alternatives chosen by hand; they are the same field read at
+different epochs and densities. Table~\ref{tab:history} is the unified picture.
+
+\begin{table}[H]
+\centering\small
+\caption{One field, read at three windows. Each ``profile'' is the dominant face of
+$\bar\sigma$/$\phiDG$ in that window.}
+\label{tab:history}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{@{}l l l X@{}}
+\toprule
+\textbf{Window} & \textbf{Dominant term} & \textbf{Observable} & \textbf{Which ``profile''}\\
+\midrule
+Recombination ($z\!\sim\!1090$) & $\xi R\phiDG^{2}$ (non-minimal) & sound horizon, $H(z_*)$ & P3 ($\Geff$ effect, $\wde\approx-1$)\\
+Late background ($0\!<\!z\!\lesssim\!\text{few}$) & $\bar\sigma$ frozen (Planckian $\meff$) & $\wde(z)$, $D_A$ & P1 ($1+\wde\!\sim\!10^{-120}$)\\
+Today ($z\!=\!0$) & Hubble friction (frozen) & $w_0$ & P0 ($|1+w_0|\!\sim\!10^{-120}$)\\
+All epochs, by region & $\meff^2(\rho)$ sign & clustering vs acceleration & P2 (local, bookkept into $\Omega_m/\Omega_\Lambda$)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{remark}
+The transition redshift $z_{t}=(\rhoc/\rho_{m,0})^{1/3}-1\approx 0.30$ marks where the
+\emph{cosmic mean} density crosses $\rhoc$, i.e.\ where the continuum component begins
+to dominate the expansion. It is the natural epoch at which P1's slope becomes
+observable and coincides with the onset of acceleration---the same coincidence that
+\DG{} attributes to $\rhoc=\rho_{\Lambda}$.
+\end{remark}
+
+% =============================================================================
+\section{Deriving the Deviation: the Constrained-Field Estimate}
+\label{sec:derive}
+
+The companion papers leave $w_{a}$ as a Tier-C estimate, ``related to the slow-roll
+parameter,'' with the headline value $w_{a}\approx0.10=O(\xi)$. We now show that the
+constrained-field structure of \DG{} fixes the \emph{size} of the deviation, and that
+the honest value is an order of magnitude smaller.
+
+\paragraph{The field does not slow-roll; it is locked.}
+The conformal kinetic term in \DG{} has a \emph{fixed} (density-independent)
+coefficient, $-3\Mpl^{2}(\partial\sigma)^{2}$, canonically normalised to
+$\phiDG=\sqrt{6}\,\Mpl\,\sigma$. Crucially $\sigma$ carries \emph{zero propagating
+degrees of freedom}: it is algebraically determined by the matter content through the
+Hertault axiom, $\sigma=\tfrac14\ln\Ical$ with $\Ical=\rhoc/\rho$ in the homogeneous
+regime. Its time evolution is therefore not governed by a Klein--Gordon equation but
+\emph{slaved} to the density:
+\begin{equation}
+\dot{\bar\sigma}=-\tfrac14\,\frac{\dot\rho_{m}}{\rho_{m}}=\tfrac34 H
+\qquad(\text{matter era, }\rho_m\propto a^{-3}).
+\label{eq:sigmadot}
+\end{equation}
+
+\paragraph{A diagnostic that exposes the bookkeeping.}
+If one naively assigns the energetics of this locked roll to the dark-energy
+component, $\rho+p=\dot\phiDG^{2}=6\Mpl^{2}\dot{\bar\sigma}^{2}$ and
+$\rho_{\rm DE}=3\Mpl^{2}H^{2}\Omega_{\Lambda}$ give
+\begin{equation}
+1+w\;\overset{\text{naive}}{=}\;\frac{6\Mpl^{2}(\tfrac34 H)^{2}}{3\Mpl^{2}H^{2}\Omega_{\Lambda}}
+=\frac{27}{24\,\Omega_{\Lambda}}\approx 1.7 .
+\label{eq:naive}
+\end{equation}
+An $O(1)$ value is absurd for a near-$\Lambda$ component---and that is precisely the
+point. Equation~\eqref{eq:naive} is the signal that the locked roll is \emph{not} dark
+energy: its energy is the clustering (matter) sector, already counted in
+$\Omega_{m}=1/3$ (\S\ref{sec:two}). The continuum that drives acceleration is the part
+that does \emph{not} roll.
+
+\paragraph{The genuine continuum deviation is gravitationally tiny.}
+The frozen continuum departs from $w=-1$ only through its residual (chameleon)
+displacement under the matter coupling. Minimising the effective potential
+$V_{\mathrm{eff}}=\tfrac12\meff^{2}\,\delta\phiDG^{2}+(\astar/\Mpl)\,\rho_{m}\,\delta\phiDG$
+gives a displacement $|\delta\phiDG|=\astar\rho_{m}/(\meff^{2}\Mpl)$ and a
+displacement energy
+\begin{equation}
+\frac{\delta\rho_{\mathrm{DE}}}{\rhoc}
+=-\frac{1}{2}\frac{\astar^{2}\rho_{m}^{2}}{\meff^{2}\Mpl^{2}\rhoc}
+=-\frac{1}{2}\frac{\rho_{m}^{2}}{g(a)\,\Mpl^{4}\,\rhoc},
+\qquad g(a)\equiv 1-(\rho_{m}/\rhoc)^{\beta},
+\label{eq:deviation}
+\end{equation}
+where in the second step $\meff^{2}=(\astar\Mpl)^{2}g$ was used and \emph{$\astar$
+cancels}. With $1+\wde=-\tfrac13\,d\ln\rho_{\mathrm{DE}}/d\ln a$, a direct numerical
+integration (companion script \texttt{dg\_wz.py}) gives
+\begin{equation}
+\boxed{\;|1+w_{0}|\;\sim\;\frac{\rhoc}{\Mpl^{4}}\;\sim\;3\times10^{-121},\;}
+\label{eq:numbers}
+\end{equation}
+i.e.\ \emph{exactly} $-1$ for any conceivable measurement.
+
+\begin{tierB}
+\textbf{The dark-energy EoS is a cosmological constant to $\sim$120 digits.} The
+decisive fact is that the Dark Boson mass in the DE regime is \emph{Planckian},
+$\meff\to\astar\Mpl\approx1.8\times10^{17}$~GeV (reduced-Planck convention). A field this heavy is pinned at its
+vacuum: the matter-induced displacement, and hence the EoS deviation, is suppressed by
+$\rhoc/\Mpl^{4}\sim10^{-120}$, not by $\astar^{2}$. A naive estimate
+$1+w_{0}\sim\astar^{2}\Omega_{m}\sim10^{-3}$ implicitly assumes a mass $\meff\sim H_{0}$;
+for the actual Planckian mass the deviation is $\sim10^{-120}$ times
+smaller. Likewise a CPL slope $w_{a}\approx0.10$ would overstate the intrinsic slope by
+$\sim120$ orders of magnitude.
+\end{tierB}
+
+\paragraph{What the $O(\xi)$ ceiling actually is.}
+The non-minimal coupling $\xi R\phiDG^{2}$ does produce a larger---and the only
+observable---late-time effect: a fractional shift of $\Geff$ of order
+$\xi\,\phiDG^{2}/\Mpl^{2}\sim\xi\,(6\sigma_{0}^{2})\approx1.8\times10^{-2}$ with
+$\sigma_{0}=\tfrac14\ln(\rhoc/\rho_{m,0})$. This is a \emph{modified-gravity} effect on
+$H(z)$ that a CPL fit would \emph{report} as an apparent $w_{a}$; it is not a genuine
+continuum EoS. The honest hierarchy is therefore: intrinsic
+$|w_{a}|\sim10^{-120}$ (unmeasurable); apparent $|w_{a}|$ from modified gravity
+$\lesssim\xi\sigma_{0}^{2}\sim10^{-2}$, the latter being the true ceiling on anything a
+survey could attribute to ``dynamical dark energy'' in \DG.
+
+
+
+% =============================================================================
+\section{The Fork, Now Resolved: the Frozen Continuum}
+\label{sec:fork}
+
+The status of the present-day intercept
+$w_{0}$ might appear to admit a genuine fork. The derivation of \S\ref{sec:derive} resolves it: the three options below are
+not on equal footing once the deviation is computed.
+
+\begin{openfork}
+The CPL form written in the companion papers, $\wde(z)=-1+w_{a}\,z/(1+z)$ with
+$w_{a}=+0.10$, has $w_{0}=-1$ and $\wde\to-0.90$ in the past---i.e.\ the EoS was
+\emph{less} negative earlier and \emph{decreased} toward $-1$. That is
+\emph{freezing} behaviour, not thawing, despite the ``thawing'' label used in the
+text. Genuine thawing (departure from $-1$ today) requires $w_{0}>-1$ and, in CPL,
+$w_{a}<0$. The derivation \eqref{eq:numbers} selects among:
+\begin{description}[topsep=2pt]
+\item[\textnormal{(A) Purist.}] $w_{0}=-1$ exactly. The derivation shows this is the
+\emph{limit}, missed only by $\sim10^{-120}$; for any measurement it \emph{is} the
+prediction.
+\item[\textnormal{(B) Observational.}] $w_{0}>-1$ by an $O(0.1)$ amount, to match a
+data preference. \emph{Excluded} by \eqref{eq:numbers}: \DG{} cannot produce
+$|1+w_{0}|\gg10^{-2}$ without abandoning the constrained-field structure.
+\item[\textnormal{(C) Frozen (selected).}] $|1+w_{0}|\sim\rhoc/\Mpl^{4}\sim10^{-120}$,
+a deviation below \emph{any} conceivable threshold by $\sim$118 orders of magnitude.
+This is now \emph{derived} (\S\ref{sec:derive}): the Planckian mass $\astar\Mpl$ pins
+the field, so \DG{} dark energy is a cosmological constant for all observational
+purposes, and the only late-time signature is the modified-gravity $\xi R\phiDG^{2}$
+term, ceiling $\sim10^{-2}$ in apparent $w_{a}$.
+\end{description}
+\end{openfork}
+
+The only residual freedom is the \emph{sign} of the apparent $w_{a}$ from the
+modified-gravity term, controlled by whether the late-time $\Geff$ shift adds to or
+subtracts from the expansion rate---a question for the Boltzmann code, not a free
+parameter.
+
+We recommend stating the model as a derived near-point: $w_{0}=-1$ and $w_{a}=0$ to
+$\sim$120 digits (the field is frozen by its Planckian mass), with the \emph{only}
+observable late-time departure being an apparent $w_{a}$ of at most
+$\sim10^{-2}$ sourced by the modified-gravity term $\xi R\phiDG^{2}$. This is the
+honest output of the current derivation, and---as the next section shows---it changes
+the role observation can play.
+
+% =============================================================================
+\section{Confrontation with Data and the Sensitivity Floor}
+\label{sec:select}
+
+\paragraph{What the data currently prefer.}
+The DESI DR2 BAO analysis, combined with CMB and a supernova sample, prefers a
+\emph{thawing} dynamical dark energy ($w_{0}>-1$, $w_{a}<0$, crossing $w=-1$ in the
+past), with significance and central values that depend strongly on the SN sample
+(Table~\ref{tab:desi}).
+
+\begin{table}[H]
+\centering\small
+\caption{DESI DR2 BAO + CMB + SN constraints on $(w_{0},w_{a})$. The \DG{} prediction
+is $(w_{0},w_{a})=(-1,0)$ to $\sim$120 digits (\S\ref{sec:derive}), hence
+observationally identical to $\Lambda$CDM; it inherits the $\Lambda$CDM tension with
+the data. Numbers should be cross-checked against the published DESI tables before use
+in a formal manuscript.}
+\label{tab:desi}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{SN sample (with DESI DR2 + CMB)} & $w_{0}$ & $w_{a}$ & \textbf{vs.\ $\Lambda$CDM/\DG}\\
+\midrule
+Pantheon+ & $-0.838\pm0.055$ & $-0.62\pm0.22$ & $\sim2.8\sigma$\\
+Union3 & $-0.667\pm0.088$ & $-1.09\pm0.31$ & $\sim3.8\sigma$\\
+DES-SN5YR & $-0.752\pm0.057$ & $-0.86\pm0.23$ & $\sim4.2\sigma$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent The \DG{} prediction $(w_{0},w_{a})=(-1,0)$ (to $\sim$120 digits) is
+identical to $\Lambda$CDM at any achievable precision; the offset is $\sim10^{-120}$,
+utterly below the errors $\sigma(w_{0})\sim0.06$, $\sigma(w_{a})\sim0.25$. The \DG{}
+point therefore inherits the $\Lambda$CDM tension with the data: $\sim2.8\sigma$
+(Pantheon+) to $\sim4.2\sigma$ (DES-SN5YR). The spread is dominated by SN
+systematics---in particular the low-$z$ anchor calibration of DES-SN5YR, whose
+recalibration has been argued to soften the significance by $\sim1\sigma$.
+
+\paragraph{The sensitivity floor: \DG{} cannot be confirmed, only refuted.}
+The decisive observation is one of \emph{precision}. The \DG{} deviation sits at
+$|1+w_{0}|\sim10^{-120}$, while even the most ambitious facility reaches only
+\begin{equation}
+\sigma(w_{0})\approx
+\begin{cases}
+0.055 & \text{DESI DR2 + CMB + SN (now)}\\
+0.02 & \text{Euclid full mission / LSST Y10 (forecast)}\\
+0.003 & \text{Stage-5 spectroscopic (e.g.\ MegaMapper; unfunded)}
+\end{cases}
+\label{eq:floor}
+\end{equation}
+No funded facility before $\sim2040$ resolves anything close to a $10^{-120}$
+deviation---indeed nothing ever will. Consequently:
+
+\begin{keyresult}
+\textbf{\DG{} cannot be confirmed in the $(w_{0},w_{a})$ plane, and its refutation is
+not as clean as it first appears.} Because its \emph{intrinsic} deviation lies below
+every accessible error bar, \DG{} can never be \emph{confirmed} there. Naively it would
+be cleanly \emph{refuted} by a large dynamical signal: if DESI DR3 $+$ Euclid DR1
+(2027) consolidate $w_{0}\approx-0.85$, the frozen-$\Lambda$ background $(-1,0)$ lies
+$\sim(1-0.85)/0.02\approx7\sigma$ away once Stage-IV errors are in hand. But this
+assumes the \emph{measured} $(w_{0},w_{a})$ equals the \emph{true background}
+$(w_{0},w_{a})$---which fails for \DG, as the next subsection shows. The clean-refutation
+statement must therefore be checked inside a \DG-aware likelihood, not read off the
+standard $w_{0}w_{a}$CDM contour.
+\end{keyresult}
+
+\paragraph{Caveat on the CPL basis.}
+Part of the reported significance is an artefact of the CPL form, which lets a
+high-$z$ slope $w_{a}$ absorb tension from redshifts where dark energy is dynamically
+negligible. Constraints in a binned or non-parametric $w(z)$ basis generally show
+milder departures from $\Lambda$CDM. Since \DG{}'s deviation \eqref{eq:deviation} is
+itself \emph{not} of CPL shape (it tracks $\Omega_{m}(a)$, peaking near $z_{t}$ and
+vanishing in the future), the comparison above is a projection, not a like-for-like
+test. This motivates the change of test variable in \S\ref{sec:growth}.
+
+\subsection{What DESI Actually Measures}
+\label{sec:what_desi}
+
+The comparison above treats the published $(w_{0},w_{a})$ as if it were a measured
+property of dark energy. It is not. DESI measures \emph{geometry and growth}, never
+$w$ directly:
+\begin{itemize}[topsep=2pt]
+\item \textbf{BAO} yields the transverse and radial ratios $D_{M}(z)/r_{d}$ and
+$1/[H(z)\,r_{d}]$---distances in units of the sound-horizon \emph{standard ruler}
+$r_{d}$, calibrated from early-Universe physics.
+\item \textbf{RSD} yields the growth rate $\fs(z)$.
+\end{itemize}
+A value of $w$ is then \emph{inferred} by fitting a model (here $w_{0}w_{a}$CDM) to
+these quantities. Three features of that inference matter for \DG:
+
+\paragraph{(i) The $r_{d}$ degeneracy.}
+BAO constrains $D/r_{d}$, so any change in the standard-ruler length $r_{d}$ maps
+directly into inferred distances and hence into the fitted $w$. \DG{} shifts $r_{d}$ at
+recombination by $\Delta r_{s}/r_{s}\sim-3\%$ through the non-minimal coupling
+$\xi R\phiDG^{2}$ (profile P3, \S\ref{sec:taxonomy})---an early-Universe effect, not a
+dark-energy EoS, but one a standard pipeline partly absorbs into an apparent $w$.
+
+\paragraph{(ii) The GR + smooth-DE assumption.}
+The DESI inference assumes general relativity with a smooth dark-energy fluid. \DG{}
+violates both: its late-time gravity is scale-dependent,
+$\Geff(k,a)=G[1+2\astar^{2}/(1+(k/k_{J})^{2})]$ (\S\ref{sec:growth}). A GR-based fit to
+\DG{} data therefore returns an \emph{effective} $(w_{0},w_{a})\neq(-1,0)$ even though
+the \DG{} background is $\Lambda$ to $10^{-120}$.
+
+\paragraph{(iii) SN-calibration systematics.}
+The $1.4\sigma$ swing between Pantheon+ and DES-SN5YR (Table~\ref{tab:desi}) is a pure
+measurement systematic---the low-$z$ anchor calibration---unrelated to any EoS.
+
+\begin{keyresult}
+\textbf{The DESI ``dynamical dark energy'' hint is not a clean test of \DG's EoS.}
+\DG{} predicts a $\Lambda$ background \emph{plus} two modified-gravity handles: an
+early $r_{d}$ shift ($\sim3\%$) and a late $\Geff$ shift ($\sim2\%$). A standard
+$w_{0}w_{a}$CDM pipeline would project these onto an apparent $|1+w_{0}|\sim10^{-2}$
+of dynamical dark energy---the \emph{same sign region} (thawing) as the data, though
+$\sim8\times$ too small to account for the full $\sim0.15$ central deviation. The
+honest conclusion is therefore neither ``confirmed'' nor ``cleanly refuted'': \DG{}
+must be run \emph{through} the DESI likelihood---with its modified $r_{d}$ and
+$\Geff$, not as a $w_{0}w_{a}$CDM point---before the comparison means anything. The
+unambiguous test remains the growth observable of \S\ref{sec:growth}, which does not
+route through the EoS inference at all.
+\end{keyresult}
+
+% =============================================================================
+\section{Relocating the Operative Test: Growth of Structure}
+\label{sec:growth}
+
+If the background EoS cannot discriminate \DG{} from $\Lambda$CDM this decade, the
+operative test must move to quantities where \DG{} departs from $\Lambda$CDM at
+\emph{percent} level---accessible now. Three are natural:
+\begin{itemize}[topsep=2pt]
+\item \textbf{Direct background observables at DESI redshifts.} Predict
+$D_{M}(z)/r_{d}$ and $H(z)\,r_{d}$ in the \DG{} background \eqref{eq:deviation} and
+compare bin-by-bin against DESI, rather than through the CPL projection. The \DG{}
+signal is concentrated near $z_{t}\approx0.3$, a sharp target.
+\item \textbf{The growth rate $\fs(z)$.} The scale-dependent $\Geff$ of \DG{}
+(responsible for the $\sigma_{8}$ resolution in the companion papers) modifies
+$\fs(z)$ at the few-percent level---within reach of DESI RSD, Euclid, and DES. This is
+the discriminator the EoS cannot provide.
+\item \textbf{The amplitude $\sigma_{8}$.} \DG{} already predicts
+$\sigma_{8}\simeq0.766$ (Tier~B), a percent-level statement testable against current
+weak-lensing data \emph{today}, independent of $w(z)$.
+\end{itemize}
+
+\begin{keyresult}
+The dark-energy EoS is the wrong battleground for \DG: its prediction there is
+$\Lambda$-like below all foreseeable precision. The framework's live, near-term
+falsifiable content is in \emph{growth}: $\fs(z)$ and $\sigma_{8}$, where a scale-
+and time-dependent $\Geff$ leaves a percent-level imprint that current surveys can
+already constrain.
+\end{keyresult}
+
+\subsection{The $\fs(z)$ Prediction, Quantified}
+\label{sec:fs8}
+
+We make the growth test concrete by integrating the \DG{} modified growth equation
+\begin{equation}
+D''+\Bigl(2+\tfrac{d\ln H}{d\ln a}\Bigr)D'-\tfrac32\,\Omega_{m}(a)\,
+\frac{\Geff(k,a)}{G}\,D=0,
+\qquad
+\frac{\Geff(k,a)}{G}=1+\frac{2\astar^{2}}{1+(k/k_{J})^{2}},
+\label{eq:growthDG}
+\end{equation}
+with $\astar=\sqrt2/(6\pi)$, $k_{J}\simeq0.049\,h/$Mpc, on a $\Lambda$CDM background
+(the DG dark energy is $\Lambda$ to $\sim$120 digits, \S\ref{sec:derive}), from
+matter--radiation equality ($\sim8.1$ $e$-folds) to today. CMB normalisation
+($P_{\mathrm{DG}}=P_{\Lambda\mathrm{CDM}}$ at $k_{\mathrm{CMB}}=10^{-3}\,h/$Mpc) then
+fixes the suppression $\mathcal{S}(k)=[D_{\mathrm{DG}}(k,0)/D_{\mathrm{DG}}
+(k_{\mathrm{CMB}},0)]^{2}$ and $\sigma_{8}^{\mathrm{DG}}=\sigma_{8}^{\Lambda\mathrm{CDM}}
+\sqrt{\mathcal{S}}$. The numerical integration (companion script
+\texttt{dg\_fsigma8.py}) gives $\sigma_{8}^{\mathrm{DG}}(k\!=\!0.2)\simeq0.77$, recovering
+the companion-paper value $0.766$ to $\sim1\%$, and the prediction of
+Table~\ref{tab:fs8} and Fig.~\ref{fig:fs8}.
+
+\begin{table}[H]
+\centering\small
+\caption{\DG{} growth-rate prediction at $k=0.1\,h/$Mpc vs.\ Planck $\Lambda$CDM
+($\sigma_{8}=0.811$), from \eqref{eq:growthDG}. The suppression is nearly
+redshift-independent at $\sim4\%$.}
+\label{tab:fs8}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$z$ & $\fs^{\mathrm{DG}}$ & $\fs^{\Lambda\mathrm{CDM}}$ & $\Delta$\\
+\midrule
+0.0 & 0.411 & 0.428 & $-3.9\%$\\
+0.3 & 0.455 & 0.474 & $-3.9\%$\\
+0.5 & 0.456 & 0.475 & $-3.9\%$\\
+1.0 & 0.414 & 0.431 & $-3.9\%$\\
+2.0 & 0.312 & 0.324 & $-4.0\%$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{dg_fsigma8.png}
+\caption{\textbf{\DG{} growth-rate prediction.} The modified growth equation
+\eqref{eq:growthDG} yields a $\fs(z)$ curve (red) lying $\sim4\%$ below Planck
+$\Lambda$CDM (black) at all redshifts. Data points are an indicative RSD compilation
+(values to be verified against the source papers before formal use). Unlike the
+background EoS---where \DG{} is $\Lambda$-like at $10^{-120}$ and untestable---this
+percent-level growth suppression is within current survey reach.}
+\label{fig:fs8}
+\end{figure}
+
+\begin{keyresult}
+\textbf{The operative \DG{} prediction is a $\sim4\%$ uniform suppression of $\fs(z)$.}
+This is the same mechanism that lowers $\sigma_{8}$ to $\simeq0.77$ and so addresses
+the $S_{8}$/$\sigma_{8}$ tension. It is sharply falsifiable \emph{now}: a measured
+$\fs(z)$ in agreement with Planck $\Lambda$CDM to better than $\sim2\%$ across
+$0<z<1$ would exclude the \DG{} growth signal, independently of anything the
+dark-energy EoS can or cannot show.
+\end{keyresult}
+
+% =============================================================================
+\section{Conclusion}
+\label{sec:concl}
+
+The several equation-of-state statements scattered through the \DG{} corpus are
+reconciled by two moves, one calculation, and one relocation. The two moves:
+(i) separate the \emph{local} field EoS $w(\rho)$, whose limits are bookkept into
+$\Omega_{m}$ and $\Omega_{\Lambda}$, from the \emph{cosmological} continuum EoS
+$\wde(z)$; and (ii) recognise that the early-time ``$w\neq-1$'' is a non-minimal
+$\xi R\phiDG^{2}$ effect on $H(z_{*})$, not an EoS deviation. After these, P0 and P1
+collapse into a single profile, P2 is relabelled, P3 is reattributed, and P4 is
+retired.
+
+The calculation: the constrained-field structure ($\sigma$ slaved to the density,
+zero propagating degrees of freedom in the saturated regime on the base; one field
+in two regimes, spDG~\cite{dgSPDG}) \emph{together with} the Planckian mass of the
+Dark Boson in the DE regime ($\meff\to\astar\Mpl\approx1.8\times10^{17}$~GeV) fixes the
+genuine deviation at $|1+\wde|\sim\rhoc/\Mpl^{4}\sim10^{-120}$---a cosmological constant
+to $\sim$120 digits, with $\astar$ cancelling out. A direct numerical integration
+confirms this: a CPL slope $w_{a}\approx0.1$ would overstate the
+intrinsic slope by $\sim$120 orders of magnitude. This both resolves the $w_{0}$ fork
+(the field is frozen, not rolling) and places \DG{} infinitely inside its own
+falsification threshold.
+
+The relocation: because $10^{-120}$ in $w_{0}$ is below every accessible error bar
+forever, the dark-energy EoS cannot confirm \DG{}; nor can it cleanly refute it, since
+\DG's own modified-gravity handles ($r_{d}$ and $\Geff$) would be partly misread as
+apparent dynamical dark energy by a standard pipeline, so \DG{} must be run
+\emph{through} the likelihood rather than compared as an EoS point. The framework's
+unambiguous, near-term test is therefore not $w(z)$ but \emph{growth}: integrating the
+modified growth equation gives a $\sim4\%$ uniform suppression of $\fs(z)$ and
+$\sigma_{8}\simeq0.77$, the same mechanism that addresses the $S_{8}$ tension---a
+percent-level, here-and-now falsifiable prediction that bypasses the EoS inference
+(\S\ref{sec:fs8}).
+
+The resulting posture is the one we advocate for the whole programme. \DG{} predicts
+dark energy that is $\Lambda$-like to a part in $10^{120}$; it does not chase the DESI
+dynamical-dark-energy hint, and if that hint solidifies it becomes a clean test that
+could break the framework. DESI is not a prediction to be defended; it is the
+constraint we are waiting for---and the test that matters is one survey over, in the
+growth of structure.
+
+\begin{thebibliography}{99}
+
+% --- Dark Geometry series (companion papers) ---
+\bibitem{dgDarkGeometry}
+H.~Hertault, ``Dark Geometry: Unifying Dark Matter and Dark Energy as the Conformal Mode of Spacetime'' (2025).
+
+\bibitem{dgQGU}
+H.~Hertault, ``Quantum Gravity Unification from Dark Geometry (QGU-DG): The Hertault Axiom and the Holographic Fibration'' (2026).
+
+\bibitem{dgHDG}
+H.~Hertault, ``Holographic Dark Geometry (HDG): The Fibration as Universal Holographic Structure'' (2026).
+
+\bibitem{dgHF}
+H.~Hertault, ``The Holographic Fibration: A Rigorous Mathematical Treatment of the Dark Geometry Foundational Object'' (2026).
+
+\bibitem{dgIDG}
+H.~Hertault, ``Informational Dark Geometry (IDG): The Informational and Thermodynamic Face of Dark Geometry'' (2026).
+
+\bibitem{dgMERA}
+H.~Hertault, ``The Hertault Network (MERA-DG): A Tensor-Network Foundation for Dark Geometry'' (2026).
+
+\bibitem{dgMDG}
+H.~Hertault, ``Microscopic Dark Geometry (mDG): The Particle-Physics Face of Dark Geometry'' (2026).
+
+\bibitem{dgSPDG}
+H.~Hertault, ``Sub-Planckian Dark Geometry (spDG): Vibratory Origin of Mass'' (2026).
+
+\bibitem{dgTensions}
+H.~Hertault, ``Resolving the $\sigma_8$ and $H_0$ Tensions from First Principles in Dark Geometry'' (2026).
+
+\end{thebibliography}
+
+\end{document}
